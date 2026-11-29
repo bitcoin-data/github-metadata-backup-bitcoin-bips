@@ -41,9 +41,28 @@
       "patch_url": null
     },
     "body": "This PR updates BIP373 to clarify the keydata format of `PSBT_IN_MUSIG2_PUB_NONCE` and `PSBT_IN_MUSIG2_PARTIAL_SIG`.\nThe current text is inconsistent: the keydata calls the second key the aggregate public key, while the description says that the key must be the Taproot output key or found in a script, and not the aggregate public key it was derived from (it currently says \"participant public key\" there, which cannot be the Taproot output key). This wording was introduced in 50e8208 (65daaf2 later added \"aggregate\" to the `PSBT_IN_MUSIG2_PARTIAL_SIG` description); the original text used \"plain public key\". Bitcoin Core's signer (`SignMuSig2` in `src/script/sign.cpp`, from bitcoin/bitcoin#29675) uses the aggregate public key with all tweaks used for the signature applied, and the BIP's own test vectors agree.\n\nBoth fields now explicitly specify the signed-for public key, which may differ from the aggregate public key in `PSBT_IN_MUSIG2_PARTICIPANT_PUBKEYS`. The clarification defines the signed-for public key as the aggregate public key with all tweaks used for the signature applied, corresponding to the `GetPlainPubkey` of the final BIP327 KeyAgg Context.\nIt also clarifies that the tapleaf hash must be omitted for Taproot key path spends, and limits the Updater sentence that said all MuSig2 fields should contain the aggregate public key to `PSBT_IN_MUSIG2_PARTICIPANT_PUBKEYS`.\nFinally, this update bumps the BIP version to 1.0.1 and adds the corresponding changelog entry. Some earlier changes made after 1.0.0 (for example 529a045, 6ce21f4 and e315654) are not recorded in this changelog; I left that to the author.\n",
-    "labels": [],
+    "labels": [
+      {
+        "id": 275846070,
+        "node_id": "MDU6TGFiZWwyNzU4NDYwNzA=",
+        "url": "https://api.github.com/repos/bitcoin/bips/labels/Proposed%20BIP%20modification",
+        "name": "Proposed BIP modification",
+        "description": "PR by non-owner to update BIP content",
+        "color": "5319e7",
+        "default": false
+      },
+      {
+        "id": 286161898,
+        "node_id": "MDU6TGFiZWwyODYxNjE4OTg=",
+        "url": "https://api.github.com/repos/bitcoin/bips/labels/Pending%20acceptance",
+        "name": "Pending acceptance",
+        "description": "This BIP modification requires sign-off by the champion of the BIP being modified",
+        "color": "fbca04",
+        "default": false
+      }
+    ],
     "created_at": "2026-11-29T01:25:47Z",
-    "updated_at": "2026-11-29T01:25:47Z",
+    "updated_at": "2026-11-29T02:58:35Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -154,7 +173,7 @@
         "forks_count": 0,
         "stargazers_count": 0,
         "watchers_count": 0,
-        "size": 21677,
+        "size": 21674,
         "default_branch": "master",
         "open_issues_count": 0,
         "is_template": false,
@@ -349,6 +368,76 @@
         "date": "2026-11-29T01:25:37Z"
       },
       "sha": "53f6452e21baef0f1088fe5fe9073ac9de43a6bd"
+    },
+    {
+      "event": "labeled",
+      "id": 37588636318,
+      "node_id": "LE_lADOAN28mc8AAAABjcQ-ks8AAAAIwHUSng",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/37588636318",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-11-29T02:58:35Z",
+      "label": {
+        "name": "Proposed BIP modification",
+        "color": "5319e7"
+      }
+    },
+    {
+      "event": "labeled",
+      "id": 37588636352,
+      "node_id": "LE_lADOAN28mc8AAAABjcQ-ks8AAAAIwHUSwA",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/37588636352",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-11-29T02:58:35Z",
+      "label": {
+        "name": "Pending acceptance",
+        "color": "fbca04"
+      }
     }
   ],
   "comments": []
