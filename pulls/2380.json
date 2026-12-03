@@ -53,7 +53,7 @@
       }
     ],
     "created_at": "2026-12-03T15:54:09Z",
-    "updated_at": "2026-12-03T17:24:51Z",
+    "updated_at": "2026-12-03T20:15:03Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -284,9 +284,9 @@
         "homepage": "",
         "language": "Wikitext",
         "forks_count": 6057,
-        "stargazers_count": 11067,
-        "watchers_count": 11067,
-        "size": 21803,
+        "stargazers_count": 11070,
+        "watchers_count": 11070,
+        "size": 21739,
         "default_branch": "master",
         "open_issues_count": 66,
         "is_template": false,
@@ -299,9 +299,9 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-03T02:16:51Z",
+        "pushed_at": "2026-12-03T18:45:07Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-03T16:05:14Z",
+        "updated_at": "2026-12-03T20:49:47Z",
         "allow_forking": true
       }
     },
@@ -317,7 +317,7 @@
     "changed_files": 1,
     "commits": 1,
     "review_comments": 0,
-    "comments": 1
+    "comments": 2
   },
   "events": [
     {
@@ -576,6 +576,64 @@
         "name": "Fixups",
         "color": "052447"
       }
+    },
+    {
+      "event": "commented",
+      "id": 7390944160,
+      "node_id": "IC_kwDOAN28mc8AAAABuIjboA",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7390944160",
+      "actor": {
+        "login": "devdavidejesus",
+        "id": 196319294,
+        "node_id": "U_kgDOC7OYPg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196319294?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/devdavidejesus",
+        "html_url": "https://github.com/devdavidejesus",
+        "followers_url": "https://api.github.com/users/devdavidejesus/followers",
+        "following_url": "https://api.github.com/users/devdavidejesus/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/devdavidejesus/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/devdavidejesus/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/devdavidejesus/subscriptions",
+        "organizations_url": "https://api.github.com/users/devdavidejesus/orgs",
+        "repos_url": "https://api.github.com/users/devdavidejesus/repos",
+        "events_url": "https://api.github.com/users/devdavidejesus/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/devdavidejesus/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-03T20:15:03Z",
+      "updated_at": "2026-12-03T20:15:03Z",
+      "author_association": "CONTRIBUTOR",
+      "body": "tACK f40146f\n\nTested on macOS with Python 3.15.2: with the unmodified vectors the script exits 0; with a tampered `merkleRoot` in `p2mr_single_leaf_script_tree` it reports the failure and exits 1.\n\nI also checked that the branch merges cleanly on current master (78255e0); `p2mr.py` doesn't read the new `p2mr_spending.json`, so the results are unchanged. Happy to re-ACK after the rebase.\n\nOne minor observation: running `p2mr.py` with `python3 -O` strips the `assert` checks in `run_single_test()`. With the corrupted `merkleRoot`, the script then reports all vectors as passing and exits 0.\n\n3c8190e already replaced the library's validation asserts with explicit raises so malformed trees still fail under `-O` (see the `negative_structure_tests()` docstring). It might be worth doing the same for the vector checks, e.g. `if ...: raise AssertionError(...)`, which the existing `except AssertionError` would still catch.\n",
+      "user": {
+        "login": "devdavidejesus",
+        "id": 196319294,
+        "node_id": "U_kgDOC7OYPg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196319294?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/devdavidejesus",
+        "html_url": "https://github.com/devdavidejesus",
+        "followers_url": "https://api.github.com/users/devdavidejesus/followers",
+        "following_url": "https://api.github.com/users/devdavidejesus/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/devdavidejesus/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/devdavidejesus/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/devdavidejesus/subscriptions",
+        "organizations_url": "https://api.github.com/users/devdavidejesus/orgs",
+        "repos_url": "https://api.github.com/users/devdavidejesus/repos",
+        "events_url": "https://api.github.com/users/devdavidejesus/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/devdavidejesus/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2380#issuecomment-7390944160",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2380"
     }
   ],
   "comments": []
