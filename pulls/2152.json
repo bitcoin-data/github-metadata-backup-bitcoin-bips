@@ -61,11 +61,11 @@
       }
     ],
     "created_at": "2026-05-06T12:00:18Z",
-    "updated_at": "2026-12-02T00:41:32Z",
+    "updated_at": "2026-12-03T10:49:34Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
-    "merge_commit_sha": "cd092d36d66382e0d97f723ef8978ce8cbcf003f",
+    "merge_commit_sha": "dd2f88ab0d325ba0932154e54eb4882d84b2727b",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -292,12 +292,12 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6055,
-        "stargazers_count": 11057,
-        "watchers_count": 11057,
-        "size": 21752,
+        "forks_count": 6053,
+        "stargazers_count": 11061,
+        "watchers_count": 11061,
+        "size": 21803,
         "default_branch": "master",
-        "open_issues_count": 68,
+        "open_issues_count": 65,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -308,9 +308,9 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-01T00:27:13Z",
+        "pushed_at": "2026-12-03T02:16:51Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-01T00:20:36Z",
+        "updated_at": "2026-12-03T11:00:01Z",
         "allow_forking": true
       }
     },
@@ -325,7 +325,7 @@
     "deletions": 0,
     "changed_files": 9,
     "commits": 3,
-    "review_comments": 137,
+    "review_comments": 139,
     "comments": 17
   },
   "events": [
@@ -12355,14 +12355,122 @@
         "name": null,
         "patch_url": null
       },
-      "body": "It’s probably mostly a me-issue, but I had to read lines 126–128 five times to grok what you mean with the first sentence. \r\n\r\nMy first attempt at feedback was “Huh, bitststrings don’t have ‘least-significant-bits’ because they are not numbers?!”. I thought it least-significant-bits was referring to the “last bit of the bitstring”. I figured if I were to put the last bit of the bitstring as the first bit of a byte, for a bitstring `111100` the byte would start with `001111…`. If that were zero padded, 111100 would become 0x3C (the last bit 0 becomes the first bit of the byte, followed by another 0, then the four ones, and then two zeros padding are added). \r\n\r\nThe more formal explanation that follows is clearer, but it’s not obvious to me whether byte 0 would refer the left-most or right-most byte. Presumably, the right most?\r\n\r\nAfter several reads, and comparing to the example in lines 171–172, I now interpret the first sentence as:\r\nBitstrings are serialized to bytes by putting the first bit of the bitstring into the the least-significant-bit of the last byte, the second bit into the next-least-significant-bit, etc.\r\n\r\nI was unable to clarify the byte order, because all example bitstrings are fewer than 8 bits.\r\n\r\nDo I understand right, that you’re describing right-padding the bitstring with zeroes to the next multiple of 8, and then populating the bytes with the reverse?\r\n\r\nGiven what a mess Bitcoin is regarding endianness, perhaps you could clarify the phrasing here?",
+      "body": "It’s probably mostly a me-issue, but I had to read lines 126–128 five times to grok what you mean with the first sentence. \r\n\r\nMy first attempt at feedback was “Huh, bitststrings don’t have ‘least-significant-bits’ because they are not numbers?!”. \r\nI thought that least-significant-bits was referring to the “last bit of the bitstring” and figured that if I were to put the last bit of the bitstring as the first bit of a byte, for a bitstring `111100` the byte would start with `001111…`. If that were zero padded, 111100 would become 0x3C (the last bit 0 becomes the first bit of the byte, followed by another 0, then the four ones, and then two zeros padding are added).\r\n\r\nThe more formal explanation that follows is clearer, but it’s not obvious to me whether byte 0 would refer to the left-most or right-most byte. Presumably, the right most?\r\n\r\nAfter several reads, and comparing to the examples in lines 171–172, I now interpret the first sentence as:\r\n\r\n> Bitstrings are serialized to bytes by putting the first bit of the bitstring into the the least-significant-bit of the last byte, the second bit into the next-least-significant-bit, etc.\r\n\r\nI was unable to clarify the byte order, because all example bitstrings are fewer than 8 bits.\r\n\r\nDo I understand right, that right-padding the bitstring with zeroes to the next multiple of 8, and then populating the bytes with the reverse would be equivalent to what you are specifying?\r\n\r\nGiven what a mess Bitcoin is regarding endianness, perhaps the phrasing here could be clarified?",
       "created_at": "2026-12-02T00:38:53Z",
-      "updated_at": "2026-12-02T00:41:32Z",
+      "updated_at": "2026-12-03T00:27:41Z",
       "html_url": "https://github.com/bitcoin/bips/pull/2152#discussion_r4763110131",
       "author_association": "MEMBER",
       "_links": {
         "self": {
           "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4763110131"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2152"
+        }
+      },
+      "start_line": 126,
+      "original_start_line": 126,
+      "start_side": "RIGHT",
+      "line": 128,
+      "original_line": 128,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4772756342",
+      "pull_request_review_id": 6154873015,
+      "id": 4772756342,
+      "node_id": "PRRC_kwDOAN28mc8AAAABHHp7dg",
+      "diff_hunk": "@@ -0,0 +1,260 @@\n+```\n+  BIP: 456\n+  Layer: Peer Services\n+  Title: Hints for unspent coins\n+  Authors: Robert Netzke <rob@2140.dev>\n+           Ruben Somsen <ruben@2140.dev>\n+  Deputies: Edil Medeiros <edil@vinteum.org>\n+  Status: Draft\n+  Type: Specification\n+  Assigned: 2026-07-22\n+  License: BSD-3-Clause\n+  Discussion: https://groups.google.com/g/bitcoindev/c/FpSWUxItXQs/m/pnfjP6rFCgAJ\n+```\n+\n+## Abstract\n+\n+This document specifies version `0x00` of the hintsfile for the SwiftSync initial block download process specified in\n+BIP 457. The hintsfile stores a compact representation of the UTXO set at a particular height by encoding which\n+transaction outputs remain unspent in each block.\n+\n+## Motivation\n+\n+SwiftSync clients can avoid constructing every intermediate UTXO set state during initial block download if they can\n+determine, while processing historical blocks, which outputs must be retained for the target UTXO set. A hintsfile\n+provides that information in a form that can be generated, transmitted, stored, and consumed independently of the blocks\n+themselves.\n+\n+This specification defines a compact encoding for that hints information so implementations can exchange and interpret\n+hintsfiles interoperably. For each block up to a target height, the hintsfile identifies the outputs that remain unspent\n+at that height. This allows a client to add only those outputs to the final UTXO set and aggregate the remaining spent\n+outputs for later verification, reducing disk I/O and enabling faster IBD.\n+\n+The hintsfile format is versioned. Later versions may define different encodings for the same hints information without\n+changing the role of the hintsfile in the SwiftSync protocol. Because the resulting UTXO set is verified by SwiftSync,\n+an incorrect hintsfile cannot cause acceptance of an invalid chain state.\n+\n+## Specification\n+\n+The key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"MAY\", and\n+\"OPTIONAL\" in this document are to be interpreted as described in RFC 2119.\n+\n+A hintsfile encodes the transaction outputs that remain unspent at a target block height. For each block from genesis\n+through the target height, the file contains the output indices from that block that are members of the target UTXO set.\n+\n+### Hintsfile\n+\n+A _hintsfile_ is composed of the following fields:\n+\n+| Field   | Value                      | Description                      |\n+| :------ | :------------------------- | :------------------------------- |\n+| Magic   | `0x55 0x54 0x58 0x4f`      | File identifier                  |\n+| Version | `0x00`                     | File version                     |\n+| Height  | `<4 bytes, little endian>` | Block height                     |\n+| Hints   | `vector<EliasFano>`        | Unspent output indices per block |\n+\n+The `Hints` field is a `vector<EliasFano>`, with one element per block from height 1 through the indicated `Height`,\n+inclusive, i.e., the first element encodes the output indices for block height 1, the second element for block height 2,\n+and so on. The genesis block is omitted because its coinbase output is unspendable, so no hints are required for it.\n+For each block, output indices are assigned by iterating over transaction outputs in block order, excluding unspendable\n+outputs as defined in BIP 457. The first counted output has index 0.\n+\n+### Elias-Fano Serialization\n+\n+The serialization of an `EliasFano` object is:\n+\n+| Field | Type                    | Serialization | Description               |\n+| :---- | :---------------------- | :------------ | :------------------------ |\n+| `N`   | 32-bit unsigned integer | `CompactSize` | Number of unspent indices |\n+| `M`   | 32-bit unsigned integer | `CompactSize` | Greatest encoded index             |\n+| `L`   | `vector<byte>`          | Raw bytes     | Low-bit bitset            |\n+| `H`   | `vector<byte>`          | Raw bytes     | Unary-encoded high bits   |\n+\n+With the exception that, for `N = 0x00`, the serialization consists only of the byte `0x00`.\n+\n+### Elias-Fano Encoding\n+\n+An `EliasFano` value object encodes a strictly increasing sequence `S` of `N` unsigned integer indices:\n+\n+$$\n+S = [i_0, i_1, \\cdots, i_{N-1}]\n+$$\n+\n+where each index satisfies:\n+\n+$$\n+0 \\leq i_0 < i_1 < \\cdots < i_{N-1} = M\n+$$\n+\n+For `N = 0`, the sequence is empty and the value is serialized as the single byte `0x00`.\n+\n+For `N > 0`, let `M` be the greatest index in `S`, i.e. $M = i_{N-1}$, and define the number of low bits as:\n+\n+$$\n+\\ell = \\left\\lfloor \\log_2\\left(\\frac{M + 1}{N}\\right)\\right\\rfloor\n+$$\n+\n+Each index $i_j$ is split into a high part and a low part:\n+\n+$$\n+\\text{low}_j = i_j \\bmod 2^{\\ell}\n+$$\n+\n+$$\n+\\text{high}_j = \\left\\lfloor \\frac{i_j}{2^\\ell} \\right\\rfloor\n+$$\n+\n+The low parts are encoded by concatenating each $\\text{low}_j$ as an $\\ell$-bit unsigned integer in sequence order,\n+least significant bit first. The resulting bitstring is called `L`.\n+\n+The high parts are encoded as a unary bitvector `H`. Let:\n+\n+$$\n+k = N + \\left\\lfloor \\frac{M}{2^\\ell} \\right\\rfloor\n+$$\n+\n+Initialize `H` as a bitvector of $k$ zero bits. For each sequence element $i_j$, set the bit at zero-based position\n+$\\text{high}_j + j$ to `1`. All other bits remain `0`. Equivalently, `H` encodes the gaps between consecutive high parts\n+in unary: append $\\text{high}_0$ zero bits followed by `1`, then for each subsequent $j$, append\n+\n+$$\n+\\text{high}_j - \\text{high}_{j - 1}\n+$$\n+\n+zero bits followed by `1`.\n+\n+Bitstrings are serialized to bytes by packing bits least-significant-bit first: bit $j$ of a bitstring is stored at bit\n+position $j \\bmod 8$ of byte $\\lfloor j / 8 \\rfloor$, where bit position 0 is the least significant bit of a byte. Any\n+unused bits in the final byte are set to `0`.",
+      "path": "bip-0456.md",
+      "position": 128,
+      "original_position": 128,
+      "commit_id": "6da605e9963cb800a8b8a9168635475c14ea00fe",
+      "original_commit_id": "6da605e9963cb800a8b8a9168635475c14ea00fe",
+      "in_reply_to_id": 4763110131,
+      "user": {
+        "login": "murchandamus",
+        "id": 4060799,
+        "node_id": "MDQ6VXNlcjQwNjA3OTk=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/4060799?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/murchandamus",
+        "html_url": "https://github.com/murchandamus",
+        "followers_url": "https://api.github.com/users/murchandamus/followers",
+        "following_url": "https://api.github.com/users/murchandamus/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/murchandamus/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/murchandamus/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/murchandamus/subscriptions",
+        "organizations_url": "https://api.github.com/users/murchandamus/orgs",
+        "repos_url": "https://api.github.com/users/murchandamus/repos",
+        "events_url": "https://api.github.com/users/murchandamus/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/murchandamus/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "To say it more concisely, this bit seems ambiguous to me regarding byte-order and serialization. How would a bitstring `11010010001` be serialized as bytes? `0x084b`, `0x4b08`, or something else again?",
+      "created_at": "2026-12-02T16:26:15Z",
+      "updated_at": "2026-12-02T16:26:15Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2152#discussion_r4772756342",
+      "author_association": "MEMBER",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4772756342"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2152"
+        }
+      },
+      "start_line": 126,
+      "original_start_line": 126,
+      "start_side": "RIGHT",
+      "line": 128,
+      "original_line": 128,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4783545357",
+      "pull_request_review_id": 6168280697,
+      "id": 4783545357,
+      "node_id": "PRRC_kwDOAN28mc8AAAABHR8cDQ",
+      "diff_hunk": "@@ -0,0 +1,260 @@\n+```\n+  BIP: 456\n+  Layer: Peer Services\n+  Title: Hints for unspent coins\n+  Authors: Robert Netzke <rob@2140.dev>\n+           Ruben Somsen <ruben@2140.dev>\n+  Deputies: Edil Medeiros <edil@vinteum.org>\n+  Status: Draft\n+  Type: Specification\n+  Assigned: 2026-07-22\n+  License: BSD-3-Clause\n+  Discussion: https://groups.google.com/g/bitcoindev/c/FpSWUxItXQs/m/pnfjP6rFCgAJ\n+```\n+\n+## Abstract\n+\n+This document specifies version `0x00` of the hintsfile for the SwiftSync initial block download process specified in\n+BIP 457. The hintsfile stores a compact representation of the UTXO set at a particular height by encoding which\n+transaction outputs remain unspent in each block.\n+\n+## Motivation\n+\n+SwiftSync clients can avoid constructing every intermediate UTXO set state during initial block download if they can\n+determine, while processing historical blocks, which outputs must be retained for the target UTXO set. A hintsfile\n+provides that information in a form that can be generated, transmitted, stored, and consumed independently of the blocks\n+themselves.\n+\n+This specification defines a compact encoding for that hints information so implementations can exchange and interpret\n+hintsfiles interoperably. For each block up to a target height, the hintsfile identifies the outputs that remain unspent\n+at that height. This allows a client to add only those outputs to the final UTXO set and aggregate the remaining spent\n+outputs for later verification, reducing disk I/O and enabling faster IBD.\n+\n+The hintsfile format is versioned. Later versions may define different encodings for the same hints information without\n+changing the role of the hintsfile in the SwiftSync protocol. Because the resulting UTXO set is verified by SwiftSync,\n+an incorrect hintsfile cannot cause acceptance of an invalid chain state.\n+\n+## Specification\n+\n+The key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"MAY\", and\n+\"OPTIONAL\" in this document are to be interpreted as described in RFC 2119.\n+\n+A hintsfile encodes the transaction outputs that remain unspent at a target block height. For each block from genesis\n+through the target height, the file contains the output indices from that block that are members of the target UTXO set.\n+\n+### Hintsfile\n+\n+A _hintsfile_ is composed of the following fields:\n+\n+| Field   | Value                      | Description                      |\n+| :------ | :------------------------- | :------------------------------- |\n+| Magic   | `0x55 0x54 0x58 0x4f`      | File identifier                  |\n+| Version | `0x00`                     | File version                     |\n+| Height  | `<4 bytes, little endian>` | Block height                     |\n+| Hints   | `vector<EliasFano>`        | Unspent output indices per block |\n+\n+The `Hints` field is a `vector<EliasFano>`, with one element per block from height 1 through the indicated `Height`,\n+inclusive, i.e., the first element encodes the output indices for block height 1, the second element for block height 2,\n+and so on. The genesis block is omitted because its coinbase output is unspendable, so no hints are required for it.\n+For each block, output indices are assigned by iterating over transaction outputs in block order, excluding unspendable\n+outputs as defined in BIP 457. The first counted output has index 0.\n+\n+### Elias-Fano Serialization\n+\n+The serialization of an `EliasFano` object is:\n+\n+| Field | Type                    | Serialization | Description               |\n+| :---- | :---------------------- | :------------ | :------------------------ |\n+| `N`   | 32-bit unsigned integer | `CompactSize` | Number of unspent indices |\n+| `M`   | 32-bit unsigned integer | `CompactSize` | Greatest encoded index             |\n+| `L`   | `vector<byte>`          | Raw bytes     | Low-bit bitset            |\n+| `H`   | `vector<byte>`          | Raw bytes     | Unary-encoded high bits   |\n+\n+With the exception that, for `N = 0x00`, the serialization consists only of the byte `0x00`.\n+\n+### Elias-Fano Encoding\n+\n+An `EliasFano` value object encodes a strictly increasing sequence `S` of `N` unsigned integer indices:\n+\n+$$\n+S = [i_0, i_1, \\cdots, i_{N-1}]\n+$$\n+\n+where each index satisfies:\n+\n+$$\n+0 \\leq i_0 < i_1 < \\cdots < i_{N-1} = M\n+$$\n+\n+For `N = 0`, the sequence is empty and the value is serialized as the single byte `0x00`.\n+\n+For `N > 0`, let `M` be the greatest index in `S`, i.e. $M = i_{N-1}$, and define the number of low bits as:\n+\n+$$\n+\\ell = \\left\\lfloor \\log_2\\left(\\frac{M + 1}{N}\\right)\\right\\rfloor\n+$$\n+\n+Each index $i_j$ is split into a high part and a low part:\n+\n+$$\n+\\text{low}_j = i_j \\bmod 2^{\\ell}\n+$$\n+\n+$$\n+\\text{high}_j = \\left\\lfloor \\frac{i_j}{2^\\ell} \\right\\rfloor\n+$$\n+\n+The low parts are encoded by concatenating each $\\text{low}_j$ as an $\\ell$-bit unsigned integer in sequence order,\n+least significant bit first. The resulting bitstring is called `L`.\n+\n+The high parts are encoded as a unary bitvector `H`. Let:\n+\n+$$\n+k = N + \\left\\lfloor \\frac{M}{2^\\ell} \\right\\rfloor\n+$$\n+\n+Initialize `H` as a bitvector of $k$ zero bits. For each sequence element $i_j$, set the bit at zero-based position\n+$\\text{high}_j + j$ to `1`. All other bits remain `0`. Equivalently, `H` encodes the gaps between consecutive high parts\n+in unary: append $\\text{high}_0$ zero bits followed by `1`, then for each subsequent $j$, append\n+\n+$$\n+\\text{high}_j - \\text{high}_{j - 1}\n+$$\n+\n+zero bits followed by `1`.\n+\n+Bitstrings are serialized to bytes by packing bits least-significant-bit first: bit $j$ of a bitstring is stored at bit\n+position $j \\bmod 8$ of byte $\\lfloor j / 8 \\rfloor$, where bit position 0 is the least significant bit of a byte. Any\n+unused bits in the final byte are set to `0`.",
+      "path": "bip-0456.md",
+      "position": 128,
+      "original_position": 128,
+      "commit_id": "6da605e9963cb800a8b8a9168635475c14ea00fe",
+      "original_commit_id": "6da605e9963cb800a8b8a9168635475c14ea00fe",
+      "in_reply_to_id": 4763110131,
+      "user": {
+        "login": "rustaceanrob",
+        "id": 102320249,
+        "node_id": "U_kgDOBhlIeQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/102320249?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/rustaceanrob",
+        "html_url": "https://github.com/rustaceanrob",
+        "followers_url": "https://api.github.com/users/rustaceanrob/followers",
+        "following_url": "https://api.github.com/users/rustaceanrob/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/rustaceanrob/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/rustaceanrob/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/rustaceanrob/subscriptions",
+        "organizations_url": "https://api.github.com/users/rustaceanrob/orgs",
+        "repos_url": "https://api.github.com/users/rustaceanrob/repos",
+        "events_url": "https://api.github.com/users/rustaceanrob/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/rustaceanrob/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "For this example, here's what I have in mind:\r\n- Split `11010010001` into 8 bit portions `11010010` `001`\r\n- Pad `001` to `00100000`\r\n- Iterate those chunks, staring with `11010010`\r\n- Pack the bits in LSB order into the byte, which gives `0x4B`\r\n- Do it again for `00100000`, which I get `0x04` (one power of two different than `0x08` in your outcomes)\r\n\r\nI decided to add this because I was packing MSB for no particular reason in the reference implementation, which of course leads to a different encoding. I thought it best to be thorough here. How does this sound?\r\n\r\n> `L` and `H` are bitstrings. Throughout this document, a bitstring is serialized to bytes least significant bit first:\r\nbit $j$ of a bitstring is stored at bit position $j \\bmod 8$ of byte $\\lfloor j / 8 \\rfloor$, where bit position 0 is\r\nthe least significant bit of a byte, bytes are serialized in ascending order, and unused bits of the final byte are\r\nset to `0`. For example, the bitstring `11010010001` is serialized as the two bytes `0x4B 0x04`.\r\n",
+      "created_at": "2026-12-03T10:49:34Z",
+      "updated_at": "2026-12-03T10:55:37Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2152#discussion_r4783545357",
+      "author_association": "MEMBER",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4783545357"
         },
         "pull_request": {
           "href": "https://api.github.com/repos/bitcoin/bips/pulls/2152"
