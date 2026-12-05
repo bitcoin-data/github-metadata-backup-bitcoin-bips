@@ -62,11 +62,11 @@
       }
     ],
     "created_at": "2026-11-25T05:13:09Z",
-    "updated_at": "2026-12-02T23:58:10Z",
+    "updated_at": "2026-12-05T16:13:54Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
-    "merge_commit_sha": "91143476d097679199cb700044eadf84e419ea9f",
+    "merge_commit_sha": "41673462952e41d4cf3fbc21e78121ef58e46dd6",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -292,12 +292,12 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6053,
-        "stargazers_count": 11058,
-        "watchers_count": 11058,
-        "size": 21776,
+        "forks_count": 6062,
+        "stargazers_count": 11102,
+        "watchers_count": 11102,
+        "size": 21837,
         "default_branch": "master",
-        "open_issues_count": 66,
+        "open_issues_count": 68,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -308,9 +308,9 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-02T23:45:32Z",
+        "pushed_at": "2026-12-04T19:10:18Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-02T18:13:25Z",
+        "updated_at": "2026-12-05T16:25:48Z",
         "allow_forking": true
       }
     },
@@ -325,7 +325,7 @@
     "deletions": 3,
     "changed_files": 2,
     "commits": 1,
-    "review_comments": 2,
+    "review_comments": 3,
     "comments": 0
   },
   "events": [
@@ -576,6 +576,60 @@
       "_links": {
         "self": {
           "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4777523445"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2367"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 65,
+      "original_line": 65,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4811946691",
+      "pull_request_review_id": 6204308321,
+      "id": 4811946691,
+      "node_id": "PRRC_kwDOAN28mc8AAAABHtB6ww",
+      "diff_hunk": "@@ -60,7 +60,9 @@ Fields of the [account object][accountobj].\n |                    |          |                 | Structure for the permitted values.            |\n |--------------------|----------|-----------------|------------------------------------------------|\n | descriptor         |          | string/array    | Account descriptor. Its structure is defined   |\n-|                    |          |                 | by `type`. See Account Object Structure.       |\n+|                    |          |                 | by `type`: a string, an array of strings for   |\n+|                    |          |                 | `multi_bip380`, or `[keys, policy]` for        |\n+|                    |          |                 | `bip388`. See Account Object Structure.        |",
+      "path": "bip-0139/field-registry.md",
+      "position": 7,
+      "original_position": 7,
+      "commit_id": "59a78f7ad4f29731adf3ab693a7af392539fa3f8",
+      "original_commit_id": "59a78f7ad4f29731adf3ab693a7af392539fa3f8",
+      "in_reply_to_id": 4777504607,
+      "user": {
+        "login": "rioyu123",
+        "id": 52408936,
+        "node_id": "MDQ6VXNlcjUyNDA4OTM2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/52408936?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/rioyu123",
+        "html_url": "https://github.com/rioyu123",
+        "followers_url": "https://api.github.com/users/rioyu123/followers",
+        "following_url": "https://api.github.com/users/rioyu123/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/rioyu123/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/rioyu123/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/rioyu123/subscriptions",
+        "organizations_url": "https://api.github.com/users/rioyu123/orgs",
+        "repos_url": "https://api.github.com/users/rioyu123/repos",
+        "events_url": "https://api.github.com/users/rioyu123/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/rioyu123/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "One concrete example for the checksum question: with the two public keys from this draft, `wsh(sortedmulti(2,@0/**,@1/**))` and its explicit `/<0;1>/*` form expand to exactly the same BIP380 descriptor. Both have checksum `fd3jrz2x` and derive the same addresses.\n\nWith the same wallet name, `ledger-bitcoin` 0.4.3 computes different wallet policy IDs for the two template strings. Changing only the name gives a third ID. This is an SDK comparison using the BIP388 reference implementation for expansion. I didn't test device registration or HMACs.\n\nI'd define `descriptor_checksum` here as the checksum of the expanded descriptor. If the backup also needs to reproduce a Ledger registration's policy ID, it would need to preserve the registered name, exact template, and ordered keys. The checksum alone can't recover them.",
+      "created_at": "2026-12-05T16:13:53Z",
+      "updated_at": "2026-12-05T16:13:53Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2367#discussion_r4811946691",
+      "author_association": "CONTRIBUTOR",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4811946691"
         },
         "pull_request": {
           "href": "https://api.github.com/repos/bitcoin/bips/pulls/2367"
