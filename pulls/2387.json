@@ -43,6 +43,15 @@
     "body": "Two fixes to the Python reference implementation in `bip-0360/ref-impl/python/p2mr.py`.\n\n**1. Accept an empty leaf script.** `tapleaf_hash()` raised `script is required` for an empty script, so `compute_merkle_root()` refused any tree with an empty leaf. BIP 341 does not forbid an empty leaf script, its tapleaf hash is well defined (compact size 0), and a tapscript leaf with an empty script is satisfied by an initial stack of `[0x01]`.\n\nAdds `p2mr_empty_leaf_script` to `p2mr_construction.json`. Its leaf hashes, Merkle root and control blocks were computed from the tagged hashes directly, not with `p2mr.py`. The other leaf is the 0xc0 leaf of `p2mr_different_version_leaves`, and its leaf hash matches the one there. On master, `p2mr.py` raises `ValueError` on this vector.\n\n**2. Bound sibling subtrees by their real depth in `compute_control_block()`.** Each sibling was hashed with `compute_merkle_root()` starting at depth 0, so the 128 limit applied to the sibling subtree on its own. For a leaf at depth 1 next to a 128-deep subtree, it returned a 33-byte control block, although `compute_merkle_root()` refuses that tree because its deepest leaf sits at depth 129. The sibling's depth is now passed through, and the case is added to the negative structure tests. On master, the new test fails.\n\nTested with `python3 p2mr.py` and `python3 -O p2mr.py`; each commit passes on its own. This touches neither `BIP360_tests()` nor the spec, and merges cleanly with #2380 and #2382.",
     "labels": [
       {
+        "id": 286161898,
+        "node_id": "MDU6TGFiZWwyODYxNjE4OTg=",
+        "url": "https://api.github.com/repos/bitcoin/bips/labels/Pending%20acceptance",
+        "name": "Pending acceptance",
+        "description": "This BIP modification requires sign-off by the champion of the BIP being modified",
+        "color": "fbca04",
+        "default": false
+      },
+      {
         "id": 10999942923,
         "node_id": "LA_kwDOAN28mc8AAAACj6XPCw",
         "url": "https://api.github.com/repos/bitcoin/bips/labels/Fixups",
@@ -53,7 +62,7 @@
       }
     ],
     "created_at": "2026-12-04T15:59:38Z",
-    "updated_at": "2026-12-05T05:56:28Z",
+    "updated_at": "2026-12-05T06:04:28Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -283,12 +292,12 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6061,
+        "forks_count": 6062,
         "stargazers_count": 11095,
         "watchers_count": 11095,
         "size": 21837,
         "default_branch": "master",
-        "open_issues_count": 66,
+        "open_issues_count": 68,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -1015,6 +1024,41 @@
       "commit_id": null,
       "commit_url": null,
       "created_at": "2026-12-05T05:54:56Z"
+    },
+    {
+      "event": "labeled",
+      "id": 38295852902,
+      "node_id": "LE_lADOAN28mc8AAAABlRLI088AAAAI6pxXZg",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/38295852902",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-05T06:04:28Z",
+      "label": {
+        "name": "Pending acceptance",
+        "color": "fbca04"
+      }
     }
   ],
   "comments": []
