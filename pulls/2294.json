@@ -52,7 +52,7 @@
       }
     ],
     "created_at": "2026-09-18T10:37:23Z",
-    "updated_at": "2026-12-06T16:45:35Z",
+    "updated_at": "2026-12-06T17:03:08Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -186,7 +186,7 @@
         "forks_count": 0,
         "stargazers_count": 0,
         "watchers_count": 0,
-        "size": 20694,
+        "size": 20675,
         "default_branch": "master",
         "open_issues_count": 0,
         "is_template": false,
@@ -338,7 +338,7 @@
     "deletions": 0,
     "changed_files": 2,
     "commits": 55,
-    "review_comments": 93,
+    "review_comments": 94,
     "comments": 16
   },
   "events": [
@@ -9755,6 +9755,60 @@
       "_links": {
         "self": {
           "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4812982091"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2294"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": 83,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4817822172",
+      "pull_request_review_id": 6211987743,
+      "id": 4817822172,
+      "node_id": "PRRC_kwDOAN28mc8AAAABHyoh3A",
+      "diff_hunk": "@@ -0,0 +1,532 @@\n+```\n+  BIP: 362\n+  Layer: Applications\n+  Title: Output Public Key Exposure Classification\n+  Authors: duncan0k <duncan0k@ark0.si>\n+  Status: Draft\n+  Type: Informational\n+  Assigned: 2026-11-02\n+  License: BSD-2-Clause OR CC0-1.0\n+  Discussion: 2026-09-03: https://delvingbitcoin.org/t/standardizing-an-exposure-classification-for-existing-outputs-pre-bip/2866\n+              2026-09-04: https://gnusha.org/pi/bitcoindev/010001a06dd4cdd9-b8082042-8750-4e9a-917e-2053c919e4c4-000000@email.amazonses.com/\n+  Version: 0.8.0\n+  Requires: 360\n+```\n+\n+## Abstract\n+\n+This document defines four exposure levels for Bitcoin outputs with respect to an adversary\n+holding a cryptographically relevant quantum computer (CRQC): `EXPOSED_AT_REST`,\n+`EXPOSED_ON_SPEND`, `NOT_EXPOSED` and `UNDETERMINED`. The first two are BIP 360's long exposure\n+and short exposure, applied to individual outputs. An output that commits only to a hash is\n+`EXPOSED_ON_SPEND` until a confirmed transaction publishes the key it hashes, or a confirmed spend\n+reveals the script it hashes or, for P2MR, a leaf and Merkle path; it is then `EXPOSED_AT_REST`,\n+unless spending through that leaf requires a post-quantum signature. No deployed output type is\n+`NOT_EXPOSED`. Levels are derived from confirmed chain data only, so implementations that see the\n+same chain and apply the same consensus rules assign the same levels. An implementation that lacks\n+the data to establish a level assigns `UNDETERMINED`.\n+\n+## Motivation\n+\n+Published estimates of the supply exposed to a CRQC range from about 25% to over 34%. The\n+difference comes from definitional choices that are rarely stated:\n+\n+- A reused script that has been spent from and still holds funds. Its key is on the chain, but\n+  some tools report it as exposed only when next spent.\n+- P2TR. The output key is a public key, but some tools treat the output as protected because the\n+  internal key is hidden.\n+- P2SH and P2WSH outputs whose script has not been revealed.\n+- Keys disclosed off-chain, for example through an xpub or a spend on a fork.\n+\n+BIP 360 lists which output types are vulnerable to long exposure and notes that other types\n+become vulnerable once their script reveals a public key. It does not specify, for a given\n+output, what counts as revealed or what to report when the history is incomplete. A holder\n+checking an address, or a custodian deciding which outputs to move first, needs every tool to give\n+the same answer for the same output.\n+\n+This document specifies those rules, with test vectors. It does not score risk or set a timeline\n+for migration. Appendix A gives an informative minimum action for each level.\n+\n+## Specification\n+\n+The key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHOULD\", \"SHOULD NOT\", and \"MAY\" in this document\n+are to be interpreted as described in RFC 2119.\n+\n+### Terminology\n+\n+* **Public key**: a point on secp256k1, encoded as compressed (`02`, `03`), uncompressed (`04`),\n+  hybrid (`06`, `07`) or x-only ([BIP 340](bip-0340.mediawiki)). An x-only key covers both\n+  points with its x-coordinate.\n+* **Published**: included in a confirmed transaction, in a `scriptPubKey`, a `scriptSig` or a\n+  witness.\n+* **Disclosed**: an output is disclosed if it meets the structural or derived condition of\n+  `EXPOSED_AT_REST`.\n+* **Long exposure** and **short exposure**: the two attacks defined in\n+  [BIP 360](bip-0360.mediawiki), on public keys that are on the chain and on public keys that are\n+  in the mempool while a spend is unconfirmed.\n+* **Requires a post-quantum signature**: a way of spending an output requires a post-quantum\n+  signature if, under the consensus rules in force, no one can use it without a valid post-quantum\n+  signature made for that spend with a key the output commits to. A script that accepts any key,\n+  or a signature already published, does not. `NOT_EXPOSED` and the derived condition use this\n+  sense.\n+\n+Unconfirmed transactions and stale blocks MUST NOT be used to determine an exposure level.\n+Disclosure in them is not a property of the chain and may never become one. Implementations MAY\n+report it separately; see [Out-of-Band Disclosure](#out-of-band-disclosure).\n+\n+### Exposure Levels\n+\n+Each output has exactly one level.\n+\n+#### `EXPOSED_AT_REST`\n+\n+A quantum adversary can derive a private key offline and spend the output at any time, with no warning",
+      "path": "bip-0362.md",
+      "position": 1,
+      "original_position": 83,
+      "commit_id": "e6550b9fc0383959ad75ec54017d8ceda4a41b08",
+      "original_commit_id": "e6550b9fc0383959ad75ec54017d8ceda4a41b08",
+      "in_reply_to_id": 4812982091,
+      "user": {
+        "login": "duncan0k",
+        "id": 323069825,
+        "node_id": "U_kgDOE0GngQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/323069825?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/duncan0k",
+        "html_url": "https://github.com/duncan0k",
+        "followers_url": "https://api.github.com/users/duncan0k/followers",
+        "following_url": "https://api.github.com/users/duncan0k/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/duncan0k/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/duncan0k/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/duncan0k/subscriptions",
+        "organizations_url": "https://api.github.com/users/duncan0k/orgs",
+        "repos_url": "https://api.github.com/users/duncan0k/repos",
+        "events_url": "https://api.github.com/users/duncan0k/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/duncan0k/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "Yes, as written, `EXPOSED_AT_REST` covers that output. The structural rule asks whether the `scriptPubKey` contains a valid public key, not whether the keys in it are enough to spend the output. You are right that the first sentence said more than that, so I reworded the opening in 0aa9b95. The rules, table and test vectors are unchanged.",
+      "created_at": "2026-12-06T17:03:08Z",
+      "updated_at": "2026-12-06T17:03:08Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2294#discussion_r4817822172",
+      "author_association": "NONE",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4817822172"
         },
         "pull_request": {
           "href": "https://api.github.com/repos/bitcoin/bips/pulls/2294"
