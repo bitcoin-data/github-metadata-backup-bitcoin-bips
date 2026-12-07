@@ -61,7 +61,7 @@
       }
     ],
     "created_at": "2026-09-21T09:02:27Z",
-    "updated_at": "2026-12-07T05:54:49Z",
+    "updated_at": "2026-12-07T16:29:04Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -173,7 +173,7 @@
         "forks_count": 0,
         "stargazers_count": 0,
         "watchers_count": 0,
-        "size": 20709,
+        "size": 20673,
         "default_branch": "master",
         "open_issues_count": 17,
         "is_template": false,
@@ -186,7 +186,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-11-23T17:49:27Z",
+        "pushed_at": "2026-12-07T07:56:33Z",
         "created_at": "2026-09-03T05:13:41Z",
         "updated_at": "2026-09-21T08:24:58Z",
         "allow_forking": true
@@ -293,11 +293,11 @@
         "homepage": "",
         "language": "Wikitext",
         "forks_count": 6076,
-        "stargazers_count": 11120,
-        "watchers_count": 11120,
+        "stargazers_count": 11128,
+        "watchers_count": 11128,
         "size": 21844,
         "default_branch": "master",
-        "open_issues_count": 74,
+        "open_issues_count": 76,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -310,7 +310,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-06T02:46:07Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-07T05:42:24Z",
+        "updated_at": "2026-12-07T16:27:31Z",
         "allow_forking": true
       }
     },
@@ -325,7 +325,7 @@
     "deletions": 0,
     "changed_files": 20,
     "commits": 5,
-    "review_comments": 24,
+    "review_comments": 26,
     "comments": 12
   },
   "events": [
@@ -3378,6 +3378,114 @@
       "start_side": null,
       "line": 103,
       "original_line": 103,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4828420625",
+      "pull_request_review_id": 6225161918,
+      "id": 4828420625,
+      "node_id": "PRRC_kwDOAN28mc8AAAABH8vaEQ",
+      "diff_hunk": "@@ -0,0 +1,879 @@\n+<pre>\n+  BIP: ?\n+  Title: NestedMuSig2 for BIP340-compatible Signatures\n+  Authors: Beulah Evanjalin <beulahebenezer777@gmail.com>\n+  Status: Draft\n+  Type: Specification\n+  Assigned: ?\n+  License: BSD-3-Clause\n+  Discussion: 2026-11-19: https://groups.google.com/g/bitcoindev/c/eSgxP8NmEnA/m/oSxrtE9jAQAJ\n+  Requires: 327, 340\n+</pre>\n+\n+__TOC__\n+\n+==Introduction==\n+\n+===Abstract===\n+\n+This document specifies NestedMuSig2, a recursive variant of [https://github.com/bitcoin/bips/blob/master/bip-0327.mediawiki BIP327] MuSig2 based on the construction introduced by [[https://eprint.iacr.org/2026/223|Nested MuSig2]]. NestedMuSig2 permits a participant at a MuSig2 aggregation node to be represented by the aggregate public key of another MuSig2 signing group, thereby forming a tree of nested signing groups.\n+\n+The leaf signers in the tree cooperate to produce a single [https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki BIP340]-compatible Schnorr signature under the root aggregate public key. The final signature uses the ordinary 64-byte BIP340 signature encoding and is verified using the ordinary 32-byte BIP340 x-only public-key encoding. Verification requires no knowledge of the internal nesting structure or the leaf signer set.\n+\n+===Copyright===\n+\n+This document is licensed under the 3-clause BSD license.\n+\n+===Motivation===\n+\n+[https://github.com/bitcoin/bips/blob/master/bip-0327.mediawiki BIP327] specifies MuSig2, an ''n''-of-''n'' multi-signature protocol that supports non-interactive public-key aggregation and allows multiple signers to cooperatively produce an ordinary [https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki BIP340] Schnorr signature under the resulting aggregate public key. MuSig2 signing consists of two communication rounds; signers first provide public nonces and subsequently provide partial signatures.\n+\n+[https://github.com/bitcoin/bips/blob/master/bip-0327.mediawiki BIP327] treats the participant public keys as a single, flat key-aggregation set. In some protocols, however, a logical participant may itself be represented by a MuSig2 signing group. Replacing such a group by all of its individual participant keys at the outer aggregation level removes the distinction between the subgroup and the outer signing group. In particular, the subgroup's participant keys become part of the outer key-aggregation set and the outer signing protocol must coordinate with the individual leaf signers rather than with a single aggregate public key representing the subgroup.\n+\n+NestedMuSig2 provides recursive composition by allowing a participant public key at one aggregation node to be the child of a Musig2 aggregation node. Repeating this construction forms a tree of signing groups whose root is represented by a single aggregate public key. \n+\n+The construction preserves the external BIP340 interface. The completed protocol produces a BIP340 Schnorr signature under the root aggregate public key, and ordinary BIP340 verification does not require knowledge of the underlying signer tree. In particular, a participant represented by an aggregate public key need not reveal to participants outside that subgroup whether that public key represents an individual signer or a further nested MuSig2 group.\n+\n+NestedMuSig2 remains an ''n''-of-''n'' construction at each MuSig2 aggregation node. Nesting does not provide ''t''-of-''n'' threshold signing; each MuSig2 node on the signing tree must ultimately include every participant required for the signing session.\n+\n+Nested signing retains MuSig2's nonce-contribution and partial-signature stages, while contributions are recursively processed through the aggregation tree. This specification defines the additional key, nonce, session, signing, partial-signature verification, and signature-aggregation rules required to perform that recursive composition while producing a BIP340-compatible final signature.\n+\n+==Overview==\n+\n+NestedMuSig2 arranges signers in a tree. The leaves hold individual signing keys, and each group combines its participants' contributions before passing a single contribution to its parent. The root produces the final signature. Every participant in each group is required to sign.\n+\n+===Optionality of Features===\n+\n+As in BIP327, implementations may omit features that their applications do not need. Optional features include:\n+* Applying plain tweaks after X-only tweaks at the root.\n+* Applying root aggregate-key tweaks at all.\n+* Supporting messages whose length is not exactly 32 bytes.\n+* Identifying a disruptive participant after an abort; aborting when an algorithm requires it remains mandatory.\n+* Supporting duplicate participant public keys within an aggregation node, including keys representing nested groups.\n+\n+Implementations must reject unsupported inputs rather than silently ignore them. For example, an implementation restricted to 32-byte messages must fail when given a message of another length. Tests for unsupported features may expect rejection or be skipped where appropriate. The reference implementation continues to support all specified features and run all required test-vector suites.",
+      "path": "bip-nested-musig2.mediawiki",
+      "position": 54,
+      "original_position": 54,
+      "commit_id": "c0a867d8278921342e7603d70af25c10542da606",
+      "original_commit_id": "c0a867d8278921342e7603d70af25c10542da606",
+      "in_reply_to_id": 4771825346,
+      "user": {
+        "login": "BEULAHEVANJALIN",
+        "id": 44082588,
+        "node_id": "MDQ6VXNlcjQ0MDgyNTg4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/44082588?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/BEULAHEVANJALIN",
+        "html_url": "https://github.com/BEULAHEVANJALIN",
+        "followers_url": "https://api.github.com/users/BEULAHEVANJALIN/followers",
+        "following_url": "https://api.github.com/users/BEULAHEVANJALIN/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/BEULAHEVANJALIN/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/BEULAHEVANJALIN/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/BEULAHEVANJALIN/subscriptions",
+        "organizations_url": "https://api.github.com/users/BEULAHEVANJALIN/orgs",
+        "repos_url": "https://api.github.com/users/BEULAHEVANJALIN/repos",
+        "events_url": "https://api.github.com/users/BEULAHEVANJALIN/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/BEULAHEVANJALIN/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "Thanks for pointing this out! I initially followed the convention used in BIP327 and BIP340, but used capitalised keywords in a few places to emphasise certain requirements.\r\n\r\nI agree that following RFC2119/8174 would make the distinction between requirements and recommendations clearer for implementers. I'll go through the spec again, check the intended semantics of each statement and will make sure the terminology is consistent throughout with the RFC conventions.",
+      "created_at": "2026-12-07T16:26:01Z",
+      "updated_at": "2026-12-07T16:26:01Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2297#discussion_r4828420625",
+      "author_association": "NONE",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4828420625"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2297"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 54,
+      "original_line": 54,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4828466566",
+      "pull_request_review_id": 6225221030,
+      "id": 4828466566,
+      "node_id": "PRRC_kwDOAN28mc8AAAABH8yNhg",
+      "diff_hunk": "@@ -0,0 +1,879 @@\n+<pre>\n+  BIP: ?\n+  Title: NestedMuSig2 for BIP340-compatible Signatures\n+  Authors: Beulah Evanjalin <beulahebenezer777@gmail.com>\n+  Status: Draft\n+  Type: Specification\n+  Assigned: ?\n+  License: BSD-3-Clause\n+  Discussion: 2026-11-19: https://groups.google.com/g/bitcoindev/c/eSgxP8NmEnA/m/oSxrtE9jAQAJ\n+  Requires: 327, 340\n+</pre>\n+\n+__TOC__\n+\n+==Introduction==\n+\n+===Abstract===\n+\n+This document specifies NestedMuSig2, a recursive variant of [https://github.com/bitcoin/bips/blob/master/bip-0327.mediawiki BIP327] MuSig2 based on the construction introduced by [[https://eprint.iacr.org/2026/223|Nested MuSig2]]. NestedMuSig2 permits a participant at a MuSig2 aggregation node to be represented by the aggregate public key of another MuSig2 signing group, thereby forming a tree of nested signing groups.\n+\n+The leaf signers in the tree cooperate to produce a single [https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki BIP340]-compatible Schnorr signature under the root aggregate public key. The final signature uses the ordinary 64-byte BIP340 signature encoding and is verified using the ordinary 32-byte BIP340 x-only public-key encoding. Verification requires no knowledge of the internal nesting structure or the leaf signer set.\n+\n+===Copyright===\n+\n+This document is licensed under the 3-clause BSD license.\n+\n+===Motivation===\n+\n+[https://github.com/bitcoin/bips/blob/master/bip-0327.mediawiki BIP327] specifies MuSig2, an ''n''-of-''n'' multi-signature protocol that supports non-interactive public-key aggregation and allows multiple signers to cooperatively produce an ordinary [https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki BIP340] Schnorr signature under the resulting aggregate public key. MuSig2 signing consists of two communication rounds; signers first provide public nonces and subsequently provide partial signatures.\n+\n+[https://github.com/bitcoin/bips/blob/master/bip-0327.mediawiki BIP327] treats the participant public keys as a single, flat key-aggregation set. In some protocols, however, a logical participant may itself be represented by a MuSig2 signing group. Replacing such a group by all of its individual participant keys at the outer aggregation level removes the distinction between the subgroup and the outer signing group. In particular, the subgroup's participant keys become part of the outer key-aggregation set and the outer signing protocol must coordinate with the individual leaf signers rather than with a single aggregate public key representing the subgroup.\n+\n+NestedMuSig2 provides recursive composition by allowing a participant public key at one aggregation node to be the child of a Musig2 aggregation node. Repeating this construction forms a tree of signing groups whose root is represented by a single aggregate public key. \n+\n+The construction preserves the external BIP340 interface. The completed protocol produces a BIP340 Schnorr signature under the root aggregate public key, and ordinary BIP340 verification does not require knowledge of the underlying signer tree. In particular, a participant represented by an aggregate public key need not reveal to participants outside that subgroup whether that public key represents an individual signer or a further nested MuSig2 group.\n+\n+NestedMuSig2 remains an ''n''-of-''n'' construction at each MuSig2 aggregation node. Nesting does not provide ''t''-of-''n'' threshold signing; each MuSig2 node on the signing tree must ultimately include every participant required for the signing session.\n+\n+Nested signing retains MuSig2's nonce-contribution and partial-signature stages, while contributions are recursively processed through the aggregation tree. This specification defines the additional key, nonce, session, signing, partial-signature verification, and signature-aggregation rules required to perform that recursive composition while producing a BIP340-compatible final signature.\n+\n+==Overview==\n+\n+NestedMuSig2 arranges signers in a tree. The leaves hold individual signing keys, and each group combines its participants' contributions before passing a single contribution to its parent. The root produces the final signature. Every participant in each group is required to sign.\n+\n+===Optionality of Features===\n+\n+As in BIP327, implementations may omit features that their applications do not need. Optional features include:\n+* Applying plain tweaks after X-only tweaks at the root.\n+* Applying root aggregate-key tweaks at all.\n+* Supporting messages whose length is not exactly 32 bytes.\n+* Identifying a disruptive participant after an abort; aborting when an algorithm requires it remains mandatory.\n+* Supporting duplicate participant public keys within an aggregation node, including keys representing nested groups.\n+\n+Implementations must reject unsupported inputs rather than silently ignore them. For example, an implementation restricted to 32-byte messages must fail when given a message of another length. Tests for unsupported features may expect rejection or be skipped where appropriate. The reference implementation continues to support all specified features and run all required test-vector suites.\n+\n+===Public Key Aggregation===\n+\n+Key aggregation proceeds from the leaves toward the root. Each group sorts its participants' public keys with ''KeySort'' and combines them with ''KeyAgg''. Its aggregate plain public key then represents the group in its parent's key aggregation. This continues until the root aggregate public key is obtained. Key aggregation uses only public information and can be completed before a signing session begins.\n+\n+===Tweaking the Aggregate Key===\n+\n+The root aggregate key can optionally be tweaked using BIP327 ''ApplyTweak'', for example for BIP32 derivation or a Taproot output. Aggregate-key tweaks apply only at the root; intermediate group keys remain untweaked. All signers use the same ordered tweaks and tweak modes. The final signature is verified under the resulting root X-only public key.\n+\n+===General Signing Flow===\n+\n+'''Round 1: Nonce generation and aggregation.'''\n+Each leaf signer runs ''NonceGen'', keeps its secret nonce private, and sends its public nonce to its group. Each group combines its participants' public nonces with ''NonceAgg''. A non-root group then runs ''NonceAggExt'' to bind this internal aggregate nonce to its aggregate key before forwarding the resulting external nonce to its parent. This continues up to the root. This round can take place before the message is known.\n+\n+Before round 2, each signer obtains the message, root tweaks, cosigner public keys at each level on its path, and the internal aggregate nonces along that path, including the root's. These form its ''[[#session-context|Session Context]]'' and let it account for every aggregation level when signing.\n+\n+'''Round 2: Partial signing and aggregation.'''\n+Each leaf signer runs ''Sign'' using its secret key, secret nonce, and [[#session-context|Session Context]]. Each non-root group combines its participants' partial signatures with ''PartialSigAggIntermediate'' and forwards one partial signature to its parent. The root uses ''PartialSigAgg'' to combine its participants' contributions and account for any root tweaks, producing the final BIP340 signature. Contributions can be checked with ''PartialSigVerify'', and the completed signature can be checked with ordinary BIP340 verification.\n+\n+A secret nonce must be used for only one signing attempt, even if that attempt fails.\n+\n+===Identifying Disruptive Signers===\n+\n+Before combining partial signatures, an aggregator can use ''[[#partial-signature-verification|PartialSigVerify]]'' to check each participant's contribution against its public key, public nonce, and [[#session-context|Session Context]]. For a leaf signer, this uses its individual key and nonce. For a nested group, it uses the group's aggregate plain public key, external nonce, and Session Context truncated to its position in the parent group.\n+\n+A failed check identifies an invalid contribution for that session. If the participant is a nested group, the parent can identify the failing group; finding a particular leaf requires checking the contributions inside that group. Applications needing this information should retain participant contributions and ensure that the parties agree on the session being checked. Not every abort can be attributed to an individual signer; see [[#identifiable-aborts|Identifiable Aborts]].\n+\n+==Specification==\n+\n+This specification builds directly on [https://github.com/bitcoin/bips/blob/master/bip-0327.mediawiki BIP327]. Unless explicitly stated otherwise, the notation, secp256k1 constants, point operations, serialization functions, and tagged-hash construction defined in BIP327 apply to this specification. In particular, this specification uses the BIP327 functions ''int(x)'', ''bytes(k, x)'', ''xbytes'', ''cbytes'', ''cbytes_ext'', ''cpoint'', ''cpoint_ext'', and ''has_even_y'', and the tagged hash construction ''hash<sub>tag</sub>(x)''.\n+\n+The following BIP327 algorithms are used unchanged:\n+* ''IndividualPubkey''\n+* ''KeySort''\n+* ''KeyAgg''\n+* ''KeyAggCoeff''\n+* ''GetXonlyPubkey''\n+* ''GetPlainPubkey''\n+* ''ApplyTweak''\n+* ''NonceGen''\n+* ''NonceAgg''\n+\n+All input requirements, failure conditions, serialization rules, and blame requirements for those algorithms apply whenever this specification invokes them.\n+\n+The [https://github.com/bitcoin/bips/blob/master/bip-0327.mediawiki#session-context BIP327 Session Context] and the algorithms ''GetSessionValues'', ''GetSessionKeyAggCoeff'', ''Sign'', ''PartialSigVerify'', ''PartialSigVerifyInternal'', and ''PartialSigAgg'' are replaced by the nested versions specified below. This specification additionally defines ''NonceAggExt'' for converting the internal aggregate nonce of a nested group into the first-round nonce contribution by which that group is represented at its parent aggregation node. This specification reuses only the BIP327 algorithms explicitly identified above. This specification does not specify other BIP327 signing algorithms, including DeterministicSign, for NestedMuSig2 sessions.\n+\n+As in BIP327, an algorithm instruction to ''fail'' means the algorithm terminates without producing its normal output. An instruction to ''fail and blame'' a party additionally identifies the party whose invalid protocol contribution caused the failure. This specification does not require a particular API error type or serialization for such failures.\n+\n+The [https://eprint.iacr.org/2026/223 Nested MuSig2] paper describes its construction over an abstract prime-order group. This specification instantiates that construction over secp256k1 using BIP327 key aggregation, BIP327's two-nonce representation, and the concrete tagged hashes specified below. This specification defines Bitcoin-specific serialization and aggregate-key tweaking rules that are not part of the abstract construction in the paper.\n+\n+===Notation===\n+\n+The following notation is used in addition to the notation of BIP327. A signing session is described from the perspective of one leaf signer and the unique path from that leaf to the root aggregation node.\n+\n+The symbol ''p'' denotes the order of the prime-order group in the Nested MuSig2 paper. In this specification, the corresponding scalar modulus is the secp256k1 group order ''n''. This is distinct from the BIP327 constant ''p'', which denotes the secp256k1 field size.\n+\n+The paper uses an abstract key-aggregation hash ''H<sub>agg</sub>'', a message-independent intermediate nonce hash ''H<sub>non</sub>'', a distinct message-dependent root nonce hash ''H̅<sub>non</sub>'', and a signature challenge hash ''H<sub>sig</sub>''. \n+\n+This specification instantiates their roles as follows:\n+* Key aggregation uses the optimized BIP327 ''KeyAgg'' and ''KeyAggCoeff'' construction independently at every aggregation node.\n+* The message-independent intermediate nonce hash is instantiated by ''hash<sub>NestedMuSig/aggnoncecoef</sub>''.\n+* The message-dependent root nonce hash is instantiated by the unchanged BIP327 ''hash<sub>MuSig/noncecoef</sub>'' computation.\n+* The signature challenge is instantiated by ''hash<sub>BIP0340/challenge</sub>''.\n+* ''&Lambda;'' is the number of aggregation nodes on the path from the leaf signer to the root, with ''&Lambda; &ge; 1''. Levels are indexed ''d = 0, ..., &Lambda;−1'' from the root toward the leaf. Level ''0'' is the root aggregation node and level ''&Lambda;−1'' is the aggregation node in which the leaf signer participates directly. Thus, ''&Lambda; = 1'' represents the flat BIP327 case. Different leaves in the same signer tree can have different values of ''&Lambda;''.\n+* The following values are defined relative to the leaf signer whose computation is being described. They are not global values associated with all nodes at a particular tree depth.\n+** ''pk<sub>d</sub>'' is the 33-byte plain public key by which the signer is represented at level ''d''. At level ''&Lambda;−1'', ''pk<sub>&Lambda;−1</sub>'' is the signer's individual plain public key. For ''d < &Lambda;−1'', ''pk<sub>d</sub>'' is the plain aggregate public key of the aggregation node on the signer's path. It corresponds to ''pk<sub>1,d</sub>'' in the Nested MuSig2 paper.\n+** ''T<sub>d</sub>'' is the multiset of all other participant plain public keys at level ''d'', excluding the distinguished participant occurrence represented by ''pk<sub>d</sub>''. An element of ''T<sub>d</sub>'' may represent either an individual signer or a nested signing group.<br>Duplicate public keys are permitted as in BIP327. Therefore ''T<sub>d</sub>'' may contain one or more occurrences whose 33-byte serialization is equal to ''pk<sub>d</sub>''. ''T<sub>d</sub>'' may also be empty.\n+** ''L<sub>d</sub>'' is the lexicographically sorted BIP327 key list formed from exactly one distinguished occurrence of ''pk<sub>d</sub>'' together with every occurrence in ''T<sub>d</sub>''.<br>For ''d > 0'', let ''keyagg_ctx<sub>d</sub> = KeyAgg(L<sub>d</sub>)'' and ''pk<sub>d−1</sub> = GetPlainPubkey(keyagg_ctx<sub>d</sub>)''.<br>Thus, ''pk<sub>d−1</sub>'' is the 33-byte plain aggregate public key by which the level-''d'' aggregation node participates at level ''d−1''.<br>''GetPlainPubkey(KeyAgg(L<sub>0</sub>))'' is the root aggregate plain public key.\n+** ''a<sub>d</sub>'' is the BIP327 key-aggregation coefficient ''a<sub>d</sub> = KeyAggCoeff(L<sub>d</sub>, pk<sub>d</sub>)''.<br>The product ''a<sub>0</sub>·a<sub>1</sub>·...·a<sub>&Lambda;−1</sub> mod n'' is the leaf signer's recursive key-aggregation coefficient.\n+* ''out<sub>d</sub>'' is the 66-byte internal aggregate nonce of the aggregation node at level ''d'' on the signer's path. It is the output of BIP327 ''NonceAgg'' applied to the first-round contributions of that node's participants.<br>For ''d > 0'', ''out<sub>d</sub>'' is not itself the contribution sent to the parent node. Instead, the node is represented at level ''d−1'' by ''NonceAggExt(out<sub>d</sub>, pk<sub>d−1</sub>)''.<br>The sequence ''(out<sub>0</sub>, ..., out<sub>&Lambda;−1</sub>)'' is called the signer's '''nonce path'''.\n+* For ''d = 1, ..., &Lambda;−1'', ''b<sub>d</sub> = AggNonceCoeffHash(out<sub>d</sub>, cpoint(pk<sub>d−1</sub>))'' is the message-independent intermediate nonce-binding factor defined in [[#external-nonce-aggregation|External Nonce Aggregation]]. It hashes the internal aggregate nonce followed by the 32-byte X-only encoding of the aggregate point. It is the same coefficient used by ''NonceAggExt'' when constructing the internal node's external nonce.\n+* ''b<sub>0</sub>'' is the root nonce-binding factor computed according to BIP327 from ''out<sub>0</sub>'', the final root X-only aggregate public key, and the message. If root-level aggregate-key tweaks are applied, use the public key after those tweaks.<br>''b<sub>0</sub>'' is the only nonce-binding factor that commits directly to the message.\n+* ''b&#780;'' is the accumulated nonce-binding factor ''b&#780; = b<sub>0</sub>·b<sub>1</sub>·...·b<sub>&Lambda;−1</sub> mod n''.<br>Because this specification uses the BIP327 two-nonce construction, ''b&#780;'' is the coefficient multiplying the leaf signer's second secret nonce in its nested partial-signature equation.\n+* ''c'' is the BIP340 challenge ''c = int(hash<sub>BIP0340/challenge</sub>(xbytes(R) || xbytes(Q) || m)) mod n'', where ''Q'' is the final root aggregate public key and ''R'' is the final effective nonce point.\n+* ''c&#780;'' is the accumulated challenge coefficient ''c&#780; = c·a<sub>0</sub>·a<sub>1</sub>·...·a<sub>&Lambda;−1</sub> mod n''. It is the coefficient multiplying the leaf signer's secret-key contribution.\n+* Let ''out<sub>0</sub> = cbytes_ext(R<sub>1,0</sub>) || cbytes_ext(R<sub>2,0</sub>)''. Compute ''R' = R<sub>1,0</sub> + b<sub>0</sub>·R<sub>2,0</sub>''.<br>If ''R'' is the point at infinity, let ''R = G''; otherwise, let ''R = R''. This is the unchanged BIP327 root effective-nonce rule.<br>Intermediate binding factors do not appear explicitly in this root expression because they have already been incorporated into nested nonce contributions by preceding invocations of ''NonceAggExt''.\n+\n+\n+===Tagged Hashes===\n+\n+Tagged hashes use the BIP340 construction ''SHA256(SHA256(tag) || SHA256(tag) || x)'', where ''tag'' is encoded as a UTF-8 byte string.\n+\n+{| class=\"wikitable\"\n+|-\n+! Tag string !! Purpose\n+|-\n+| <code>KeyAgg list</code>, <code>KeyAgg coefficient</code>",
+      "path": "bip-nested-musig2.mediawiki",
+      "position": 141,
+      "original_position": 141,
+      "commit_id": "c0a867d8278921342e7603d70af25c10542da606",
+      "original_commit_id": "c0a867d8278921342e7603d70af25c10542da606",
+      "in_reply_to_id": 4772117545,
+      "user": {
+        "login": "BEULAHEVANJALIN",
+        "id": 44082588,
+        "node_id": "MDQ6VXNlcjQ0MDgyNTg4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/44082588?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/BEULAHEVANJALIN",
+        "html_url": "https://github.com/BEULAHEVANJALIN",
+        "followers_url": "https://api.github.com/users/BEULAHEVANJALIN/followers",
+        "following_url": "https://api.github.com/users/BEULAHEVANJALIN/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/BEULAHEVANJALIN/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/BEULAHEVANJALIN/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/BEULAHEVANJALIN/subscriptions",
+        "organizations_url": "https://api.github.com/users/BEULAHEVANJALIN/orgs",
+        "repos_url": "https://api.github.com/users/BEULAHEVANJALIN/repos",
+        "events_url": "https://api.github.com/users/BEULAHEVANJALIN/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/BEULAHEVANJALIN/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "Thanks for the suggestion! Both of these tags are inherited from BIP327. Changing them would affect the key aggregation coefficients and break compatibility with BIP327 in the flat case. I'd prefer to keep them unchanged so that existing KeyAgg implementations can be reused directly.\r\n\r\nFor any newly introduced tags, though, I agree that the slash-separated convention makes sense.",
+      "created_at": "2026-12-07T16:29:04Z",
+      "updated_at": "2026-12-07T16:29:04Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2297#discussion_r4828466566",
+      "author_association": "NONE",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4828466566"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2297"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 141,
+      "original_line": 141,
       "side": "RIGHT"
     }
   ]
