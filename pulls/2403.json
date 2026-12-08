@@ -43,7 +43,7 @@
     "body": "Two small editorial changes to BIP 360. No change to the specification.\n\n- **Source for the Shor operation count.** The footnote in Motivation says Shor's algorithm \"is believed to need 10^8 operations\" without a source or a unit. This keeps the order of magnitude, names the unit (Toffoli gates) and cites the 2026 resource estimate by Babbush et al. ([ePrint 2026/625](https://eprint.iacr.org/2026/625)), which reports circuits of at most 70 to 90 million Toffoli gates for 256-bit ECDLP on secp256k1.\n- **QBIP link.** \"Other Methods\" points to qbip.org for the proposal by Jameson Lopp and others. That proposal is now BIP 361 in this repository, so the link goes there instead.",
     "labels": [],
     "created_at": "2026-12-07T22:58:18Z",
-    "updated_at": "2026-12-07T22:58:18Z",
+    "updated_at": "2026-12-07T23:07:10Z",
     "mergeable": true,
     "mergeable_state": "unstable",
     "merged": false,
@@ -154,7 +154,7 @@
         "forks_count": 0,
         "stargazers_count": 0,
         "watchers_count": 0,
-        "size": 21858,
+        "size": 21895,
         "default_branch": "master",
         "open_issues_count": 0,
         "is_template": false,
@@ -307,7 +307,7 @@
     "changed_files": 1,
     "commits": 1,
     "review_comments": 0,
-    "comments": 0
+    "comments": 1
   },
   "events": [
     {
@@ -349,6 +349,64 @@
         "date": "2026-12-07T22:57:37Z"
       },
       "sha": "d47a15471e5840c3af578422562d44c2d4f1ce8b"
+    },
+    {
+      "event": "commented",
+      "id": 7499006271,
+      "node_id": "IC_kwDOAN28mc8AAAABvvnBPw",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7499006271",
+      "actor": {
+        "login": "ElChefZ",
+        "id": 360058350,
+        "node_id": "U_kgDOFXYN7g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/360058350?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ElChefZ",
+        "html_url": "https://github.com/ElChefZ",
+        "followers_url": "https://api.github.com/users/ElChefZ/followers",
+        "following_url": "https://api.github.com/users/ElChefZ/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/ElChefZ/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/ElChefZ/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/ElChefZ/subscriptions",
+        "organizations_url": "https://api.github.com/users/ElChefZ/orgs",
+        "repos_url": "https://api.github.com/users/ElChefZ/repos",
+        "events_url": "https://api.github.com/users/ElChefZ/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/ElChefZ/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-07T23:07:10Z",
+      "updated_at": "2026-12-07T23:07:10Z",
+      "author_association": "NONE",
+      "body": "A related question for the BIP 360 authors, outside the scope of this PR (issues are disabled in this repository, so I am raising it here):\r\n\r\n**Script Validation does not say to fail when the last bit of `c[0]` is 0.** The section says: \"To maintain leaf version encoding compatibility the last bit of c[0] is unused and must be 1.\" Every other requirement in that list is written as an explicit failure step (\"Fail if …\"), but this one is not, so it is not clear whether a control block with `c[0] & 1 == 0` is invalid, only non-standard, or ignored.\r\n\r\nThe footnote's rationale (catching implementations that read the leaf version as `c[0]` instead of `c[0] & 0xfe`) only works if a 0 bit is a consensus failure. If that is the intent, I suggest adding \"Fail if `c[0] & 1` is not 1.\" and a matching invalid spend in the test vectors. Happy to open a separate PR if the authors agree.",
+      "user": {
+        "login": "ElChefZ",
+        "id": 360058350,
+        "node_id": "U_kgDOFXYN7g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/360058350?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ElChefZ",
+        "html_url": "https://github.com/ElChefZ",
+        "followers_url": "https://api.github.com/users/ElChefZ/followers",
+        "following_url": "https://api.github.com/users/ElChefZ/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/ElChefZ/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/ElChefZ/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/ElChefZ/subscriptions",
+        "organizations_url": "https://api.github.com/users/ElChefZ/orgs",
+        "repos_url": "https://api.github.com/users/ElChefZ/repos",
+        "events_url": "https://api.github.com/users/ElChefZ/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/ElChefZ/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2403#issuecomment-7499006271",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2403"
     }
   ],
   "comments": []
