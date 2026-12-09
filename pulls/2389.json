@@ -12,7 +12,7 @@
     "review_comments_url": "https://api.github.com/repos/bitcoin/bips/pulls/2389/comments",
     "review_comment_url": "https://api.github.com/repos/bitcoin/bips/pulls/comments%7B/number%7D",
     "comments_url": "https://api.github.com/repos/bitcoin/bips/issues/2389/comments",
-    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
+    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/bd0bdedee98e54f78b091c39c8f626ee8fe4c912",
     "number": 2389,
     "state": "open",
     "locked": false,
@@ -53,11 +53,11 @@
       }
     ],
     "created_at": "2026-12-05T02:21:59Z",
-    "updated_at": "2026-12-09T18:43:03Z",
+    "updated_at": "2026-12-09T19:51:36Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
-    "merge_commit_sha": "b76a69f88765c3030404bca7c9d9ade0aabbbe7a",
+    "merge_commit_sha": "33d0e6410fafdbac5f85c8e0be0bd90ced697d49",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -65,7 +65,7 @@
     "head": {
       "label": "macgyver13:bip375-vector-regen",
       "ref": "bip375-vector-regen",
-      "sha": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
+      "sha": "bd0bdedee98e54f78b091c39c8f626ee8fe4c912",
       "user": {
         "login": "macgyver13",
         "id": 4712150,
@@ -178,7 +178,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-04T21:22:05Z",
+        "pushed_at": "2026-12-09T19:51:34Z",
         "created_at": "2025-09-04T13:56:58Z",
         "updated_at": "2026-07-29T20:07:48Z",
         "allow_forking": true
@@ -187,7 +187,7 @@
     "base": {
       "label": "bitcoin:master",
       "ref": "master",
-      "sha": "c597d68e983096f623817c9feb1692d46722eb89",
+      "sha": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
       "user": {
         "login": "bitcoin",
         "id": 528860,
@@ -284,9 +284,9 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6077,
-        "stargazers_count": 11138,
-        "watchers_count": 11138,
+        "forks_count": 6079,
+        "stargazers_count": 11140,
+        "watchers_count": 11140,
         "size": 21881,
         "default_branch": "master",
         "open_issues_count": 78,
@@ -302,7 +302,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-09T15:20:18Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-09T09:49:32Z",
+        "updated_at": "2026-12-09T19:56:41Z",
         "allow_forking": true
       }
     },
@@ -321,486 +321,6 @@
     "comments": 0
   },
   "events": [
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKDk2Njc4M2YwNzFjNmM4Nzc0YjNiMTg1ZDk2ZGRhYTA1Nzk5MWEwMDI",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/966783f071c6c8774b3b185d96ddaa057991a002",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/966783f071c6c8774b3b185d96ddaa057991a002",
-      "tree": {
-        "sha": "a00a2ae683cae058e29f71dc9cf7326955edb58e",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/a00a2ae683cae058e29f71dc9cf7326955edb58e"
-      },
-      "verification": {
-        "verified": true,
-        "reason": "valid",
-        "payload": "tree a00a2ae683cae058e29f71dc9cf7326955edb58e\nparent 1c7f8c0385d6984efd52e6e05f9cc087f9608b54\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1795201842 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796419306 -0500\nchange-id ymosvxyrmpkkywktswrxouvyytmmnoxv\n\nBIP-375: allow taproot SIGHASH_DEFAULT and check signature sighash types\n\nThe Signer rules now allow SIGHASH_DEFAULT for a taproot input. Clarify\nthat the sighash type means PSBT_IN_SIGHASH_TYPE or a signature's type.\n\nThe validator accepts SIGHASH_DEFAULT on a taproot input. It also checks\nthe sighash type of every signature in the PSBT signature fields, not\nonly PSBT_IN_SIGHASH_TYPE.\n\nAdd 7 invalid vectors:\n- non-SIGHASH_ALL signature on input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n- non-SIGHASH_ALL signature on ineligible input with sp output\n- non-SIGHASH_ALL signature on ineligible input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n- non-SIGHASH_ALL signature on taproot input with sp output\n- non-SIGHASH_ALL signature on taproot input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n- SIGHASH_ALL|ANYONECANPAY sighash type on input with sp output\n- SIGHASH_DEFAULT sighash type on non-taproot input with sp output\n\nAdd 2 valid vectors:\n- one P2TR input signed with SIGHASH_DEFAULT\n- P2WPKH input with ineligible P2SH multisig input declaring SIGHASH_ALL\n",
-        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxMu6gAKCRAck0j8i7Vh\ng10GAQCzfrSvHXaurE34fDg6aJxMRhHVmXa1Zy6qqvJVqitBNAEAkrHK8G6d0Csx\n2USFN9VbJNivBwK0VcWaA04izR8D6ws=\n=gagZ\n-----END PGP SIGNATURE-----"
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/1c7f8c0385d6984efd52e6e05f9cc087f9608b54",
-          "sha": "1c7f8c0385d6984efd52e6e05f9cc087f9608b54",
-          "html_url": "https://github.com/bitcoin/bips/commit/1c7f8c0385d6984efd52e6e05f9cc087f9608b54"
-        }
-      ],
-      "message": "BIP-375: allow taproot SIGHASH_DEFAULT and check signature sighash types\n\nThe Signer rules now allow SIGHASH_DEFAULT for a taproot input. Clarify\nthat the sighash type means PSBT_IN_SIGHASH_TYPE or a signature's type.\n\nThe validator accepts SIGHASH_DEFAULT on a taproot input. It also checks\nthe sighash type of every signature in the PSBT signature fields, not\nonly PSBT_IN_SIGHASH_TYPE.\n\nAdd 7 invalid vectors:\n- non-SIGHASH_ALL signature on input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n- non-SIGHASH_ALL signature on ineligible input with sp output\n- non-SIGHASH_ALL signature on ineligible input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n- non-SIGHASH_ALL signature on taproot input with sp output\n- non-SIGHASH_ALL signature on taproot input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n- SIGHASH_ALL|ANYONECANPAY sighash type on input with sp output\n- SIGHASH_DEFAULT sighash type on non-taproot input with sp output\n\nAdd 2 valid vectors:\n- one P2TR input signed with SIGHASH_DEFAULT\n- P2WPKH input with ineligible P2SH multisig input declaring SIGHASH_ALL",
-      "committer": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-04T21:21:46Z"
-      },
-      "author": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-11-20T19:10:42Z"
-      },
-      "sha": "966783f071c6c8774b3b185d96ddaa057991a002"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKDI5ZGUzMDEzODZmNTllZjExODg5MDI2ZmRkOGVkOTYyZjJkY2Y1ZmE",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/29de301386f59ef11889026fdd8ed962f2dcf5fa",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/29de301386f59ef11889026fdd8ed962f2dcf5fa",
-      "tree": {
-        "sha": "3e79eda5fd41e6914cddb363112b6e3ac5a67283",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/3e79eda5fd41e6914cddb363112b6e3ac5a67283"
-      },
-      "verification": {
-        "verified": true,
-        "reason": "valid",
-        "payload": "tree 3e79eda5fd41e6914cddb363112b6e3ac5a67283\nparent 966783f071c6c8774b3b185d96ddaa057991a002\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1795537580 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796419309 -0500\nchange-id ooywmxsurozonumrknpymluzvtvwsnww\n\nBIP-375: raise ValidationError from the checks and report the failing one\n\nThe runner runs the checks in order on every vector and reports the\nfirst one that rejects it. It no longer reads the per-vector `checks`\nfield. A PSBT that does not parse counts as a PSBT Structure failure.\n\nThe checks now raise ValidationError and name the failing input\ninstead of returning a result.",
-        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxMu7QAKCRAck0j8i7Vh\ng3WYAQD1xpoGlEre4UsWyrLRQblyekYgrKTDC2UYiLRGvgkFLAD9FpZDeHPRerU7\nGpkRSTcHt2Wkx8CcVCmqi4i9tQfU7As=\n=Zu1A\n-----END PGP SIGNATURE-----"
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/966783f071c6c8774b3b185d96ddaa057991a002",
-          "sha": "966783f071c6c8774b3b185d96ddaa057991a002",
-          "html_url": "https://github.com/bitcoin/bips/commit/966783f071c6c8774b3b185d96ddaa057991a002"
-        }
-      ],
-      "message": "BIP-375: raise ValidationError from the checks and report the failing one\n\nThe runner runs the checks in order on every vector and reports the\nfirst one that rejects it. It no longer reads the per-vector `checks`\nfield. A PSBT that does not parse counts as a PSBT Structure failure.\n\nThe checks now raise ValidationError and name the failing input\ninstead of returning a result.",
-      "committer": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-04T21:21:49Z"
-      },
-      "author": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-11-24T16:26:20Z"
-      },
-      "sha": "29de301386f59ef11889026fdd8ed962f2dcf5fa"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKDdiM2FlYmU0NTFiMTc5MjRhODk3YTYzZThkYjk4NmZmM2ZkNTY5Njc",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/7b3aebe451b17924a897a63e8db986ff3fd56967",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/7b3aebe451b17924a897a63e8db986ff3fd56967",
-      "tree": {
-        "sha": "1d23be789f6fb5a3d983da47490bcdad98a02c51",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/1d23be789f6fb5a3d983da47490bcdad98a02c51"
-      },
-      "verification": {
-        "verified": true,
-        "reason": "valid",
-        "payload": "tree 1d23be789f6fb5a3d983da47490bcdad98a02c51\nparent 29de301386f59ef11889026fdd8ed962f2dcf5fa\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796317783 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796419310 -0500\nchange-id oxwvxouzlovuqszzpvpvloxlvyvzrmor\n\nBIP-375: check signing order and TX_MODIFIABLE flags\n\nCheck two Signer rules in Input Eligibility:\n- no input is signed until every sp output has PSBT_OUT_SCRIPT\n- the Inputs Modifiable and Outputs Modifiable flags are cleared once a\n  PSBT_OUT_SCRIPT is set for an sp output\n\nNow a present PSBT_OUT_SCRIPT counts as set, even when empty. An\nomitted PSBT_GLOBAL_TX_MODIFIABLE counts as zero.\n\nRename 1 invalid vector from\npsbt structure: PSBT_GLOBAL_TX_MODIFIABLE field is non-zero...\nto\ninput eligibility: PSBT_GLOBAL_TX_MODIFIABLE Inputs/Outputs Modifiable flags not cleared...\n\nAdd 1 invalid vector:\n- input signed before every sp output has PSBT_OUT_SCRIPT\n\nAdd 1 valid vector:\n- one P2WPKH input with PSBT_GLOBAL_TX_MODIFIABLE omitted\n",
-        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxMu7gAKCRAck0j8i7Vh\ngzjpAP9A05YhOoKLXFbImBcT0ZsTB9E8Ftc6kByBTkK8N2xC0QD9F4vanT7+34CQ\np2gZf35SfES/zxlpTeg8hRbRKlQ0SQg=\n=lrFy\n-----END PGP SIGNATURE-----"
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/29de301386f59ef11889026fdd8ed962f2dcf5fa",
-          "sha": "29de301386f59ef11889026fdd8ed962f2dcf5fa",
-          "html_url": "https://github.com/bitcoin/bips/commit/29de301386f59ef11889026fdd8ed962f2dcf5fa"
-        }
-      ],
-      "message": "BIP-375: check signing order and TX_MODIFIABLE flags\n\nCheck two Signer rules in Input Eligibility:\n- no input is signed until every sp output has PSBT_OUT_SCRIPT\n- the Inputs Modifiable and Outputs Modifiable flags are cleared once a\n  PSBT_OUT_SCRIPT is set for an sp output\n\nNow a present PSBT_OUT_SCRIPT counts as set, even when empty. An\nomitted PSBT_GLOBAL_TX_MODIFIABLE counts as zero.\n\nRename 1 invalid vector from\npsbt structure: PSBT_GLOBAL_TX_MODIFIABLE field is non-zero...\nto\ninput eligibility: PSBT_GLOBAL_TX_MODIFIABLE Inputs/Outputs Modifiable flags not cleared...\n\nAdd 1 invalid vector:\n- input signed before every sp output has PSBT_OUT_SCRIPT\n\nAdd 1 valid vector:\n- one P2WPKH input with PSBT_GLOBAL_TX_MODIFIABLE omitted",
-      "committer": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-04T21:21:50Z"
-      },
-      "author": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-03T17:09:43Z"
-      },
-      "sha": "7b3aebe451b17924a897a63e8db986ff3fd56967"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKGNmMmY5YTVmYWM1NDk5MWMyZjY1NGRlYzRjNDAzNjAzZTRhNGU3ZmE",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/cf2f9a5fac54991c2f654dec4c403603e4a4e7fa",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/cf2f9a5fac54991c2f654dec4c403603e4a4e7fa",
-      "tree": {
-        "sha": "bc66a8bbeec8aa4c7a22ccd32383ab95e8a57e8b",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/bc66a8bbeec8aa4c7a22ccd32383ab95e8a57e8b"
-      },
-      "verification": {
-        "verified": true,
-        "reason": "valid",
-        "payload": "tree bc66a8bbeec8aa4c7a22ccd32383ab95e8a57e8b\nparent 7b3aebe451b17924a897a63e8db986ff3fd56967\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1795147647 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796419311 -0500\nchange-id qmxtypmsymssmkukkkztpnpmnnpkkmyn\n\nBIP-375: reject inputs with missing UTXO or redeem script\n\nFix the validator so it no longer crashes when an input's scriptPubKey\ncannot be found. It now fails the check when an input has no witness or\nnon-witness UTXO, or when a P2SH input has no redeem script.\n\nAdd 2 invalid vectors:\n- input 1 with no PSBT_IN_WITNESS_UTXO or PSBT_IN_NON_WITNESS_UTXO and no ECDH share\n- P2SH input 1 with no PSBT_IN_REDEEM_SCRIPT and no ECDH share\n\nBased on bitcoin/bips#2324.\n\nCo-authored-by: Ferdinando Ametrano <ferdinando@ametrano.net>\n",
-        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxMu7wAKCRAck0j8i7Vh\ng+yXAP9EG4UfHGyykpYnY62qnWT1RC0AgAcc+YGkb9XohOmEEgEAtPMKkF0U/+hZ\nhTVuxv3zXSbBPDXTX9SlCiNxd2Xh9AQ=\n=leO/\n-----END PGP SIGNATURE-----"
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/7b3aebe451b17924a897a63e8db986ff3fd56967",
-          "sha": "7b3aebe451b17924a897a63e8db986ff3fd56967",
-          "html_url": "https://github.com/bitcoin/bips/commit/7b3aebe451b17924a897a63e8db986ff3fd56967"
-        }
-      ],
-      "message": "BIP-375: reject inputs with missing UTXO or redeem script\n\nFix the validator so it no longer crashes when an input's scriptPubKey\ncannot be found. It now fails the check when an input has no witness or\nnon-witness UTXO, or when a P2SH input has no redeem script.\n\nAdd 2 invalid vectors:\n- input 1 with no PSBT_IN_WITNESS_UTXO or PSBT_IN_NON_WITNESS_UTXO and no ECDH share\n- P2SH input 1 with no PSBT_IN_REDEEM_SCRIPT and no ECDH share\n\nBased on bitcoin/bips#2324.\n\nCo-authored-by: Ferdinando Ametrano <ferdinando@ametrano.net>",
-      "committer": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-04T21:21:51Z"
-      },
-      "author": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-11-20T04:07:27Z"
-      },
-      "sha": "cf2f9a5fac54991c2f654dec4c403603e4a4e7fa"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKGU5M2FjYTM0NWFmYmVkMDQ4NDI3Y2M3N2UxOGU1YzJlZjE0ZjRhZjk",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/e93aca345afbed048427cc77e18e5c2ef14f4af9",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/e93aca345afbed048427cc77e18e5c2ef14f4af9",
-      "tree": {
-        "sha": "42106f505a9054f89c2bf103c33697ea5ef14cb2",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/42106f505a9054f89c2bf103c33697ea5ef14cb2"
-      },
-      "verification": {
-        "verified": true,
-        "reason": "valid",
-        "payload": "tree 42106f505a9054f89c2bf103c33697ea5ef14cb2\nparent cf2f9a5fac54991c2f654dec4c403603e4a4e7fa\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1795147669 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796419312 -0500\nchange-id llpxktplzlmqyvmppsztuvurowwwnmys\n\nBIP-375: verify per-input DLEQ proofs before output scripts are set\n\nA Signer relies on the per-input DLEQ proofs before it computes the\noutput scripts. The validator only checked them once PSBT_OUT_SCRIPT was\nset. An invalid proof on an in-progress PSBT passed.\n\nEvery share on an eligible input now needs a proof that verifies,\nwhether or not the script is set. Coverage of every eligible input is\nstill only required once a script is set. Also add the matching vector\nfor the existing global DLEQ proof check before PSBT_OUT_SCRIPT is set.\n\nAdd 2 invalid vectors:\n- invalid proof in PSBT_IN_SP_DLEQ field when PSBT_OUT_SCRIPT not set for sp output\n- invalid proof in PSBT_GLOBAL_SP_DLEQ field when PSBT_OUT_SCRIPT not set for sp output\n\nBased on bitcoin/bips#2321.\n\nCo-authored-by: gophersg <gopher@2980.com>\n",
-        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxMu8AAKCRAck0j8i7Vh\ngxVyAQDnR4T3hFyIPp6aRkUakR0mRfcgk+aVmeND3ih11rnHZwD/VfywWuvV1PRj\nTPaROKjQ5BVW73YoSsLYMz3vce+BkAE=\n=JTRg\n-----END PGP SIGNATURE-----"
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/cf2f9a5fac54991c2f654dec4c403603e4a4e7fa",
-          "sha": "cf2f9a5fac54991c2f654dec4c403603e4a4e7fa",
-          "html_url": "https://github.com/bitcoin/bips/commit/cf2f9a5fac54991c2f654dec4c403603e4a4e7fa"
-        }
-      ],
-      "message": "BIP-375: verify per-input DLEQ proofs before output scripts are set\n\nA Signer relies on the per-input DLEQ proofs before it computes the\noutput scripts. The validator only checked them once PSBT_OUT_SCRIPT was\nset. An invalid proof on an in-progress PSBT passed.\n\nEvery share on an eligible input now needs a proof that verifies,\nwhether or not the script is set. Coverage of every eligible input is\nstill only required once a script is set. Also add the matching vector\nfor the existing global DLEQ proof check before PSBT_OUT_SCRIPT is set.\n\nAdd 2 invalid vectors:\n- invalid proof in PSBT_IN_SP_DLEQ field when PSBT_OUT_SCRIPT not set for sp output\n- invalid proof in PSBT_GLOBAL_SP_DLEQ field when PSBT_OUT_SCRIPT not set for sp output\n\nBased on bitcoin/bips#2321.\n\nCo-authored-by: gophersg <gopher@2980.com>",
-      "committer": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-04T21:21:52Z"
-      },
-      "author": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-11-20T04:07:49Z"
-      },
-      "sha": "e93aca345afbed048427cc77e18e5c2ef14f4af9"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKGEzM2Q5MTE4YWQ5OGEzZDM2OTE3ZDIwMDFlOGZlYTI1ZGMzMTY4MmI",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/a33d9118ad98a3d36917d2001e8fea25dc31682b",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/a33d9118ad98a3d36917d2001e8fea25dc31682b",
-      "tree": {
-        "sha": "b5337a2902cc0112fdfb45e870ea235fc564a825",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/b5337a2902cc0112fdfb45e870ea235fc564a825"
-      },
-      "verification": {
-        "verified": true,
-        "reason": "valid",
-        "payload": "tree b5337a2902cc0112fdfb45e870ea235fc564a825\nparent e93aca345afbed048427cc77e18e5c2ef14f4af9\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1795147685 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796419313 -0500\nchange-id morwrnxoktkqzoosntmtqkwpqxxmmqtl\n\nBIP-375: validate scan key keydata lengths\n\nECDH share and DLEQ proof keydata must be 33-byte scan keys. This is from\nthe validator change in bitcoin/bips#2318.\n\nAdd 1 invalid vector:\n- incorrect byte length for PSBT_IN_SP_ECDH_SHARE scan key\n\nCo-authored-by: myetcd <mytech@139.com>\n",
-        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxMu8QAKCRAck0j8i7Vh\ng9OGAP9EZPSZShWXgr2TgRkZPVLEGKaLCJcWCVcSwshVDUdjtQD+K557IYlh+2Gp\n6M+TXJ4fC3tG5i+5djVqSh9rYzKbBwU=\n=eH5U\n-----END PGP SIGNATURE-----"
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/e93aca345afbed048427cc77e18e5c2ef14f4af9",
-          "sha": "e93aca345afbed048427cc77e18e5c2ef14f4af9",
-          "html_url": "https://github.com/bitcoin/bips/commit/e93aca345afbed048427cc77e18e5c2ef14f4af9"
-        }
-      ],
-      "message": "BIP-375: validate scan key keydata lengths\n\nECDH share and DLEQ proof keydata must be 33-byte scan keys. This is from\nthe validator change in bitcoin/bips#2318.\n\nAdd 1 invalid vector:\n- incorrect byte length for PSBT_IN_SP_ECDH_SHARE scan key\n\nCo-authored-by: myetcd <mytech@139.com>",
-      "committer": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-04T21:21:53Z"
-      },
-      "author": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-11-20T04:08:05Z"
-      },
-      "sha": "a33d9118ad98a3d36917d2001e8fea25dc31682b"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKDQzZWM5YzE0YzQxNjYxMGE1Y2EyODVjMTU4YWQzOTIyOTFhMjRhODk",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/43ec9c14c416610a5ca285c158ad392291a24a89",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/43ec9c14c416610a5ca285c158ad392291a24a89",
-      "tree": {
-        "sha": "24229089c852b489aa7799a3a6d554f5db7d1db5",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/24229089c852b489aa7799a3a6d554f5db7d1db5"
-      },
-      "verification": {
-        "verified": true,
-        "reason": "valid",
-        "payload": "tree 24229089c852b489aa7799a3a6d554f5db7d1db5\nparent a33d9118ad98a3d36917d2001e8fea25dc31682b\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796153699 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796419313 -0500\nchange-id twzpqsklnymtolrsyxrztqolouqlkrmx\n\nBIP-375: check that SP keys and ECDH shares are valid points\n\nPSBT Structure rejects a scan key, ECDH share, or either\nPSBT_OUT_SP_V0_INFO key that is 33 bytes but not a valid point. \nMatching Bitcoin Core and rust-psbt deserialize behavior.\n\nAdd 4 invalid vectors:\n- PSBT_IN_SP_ECDH_SHARE scan key is not a valid point\n- PSBT_IN_SP_ECDH_SHARE value is not a valid point\n- PSBT_OUT_SP_V0_INFO scan key is not a valid point\n- PSBT_OUT_SP_V0_INFO spend key is not a valid point\n",
-        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxMu8QAKCRAck0j8i7Vh\ng2N8AQDeYicKd+R6TwhoboEGV+jbP/t+Ta1UBQGgjU+TOmXocQD+KFEt4ggzvjEa\nyMFpvtTyilhjcf6uvIS8hb6+fK8wZw0=\n=yogy\n-----END PGP SIGNATURE-----"
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/a33d9118ad98a3d36917d2001e8fea25dc31682b",
-          "sha": "a33d9118ad98a3d36917d2001e8fea25dc31682b",
-          "html_url": "https://github.com/bitcoin/bips/commit/a33d9118ad98a3d36917d2001e8fea25dc31682b"
-        }
-      ],
-      "message": "BIP-375: check that SP keys and ECDH shares are valid points\n\nPSBT Structure rejects a scan key, ECDH share, or either\nPSBT_OUT_SP_V0_INFO key that is 33 bytes but not a valid point. \nMatching Bitcoin Core and rust-psbt deserialize behavior.\n\nAdd 4 invalid vectors:\n- PSBT_IN_SP_ECDH_SHARE scan key is not a valid point\n- PSBT_IN_SP_ECDH_SHARE value is not a valid point\n- PSBT_OUT_SP_V0_INFO scan key is not a valid point\n- PSBT_OUT_SP_V0_INFO spend key is not a valid point",
-      "committer": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-04T21:21:53Z"
-      },
-      "author": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-01T19:34:59Z"
-      },
-      "sha": "43ec9c14c416610a5ca285c158ad392291a24a89"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKDMwYmM3MzhmYTZiNDUxYTkxZmQ0NGM3NzcwYjg4NjVmZTJjNmY3ZDY",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/30bc738fa6b451a91fd44c7770b8865fe2c6f7d6",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/30bc738fa6b451a91fd44c7770b8865fe2c6f7d6",
-      "tree": {
-        "sha": "97dee5d101de9adc76e3e21af6f8fd4186f1d436",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/97dee5d101de9adc76e3e21af6f8fd4186f1d436"
-      },
-      "verification": {
-        "verified": true,
-        "reason": "valid",
-        "payload": "tree 97dee5d101de9adc76e3e21af6f8fd4186f1d436\nparent 43ec9c14c416610a5ca285c158ad392291a24a89\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1795537622 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796419314 -0500\nchange-id rppnvnxvrxurzknlwksltlkmppluuxxn\n\nBIP-375: fail ECDH shares with no eligible key or an infinite key sum\n\nA global ECDH share fails when no input is eligible. Eligible input\npubkeys that sum to the point at infinity fail instead of crashing.\n\nAdd 3 invalid vectors:\n- PSBT_GLOBAL_SP_ECDH_SHARE set when the only input is ineligible (P2TR with NUMS internal key)\n- eligible input keys sum to the point at infinity when PSBT_GLOBAL_SP_ECDH_SHARE set and PSBT_OUT_SCRIPT not set for sp output\n- PSBT_OUT_SCRIPT set for sp output when the eligible input keys sum to the point at infinity\n",
-        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxMu8gAKCRAck0j8i7Vh\ng49FAQDVC0ZTxkGe4feHkLlee/YyLERvcgwvu5OyJx5mLG7wGAD/UhD5uvxxyE/G\nkNNmQgwiBTVKbox8dCTQIc6t1dDNSAY=\n=/Cof\n-----END PGP SIGNATURE-----"
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/43ec9c14c416610a5ca285c158ad392291a24a89",
-          "sha": "43ec9c14c416610a5ca285c158ad392291a24a89",
-          "html_url": "https://github.com/bitcoin/bips/commit/43ec9c14c416610a5ca285c158ad392291a24a89"
-        }
-      ],
-      "message": "BIP-375: fail ECDH shares with no eligible key or an infinite key sum\n\nA global ECDH share fails when no input is eligible. Eligible input\npubkeys that sum to the point at infinity fail instead of crashing.\n\nAdd 3 invalid vectors:\n- PSBT_GLOBAL_SP_ECDH_SHARE set when the only input is ineligible (P2TR with NUMS internal key)\n- eligible input keys sum to the point at infinity when PSBT_GLOBAL_SP_ECDH_SHARE set and PSBT_OUT_SCRIPT not set for sp output\n- PSBT_OUT_SCRIPT set for sp output when the eligible input keys sum to the point at infinity",
-      "committer": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-04T21:21:54Z"
-      },
-      "author": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-11-24T16:27:02Z"
-      },
-      "sha": "30bc738fa6b451a91fd44c7770b8865fe2c6f7d6"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKGZiYzlhOGVkZmU5MTA4YzFlYThmZjZkYzU1MDdkMjM2NmU1YjNkYzE",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/fbc9a8edfe9108c1ea8ff6dc5507d2366e5b3dc1",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/fbc9a8edfe9108c1ea8ff6dc5507d2366e5b3dc1",
-      "tree": {
-        "sha": "a7db5a680635f8c342993caf923d589f19ec4905",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/a7db5a680635f8c342993caf923d589f19ec4905"
-      },
-      "verification": {
-        "verified": true,
-        "reason": "valid",
-        "payload": "tree a7db5a680635f8c342993caf923d589f19ec4905\nparent 30bc738fa6b451a91fd44c7770b8865fe2c6f7d6\nauthor Ferdinando Ametrano <ferdinando@ametrano.net> 1794334281 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796419314 -0500\nchange-id vqyvtykwqyyrsrtpnwrspnnvszlzwtmm\n\nBIP-375: vendor Core's pure-Python RIPEMD-160 for hash160\n\nhashlib only offers RIPEMD-160 when OpenSSL provides it, and OpenSSL 3 moved\nit to the legacy provider. Bring in crypto/ripemd160.py from Bitcoin Core\ntest/functional/test_framework, and compute hash160 with it as Core's messages.py\ndoes.\n\nBased on bitcoin/bips#2317, which makes the same change.\n\nCo-authored-by: macgyver13 <4712150+macgyver13@users.noreply.github.com>\n",
-        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxMu8gAKCRAck0j8i7Vh\ng+jGAQDTNXsA1cRlwQT2y/G1gagL7uY0LmBJ2M854lo9vWXGSgD+OMXPzruupMCB\n6nx5MPO+4+pysumzmY75jv5iTLvxEQY=\n=OD1u\n-----END PGP SIGNATURE-----"
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/30bc738fa6b451a91fd44c7770b8865fe2c6f7d6",
-          "sha": "30bc738fa6b451a91fd44c7770b8865fe2c6f7d6",
-          "html_url": "https://github.com/bitcoin/bips/commit/30bc738fa6b451a91fd44c7770b8865fe2c6f7d6"
-        }
-      ],
-      "message": "BIP-375: vendor Core's pure-Python RIPEMD-160 for hash160\n\nhashlib only offers RIPEMD-160 when OpenSSL provides it, and OpenSSL 3 moved\nit to the legacy provider. Bring in crypto/ripemd160.py from Bitcoin Core\ntest/functional/test_framework, and compute hash160 with it as Core's messages.py\ndoes.\n\nBased on bitcoin/bips#2317, which makes the same change.\n\nCo-authored-by: macgyver13 <4712150+macgyver13@users.noreply.github.com>",
-      "committer": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-04T21:21:54Z"
-      },
-      "author": {
-        "name": "Ferdinando Ametrano",
-        "email": "ferdinando@ametrano.net",
-        "date": "2026-11-10T18:11:21Z"
-      },
-      "sha": "fbc9a8edfe9108c1ea8ff6dc5507d2366e5b3dc1"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKDRjMWNlYmNiMTFmODBmM2E0ZDI5ZjI2OWIyNTYyOWQyMWM0MDA0YTI",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/4c1cebcb11f80f3a4d29f269b25629d21c4004a2",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/4c1cebcb11f80f3a4d29f269b25629d21c4004a2",
-      "tree": {
-        "sha": "3b7da60c2853441830a7d36f131123eb0f28faf4",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/3b7da60c2853441830a7d36f131123eb0f28faf4"
-      },
-      "verification": {
-        "verified": true,
-        "reason": "valid",
-        "payload": "tree 3b7da60c2853441830a7d36f131123eb0f28faf4\nparent fbc9a8edfe9108c1ea8ff6dc5507d2366e5b3dc1\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796328411 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796419315 -0500\nchange-id ullpkvyzpvvzsnpzpqrkompryvontsst\n\nBIP-375: check P2SH redeem scripts and skip uncompressed P2PKH inputs\n\nA P2SH redeem script must hash to the scriptPubKey before eligibility is\nread from it. An uncompressed P2PKH input is ineligible and should be\nskipped.\n\nAdd 1 invalid vector:\n- P2SH-P2WPKH input 1 with a non-P2WPKH PSBT_IN_REDEEM_SCRIPT that does not hash to scriptPubKey and no ECDH share\n\nAdd 1 valid vector:\n- two mixed input types - only eligible inputs contribute ECDH shares (uncompressed P2PKH excluded)\n\nThe redeem script check follows the P2SH commitment check fametrano\nproposed in bitcoin/bips#2317.\n\nCo-authored-by: Ferdinando Ametrano <ferdinando@ametrano.net>\n",
-        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxMu8wAKCRAck0j8i7Vh\ng2XoAQDdXmxiIRVo+2Y7hS38BlRKl0aXQNfVeoNUm8ZIWF886QEAwofm4GPZpQil\nKVEWiAGoaYwWyCRmFCv7atBf/7KzYg0=\n=vnw3\n-----END PGP SIGNATURE-----"
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/fbc9a8edfe9108c1ea8ff6dc5507d2366e5b3dc1",
-          "sha": "fbc9a8edfe9108c1ea8ff6dc5507d2366e5b3dc1",
-          "html_url": "https://github.com/bitcoin/bips/commit/fbc9a8edfe9108c1ea8ff6dc5507d2366e5b3dc1"
-        }
-      ],
-      "message": "BIP-375: check P2SH redeem scripts and skip uncompressed P2PKH inputs\n\nA P2SH redeem script must hash to the scriptPubKey before eligibility is\nread from it. An uncompressed P2PKH input is ineligible and should be\nskipped.\n\nAdd 1 invalid vector:\n- P2SH-P2WPKH input 1 with a non-P2WPKH PSBT_IN_REDEEM_SCRIPT that does not hash to scriptPubKey and no ECDH share\n\nAdd 1 valid vector:\n- two mixed input types - only eligible inputs contribute ECDH shares (uncompressed P2PKH excluded)\n\nThe redeem script check follows the P2SH commitment check fametrano\nproposed in bitcoin/bips#2317.\n\nCo-authored-by: Ferdinando Ametrano <ferdinando@ametrano.net>",
-      "committer": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-04T21:21:55Z"
-      },
-      "author": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-03T20:06:51Z"
-      },
-      "sha": "4c1cebcb11f80f3a4d29f269b25629d21c4004a2"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKDIwYThmNWU4ZTFiZjZjYTRmODRlNzFiZmIwZmE4MzlkMmFmMjMxNWU",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/20a8f5e8e1bf6ca4f84e71bfb0fa839d2af2315e",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/20a8f5e8e1bf6ca4f84e71bfb0fa839d2af2315e",
-      "tree": {
-        "sha": "cabefbeedf79a42baddb71ac15f3db99b6888077",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/cabefbeedf79a42baddb71ac15f3db99b6888077"
-      },
-      "verification": {
-        "verified": true,
-        "reason": "valid",
-        "payload": "tree cabefbeedf79a42baddb71ac15f3db99b6888077\nparent 4c1cebcb11f80f3a4d29f269b25629d21c4004a2\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796328392 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796419316 -0500\nchange-id lwpklpwxsswxltnnvyspuktrzzsqwxsl\n\nBIP-375: regenerate test vectors with task field\n\nRefresh bip375_test_vectors.json with the bip375-test-generator file\n(version 1.2.0). The remaining 8 key binding v1.2.0 vectors arrive in the\nnext commit with the validator changes. \n\nUse the `task` field from each vector to determine the outcome a runner\nshould expect: fail_deserialize, fail_sign, deserialize, sign, finalize.\n\nEvery vector has new keys, prevouts, and derivations. The P2WPKH\nprograms and signatures that bitcoin/bips#2316 fixes are repaired. The\nrunner now maps PSBT Structure to fail_deserialize and the other checks\nto fail_sign.\n\nRename 1 vector: \"segwit version greater than 1 supplied via\nPSBT_IN_NON_WITNESS_UTXO...\" now ends with \"when\nPSBT_OUT_SCRIPT not set for sp output\"\n",
-        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxMu9AAKCRAck0j8i7Vh\ngyA4AQCOGShIEl/P87jxGR74MqQW9hY5coeg9I166/Qll2S4FAD/TQHxxXqpsugw\n2LVxJrkwZdeSzYO4GvWw7WEUF/3sxAo=\n=yMw6\n-----END PGP SIGNATURE-----"
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/4c1cebcb11f80f3a4d29f269b25629d21c4004a2",
-          "sha": "4c1cebcb11f80f3a4d29f269b25629d21c4004a2",
-          "html_url": "https://github.com/bitcoin/bips/commit/4c1cebcb11f80f3a4d29f269b25629d21c4004a2"
-        }
-      ],
-      "message": "BIP-375: regenerate test vectors with task field\n\nRefresh bip375_test_vectors.json with the bip375-test-generator file\n(version 1.2.0). The remaining 8 key binding v1.2.0 vectors arrive in the\nnext commit with the validator changes. \n\nUse the `task` field from each vector to determine the outcome a runner\nshould expect: fail_deserialize, fail_sign, deserialize, sign, finalize.\n\nEvery vector has new keys, prevouts, and derivations. The P2WPKH\nprograms and signatures that bitcoin/bips#2316 fixes are repaired. The\nrunner now maps PSBT Structure to fail_deserialize and the other checks\nto fail_sign.\n\nRename 1 vector: \"segwit version greater than 1 supplied via\nPSBT_IN_NON_WITNESS_UTXO...\" now ends with \"when\nPSBT_OUT_SCRIPT not set for sp output\"",
-      "committer": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-04T21:21:56Z"
-      },
-      "author": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-03T20:06:32Z"
-      },
-      "sha": "20a8f5e8e1bf6ca4f84e71bfb0fa839d2af2315e"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKGM5MWQ2YzI0Mzk3ZWJmZGZlODM1NTllYjAzYWI5YzNkMjRiMjg5MmE",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
-      "tree": {
-        "sha": "bf32a197cabe831e15ae1160309598a61672161c",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/bf32a197cabe831e15ae1160309598a61672161c"
-      },
-      "verification": {
-        "verified": true,
-        "reason": "valid",
-        "payload": "tree bf32a197cabe831e15ae1160309598a61672161c\nparent 20a8f5e8e1bf6ca4f84e71bfb0fa839d2af2315e\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796317792 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796419316 -0500\nchange-id xwnmtssksluyoxlyvuysmtqkrmmwklwo\n\nBIP-375: bind input keys to scriptPubKeys\n\nNothing checked that a PSBT_IN_BIP32_DERIVATION pubkey matches the\nprevout script it claims to spend. A valid share and DLEQ proof made\nwith an incorrect key, intentional or accidental, do not catch it. A\nfalse NUMS PSBT_IN_TAP_INTERNAL_KEY on a key-path spendable input\nmakes the sender leave out an input the receiver expects. Either way the\nreceiver never finds the output.\n\nAn input's pubkey must now come from the BIP32 derivation its\nscriptPubKey commits to. A NUMS claim counts only when\nPSBT_IN_TAP_MERKLE_ROOT reproduces the scriptPubKey. An eligible input\nwith no usable pubkey now fails instead of dropping out of the global\nshare's key sum.\n\nAdd 6 invalid vectors:\n- PSBT_GLOBAL_SP_DLEQ proven without input 1 (also missing PSBT_IN_BIP32_DERIVATION)\n- P2WPKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n- P2PKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n- P2SH-P2WPKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n- global ECDH share computed from a PSBT_IN_BIP32_DERIVATION pubkey not matching scriptPubKey\n- P2TR input 1 with a NUMS PSBT_IN_TAP_INTERNAL_KEY that does not tweak to scriptPubKey and no ECDH share\n\nAdd 2 valid vectors:\n- P2WPKH with decoy PSBT_IN_BIP32_DERIVATION before the matching key\n- P2PKH with decoy PSBT_IN_BIP32_DERIVATION before the matching key\n\nA reviewer of the caravan BIP-375 PR raised this case. Binding input keys\nto the scriptPubKey adapts the key commitment check fametrano proposed\nfor the test vectors in bitcoin/bips#2317 (signatures.py).\n\nCo-authored-by: Ferdinando Ametrano <ferdinando@ametrano.net>\n",
-        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxMu9AAKCRAck0j8i7Vh\ng1YuAQDL11Bg3JLHEinfhIT0PWeTpJELgPu4w6+J4zaHDrj7bQEAlYcjRBndZNky\n6Fvexk9i4beT2sjxd6IstoZl+jAO6gM=\n=fNkf\n-----END PGP SIGNATURE-----"
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/20a8f5e8e1bf6ca4f84e71bfb0fa839d2af2315e",
-          "sha": "20a8f5e8e1bf6ca4f84e71bfb0fa839d2af2315e",
-          "html_url": "https://github.com/bitcoin/bips/commit/20a8f5e8e1bf6ca4f84e71bfb0fa839d2af2315e"
-        }
-      ],
-      "message": "BIP-375: bind input keys to scriptPubKeys\n\nNothing checked that a PSBT_IN_BIP32_DERIVATION pubkey matches the\nprevout script it claims to spend. A valid share and DLEQ proof made\nwith an incorrect key, intentional or accidental, do not catch it. A\nfalse NUMS PSBT_IN_TAP_INTERNAL_KEY on a key-path spendable input\nmakes the sender leave out an input the receiver expects. Either way the\nreceiver never finds the output.\n\nAn input's pubkey must now come from the BIP32 derivation its\nscriptPubKey commits to. A NUMS claim counts only when\nPSBT_IN_TAP_MERKLE_ROOT reproduces the scriptPubKey. An eligible input\nwith no usable pubkey now fails instead of dropping out of the global\nshare's key sum.\n\nAdd 6 invalid vectors:\n- PSBT_GLOBAL_SP_DLEQ proven without input 1 (also missing PSBT_IN_BIP32_DERIVATION)\n- P2WPKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n- P2PKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n- P2SH-P2WPKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n- global ECDH share computed from a PSBT_IN_BIP32_DERIVATION pubkey not matching scriptPubKey\n- P2TR input 1 with a NUMS PSBT_IN_TAP_INTERNAL_KEY that does not tweak to scriptPubKey and no ECDH share\n\nAdd 2 valid vectors:\n- P2WPKH with decoy PSBT_IN_BIP32_DERIVATION before the matching key\n- P2PKH with decoy PSBT_IN_BIP32_DERIVATION before the matching key\n\nA reviewer of the caravan BIP-375 PR raised this case. Binding input keys\nto the scriptPubKey adapts the key commitment check fametrano proposed\nfor the test vectors in bitcoin/bips#2317 (signatures.py).\n\nCo-authored-by: Ferdinando Ametrano <ferdinando@ametrano.net>",
-      "committer": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-04T21:21:56Z"
-      },
-      "author": {
-        "name": "macgyver13",
-        "email": "4712150+macgyver13@users.noreply.github.com",
-        "date": "2026-12-03T17:09:52Z"
-      },
-      "sha": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a"
-    },
     {
       "event": "mentioned",
       "id": 38285497232,
@@ -998,6 +518,517 @@
       "submitted_at": "2026-12-09T15:28:46Z",
       "state": "COMMENTED",
       "pull_request_url": "https://api.github.com/repos/bitcoin/bips/pulls/2389"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDljNmUyOTgyOWIwNGU4MmRlMjNkNDhlZDY5OGJmODYwM2M0NzQ5Nzc",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/9c6e29829b04e82de23d48ed698bf8603c474977",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/9c6e29829b04e82de23d48ed698bf8603c474977",
+      "tree": {
+        "sha": "0d258541d703307333e022443c06791c85c18ce5",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/0d258541d703307333e022443c06791c85c18ce5"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "payload": "tree 0d258541d703307333e022443c06791c85c18ce5\nparent 1c7f8c0385d6984efd52e6e05f9cc087f9608b54\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1795201842 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796833350 -0500\nchange-id ymosvxyrmpkkywktswrxouvyytmmnoxv\n\nBIP-375: allow taproot SIGHASH_DEFAULT and check signature sighash types\n\nThe Signer rules now allow SIGHASH_DEFAULT for a taproot input. Clarify\nthat a sighash type can be provided in PSBT_IN_SIGHASH_TYPE or by a\nsignature already on the input.\n\nThe validator accepts SIGHASH_DEFAULT on a taproot input. It also checks\nthe sighash type of every signature in the PSBT signature fields, not\nonly PSBT_IN_SIGHASH_TYPE.\n\nAdd 7 invalid vectors:\n- non-SIGHASH_ALL signature on input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n- non-SIGHASH_ALL signature on ineligible input with sp output\n- non-SIGHASH_ALL signature on ineligible input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n- SIGHASH_NONE signature on taproot input with sp output\n- SIGHASH_NONE signature on taproot input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n- SIGHASH_ALL|ANYONECANPAY sighash type on input with sp output\n- SIGHASH_DEFAULT sighash type on non-taproot input with sp output\n\nAdd 2 valid vectors:\n- one P2TR input signed with SIGHASH_DEFAULT\n- P2WPKH input with ineligible P2SH multisig input declaring SIGHASH_ALL\n",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxmARgAKCRAck0j8i7Vh\ng4ShAQCpxRWoIYlqbcJ2Al/diJAAlcRZKoysnKCoViFJtP8kwgEA1i7k5b54I1an\nZzPpgPoxfjefKbIhcWsBFzcNDUJgSQw=\n=HYIi\n-----END PGP SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/1c7f8c0385d6984efd52e6e05f9cc087f9608b54",
+          "sha": "1c7f8c0385d6984efd52e6e05f9cc087f9608b54",
+          "html_url": "https://github.com/bitcoin/bips/commit/1c7f8c0385d6984efd52e6e05f9cc087f9608b54"
+        }
+      ],
+      "message": "BIP-375: allow taproot SIGHASH_DEFAULT and check signature sighash types\n\nThe Signer rules now allow SIGHASH_DEFAULT for a taproot input. Clarify\nthat a sighash type can be provided in PSBT_IN_SIGHASH_TYPE or by a\nsignature already on the input.\n\nThe validator accepts SIGHASH_DEFAULT on a taproot input. It also checks\nthe sighash type of every signature in the PSBT signature fields, not\nonly PSBT_IN_SIGHASH_TYPE.\n\nAdd 7 invalid vectors:\n- non-SIGHASH_ALL signature on input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n- non-SIGHASH_ALL signature on ineligible input with sp output\n- non-SIGHASH_ALL signature on ineligible input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n- SIGHASH_NONE signature on taproot input with sp output\n- SIGHASH_NONE signature on taproot input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n- SIGHASH_ALL|ANYONECANPAY sighash type on input with sp output\n- SIGHASH_DEFAULT sighash type on non-taproot input with sp output\n\nAdd 2 valid vectors:\n- one P2TR input signed with SIGHASH_DEFAULT\n- P2WPKH input with ineligible P2SH multisig input declaring SIGHASH_ALL",
+      "committer": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-09T16:22:30Z"
+      },
+      "author": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-11-20T19:10:42Z"
+      },
+      "sha": "9c6e29829b04e82de23d48ed698bf8603c474977"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDBjNWRjM2YwNGNjNGJjZDNkMzRkZTYzYmYyZmQ0YmI4NWM2OGU1OWY",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/0c5dc3f04cc4bcd3d34de63bf2fd4bb85c68e59f",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/0c5dc3f04cc4bcd3d34de63bf2fd4bb85c68e59f",
+      "tree": {
+        "sha": "f7175766d9862f750d733fab20904bb26152ac48",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/f7175766d9862f750d733fab20904bb26152ac48"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "payload": "tree f7175766d9862f750d733fab20904bb26152ac48\nparent 9c6e29829b04e82de23d48ed698bf8603c474977\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1795537580 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796833352 -0500\nchange-id ooywmxsurozonumrknpymluzvtvwsnww\n\nBIP-375: raise ValidationError from the checks and report the failing one\n\nThe runner runs the checks in order on every vector and reports the\nfirst one that rejects it. It no longer reads the per-vector `checks`\nfield. A PSBT that does not parse counts as a PSBT Structure failure.\n\nThe checks now raise ValidationError and name the failing input\ninstead of returning a result.",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxmASAAKCRAck0j8i7Vh\ng013AQDpvyFiVexaRBa3ejiqLUgS8sKqo+FM+qU+NoFWtfZ5RQEAprAQMGEOIgXH\ndRlnz1P+Eddvj8s1tpKuz7gpRoL4Xgk=\n=zeKN\n-----END PGP SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/9c6e29829b04e82de23d48ed698bf8603c474977",
+          "sha": "9c6e29829b04e82de23d48ed698bf8603c474977",
+          "html_url": "https://github.com/bitcoin/bips/commit/9c6e29829b04e82de23d48ed698bf8603c474977"
+        }
+      ],
+      "message": "BIP-375: raise ValidationError from the checks and report the failing one\n\nThe runner runs the checks in order on every vector and reports the\nfirst one that rejects it. It no longer reads the per-vector `checks`\nfield. A PSBT that does not parse counts as a PSBT Structure failure.\n\nThe checks now raise ValidationError and name the failing input\ninstead of returning a result.",
+      "committer": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-09T16:22:32Z"
+      },
+      "author": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-11-24T16:26:20Z"
+      },
+      "sha": "0c5dc3f04cc4bcd3d34de63bf2fd4bb85c68e59f"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDM5OGQ0YzE5ZTU3NWE4YTdjOTVkOWRjM2RiMGNlOTZjNDJiYTc2NTI",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/398d4c19e575a8a7c95d9dc3db0ce96c42ba7652",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/398d4c19e575a8a7c95d9dc3db0ce96c42ba7652",
+      "tree": {
+        "sha": "d35c113f02da266ab11b1d3ea8d41d458dc5b351",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/d35c113f02da266ab11b1d3ea8d41d458dc5b351"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "payload": "tree d35c113f02da266ab11b1d3ea8d41d458dc5b351\nparent 0c5dc3f04cc4bcd3d34de63bf2fd4bb85c68e59f\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796317783 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796833353 -0500\nchange-id oxwvxouzlovuqszzpvpvloxlvyvzrmor\n\nBIP-375: check signing order and TX_MODIFIABLE flags\n\nCheck two Signer rules in Input Eligibility:\n- no input is signed until every sp output has PSBT_OUT_SCRIPT\n- the Inputs Modifiable and Outputs Modifiable flags are cleared once a\n  PSBT_OUT_SCRIPT is set for an sp output\n\nNow a present PSBT_OUT_SCRIPT counts as set, even when empty. An\nomitted PSBT_GLOBAL_TX_MODIFIABLE counts as zero.\n\nRename 1 invalid vector from\npsbt structure: PSBT_GLOBAL_TX_MODIFIABLE field is non-zero...\nto\ninput eligibility: PSBT_GLOBAL_TX_MODIFIABLE Inputs/Outputs Modifiable flags not cleared...\n\nAdd 1 invalid vector:\n- input signed before every sp output has PSBT_OUT_SCRIPT\n\nAdd 1 valid vector:\n- one P2WPKH input with PSBT_GLOBAL_TX_MODIFIABLE omitted\n",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxmASQAKCRAck0j8i7Vh\ngy0jAQC4dVpGTF1J9On3WllZ8qv1NswnS1Wzjy+UBznt+jvO9AEAwDcs1qfO8+i+\ntKyhqncTqeoPybmE/g1OYKoDKQ/NywQ=\n=Mxnj\n-----END PGP SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/0c5dc3f04cc4bcd3d34de63bf2fd4bb85c68e59f",
+          "sha": "0c5dc3f04cc4bcd3d34de63bf2fd4bb85c68e59f",
+          "html_url": "https://github.com/bitcoin/bips/commit/0c5dc3f04cc4bcd3d34de63bf2fd4bb85c68e59f"
+        }
+      ],
+      "message": "BIP-375: check signing order and TX_MODIFIABLE flags\n\nCheck two Signer rules in Input Eligibility:\n- no input is signed until every sp output has PSBT_OUT_SCRIPT\n- the Inputs Modifiable and Outputs Modifiable flags are cleared once a\n  PSBT_OUT_SCRIPT is set for an sp output\n\nNow a present PSBT_OUT_SCRIPT counts as set, even when empty. An\nomitted PSBT_GLOBAL_TX_MODIFIABLE counts as zero.\n\nRename 1 invalid vector from\npsbt structure: PSBT_GLOBAL_TX_MODIFIABLE field is non-zero...\nto\ninput eligibility: PSBT_GLOBAL_TX_MODIFIABLE Inputs/Outputs Modifiable flags not cleared...\n\nAdd 1 invalid vector:\n- input signed before every sp output has PSBT_OUT_SCRIPT\n\nAdd 1 valid vector:\n- one P2WPKH input with PSBT_GLOBAL_TX_MODIFIABLE omitted",
+      "committer": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-09T16:22:33Z"
+      },
+      "author": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-03T17:09:43Z"
+      },
+      "sha": "398d4c19e575a8a7c95d9dc3db0ce96c42ba7652"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDcyYWRlOWVjOTUyZmUxYjM4YTJiOGZmZTJmNmUyNTEyZTZjN2IyOGU",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/72ade9ec952fe1b38a2b8ffe2f6e2512e6c7b28e",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/72ade9ec952fe1b38a2b8ffe2f6e2512e6c7b28e",
+      "tree": {
+        "sha": "8d01cc1442fd76840b6ac56b70a2a0a509e827fb",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/8d01cc1442fd76840b6ac56b70a2a0a509e827fb"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "payload": "tree 8d01cc1442fd76840b6ac56b70a2a0a509e827fb\nparent 398d4c19e575a8a7c95d9dc3db0ce96c42ba7652\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1795147647 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796833354 -0500\nchange-id qmxtypmsymssmkukkkztpnpmnnpkkmyn\n\nBIP-375: reject inputs with missing UTXO or redeem script\n\nFix the validator so it no longer crashes when an input's scriptPubKey\ncannot be found. It now fails the check when an input has no witness or\nnon-witness UTXO, or when a P2SH input has no redeem script.\n\nAdd 2 invalid vectors:\n- input 1 with no PSBT_IN_WITNESS_UTXO or PSBT_IN_NON_WITNESS_UTXO and no ECDH share\n- P2SH input 1 with no PSBT_IN_REDEEM_SCRIPT and no ECDH share\n\nBased on bitcoin/bips#2324.\n\nCo-authored-by: Ferdinando Ametrano <ferdinando@ametrano.net>\n",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxmASgAKCRAck0j8i7Vh\ng8rJAP4rqV2jG190gmHVLtGIwq7yeqdQZw3dI/Cbhfoi3BeDewD+JdqHhd02aDMM\nBamro+nTiOHvO2n8QMsAPVXzsmWfIQw=\n=r1ZS\n-----END PGP SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/398d4c19e575a8a7c95d9dc3db0ce96c42ba7652",
+          "sha": "398d4c19e575a8a7c95d9dc3db0ce96c42ba7652",
+          "html_url": "https://github.com/bitcoin/bips/commit/398d4c19e575a8a7c95d9dc3db0ce96c42ba7652"
+        }
+      ],
+      "message": "BIP-375: reject inputs with missing UTXO or redeem script\n\nFix the validator so it no longer crashes when an input's scriptPubKey\ncannot be found. It now fails the check when an input has no witness or\nnon-witness UTXO, or when a P2SH input has no redeem script.\n\nAdd 2 invalid vectors:\n- input 1 with no PSBT_IN_WITNESS_UTXO or PSBT_IN_NON_WITNESS_UTXO and no ECDH share\n- P2SH input 1 with no PSBT_IN_REDEEM_SCRIPT and no ECDH share\n\nBased on bitcoin/bips#2324.\n\nCo-authored-by: Ferdinando Ametrano <ferdinando@ametrano.net>",
+      "committer": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-09T16:22:34Z"
+      },
+      "author": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-11-20T04:07:27Z"
+      },
+      "sha": "72ade9ec952fe1b38a2b8ffe2f6e2512e6c7b28e"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKGY0NmJlZTk1YjYzYzQ5ZTgzMjg3MGM0Y2JlMmRlZDlhZjAxNTlmZjM",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/f46bee95b63c49e832870c4cbe2ded9af0159ff3",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/f46bee95b63c49e832870c4cbe2ded9af0159ff3",
+      "tree": {
+        "sha": "864459c9f08cb0d378a3ee8cb5f109566579673e",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/864459c9f08cb0d378a3ee8cb5f109566579673e"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "payload": "tree 864459c9f08cb0d378a3ee8cb5f109566579673e\nparent 72ade9ec952fe1b38a2b8ffe2f6e2512e6c7b28e\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1795147669 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796833354 -0500\nchange-id llpxktplzlmqyvmppsztuvurowwwnmys\n\nBIP-375: verify per-input DLEQ proofs before output scripts are set\n\nA Signer relies on the per-input DLEQ proofs before it computes the\noutput scripts. The validator only checked them once PSBT_OUT_SCRIPT was\nset. An invalid proof on an in-progress PSBT passed.\n\nEvery share on an eligible input now needs a proof that verifies,\nwhether or not the script is set. Coverage of every eligible input is\nstill only required once a script is set. Also add the matching vector\nfor the existing global DLEQ proof check before PSBT_OUT_SCRIPT is set.\n\nAdd 2 invalid vectors:\n- invalid proof in PSBT_IN_SP_DLEQ field when PSBT_OUT_SCRIPT not set for sp output\n- invalid proof in PSBT_GLOBAL_SP_DLEQ field when PSBT_OUT_SCRIPT not set for sp output\n\nBased on bitcoin/bips#2321.\n\nCo-authored-by: gophersg <gopher@2980.com>\n",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxmASgAKCRAck0j8i7Vh\ng4HuAP4xfBJY1PhhJztxH5Oud96fGtqQxdn9s/DX01OAFbVzkgD/SZvpe3RdQ8Yl\nwIuYB2u2bfGEK5zKBRLYpub1bpA8mgc=\n=CM9B\n-----END PGP SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/72ade9ec952fe1b38a2b8ffe2f6e2512e6c7b28e",
+          "sha": "72ade9ec952fe1b38a2b8ffe2f6e2512e6c7b28e",
+          "html_url": "https://github.com/bitcoin/bips/commit/72ade9ec952fe1b38a2b8ffe2f6e2512e6c7b28e"
+        }
+      ],
+      "message": "BIP-375: verify per-input DLEQ proofs before output scripts are set\n\nA Signer relies on the per-input DLEQ proofs before it computes the\noutput scripts. The validator only checked them once PSBT_OUT_SCRIPT was\nset. An invalid proof on an in-progress PSBT passed.\n\nEvery share on an eligible input now needs a proof that verifies,\nwhether or not the script is set. Coverage of every eligible input is\nstill only required once a script is set. Also add the matching vector\nfor the existing global DLEQ proof check before PSBT_OUT_SCRIPT is set.\n\nAdd 2 invalid vectors:\n- invalid proof in PSBT_IN_SP_DLEQ field when PSBT_OUT_SCRIPT not set for sp output\n- invalid proof in PSBT_GLOBAL_SP_DLEQ field when PSBT_OUT_SCRIPT not set for sp output\n\nBased on bitcoin/bips#2321.\n\nCo-authored-by: gophersg <gopher@2980.com>",
+      "committer": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-09T16:22:34Z"
+      },
+      "author": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-11-20T04:07:49Z"
+      },
+      "sha": "f46bee95b63c49e832870c4cbe2ded9af0159ff3"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDZjOGE5MmJhYmIxZDY5ZmJmMDhkNGZmMTY4MDc4MzgwMmY4NWJkNjM",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/6c8a92babb1d69fbf08d4ff1680783802f85bd63",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/6c8a92babb1d69fbf08d4ff1680783802f85bd63",
+      "tree": {
+        "sha": "90a1e1285f36c384f9d38eefa0284e92d6de3dad",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/90a1e1285f36c384f9d38eefa0284e92d6de3dad"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "payload": "tree 90a1e1285f36c384f9d38eefa0284e92d6de3dad\nparent f46bee95b63c49e832870c4cbe2ded9af0159ff3\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1795147685 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796833355 -0500\nchange-id morwrnxoktkqzoosntmtqkwpqxxmmqtl\n\nBIP-375: validate scan key keydata lengths\n\nECDH share and DLEQ proof keydata must be 33-byte scan keys. This is from\nthe validator change in bitcoin/bips#2318.\n\nAdd 1 invalid vector:\n- incorrect byte length for PSBT_IN_SP_ECDH_SHARE scan key\n\nCo-authored-by: myetcd <mytech@139.com>\n",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxmATAAKCRAck0j8i7Vh\ng13VAP4hGzIIEkOL9xjKQaldQR1hBfsm5dwB5CZiOwSWz2w4kwEA1/AmWw2RZGmI\nMhpPOCNZyWFHnlnrJ2lfKdzdFvqfpA8=\n=90xE\n-----END PGP SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/f46bee95b63c49e832870c4cbe2ded9af0159ff3",
+          "sha": "f46bee95b63c49e832870c4cbe2ded9af0159ff3",
+          "html_url": "https://github.com/bitcoin/bips/commit/f46bee95b63c49e832870c4cbe2ded9af0159ff3"
+        }
+      ],
+      "message": "BIP-375: validate scan key keydata lengths\n\nECDH share and DLEQ proof keydata must be 33-byte scan keys. This is from\nthe validator change in bitcoin/bips#2318.\n\nAdd 1 invalid vector:\n- incorrect byte length for PSBT_IN_SP_ECDH_SHARE scan key\n\nCo-authored-by: myetcd <mytech@139.com>",
+      "committer": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-09T16:22:35Z"
+      },
+      "author": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-11-20T04:08:05Z"
+      },
+      "sha": "6c8a92babb1d69fbf08d4ff1680783802f85bd63"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDg2ODZjMGExYWUyYmJhNDZiMzg5YzQ3YTM4ZDY0YzIxZTdiODg5OTQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/8686c0a1ae2bba46b389c47a38d64c21e7b88994",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/8686c0a1ae2bba46b389c47a38d64c21e7b88994",
+      "tree": {
+        "sha": "3e8f89c98ab4dd1df8adb727a1e01e7f890a6bb9",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/3e8f89c98ab4dd1df8adb727a1e01e7f890a6bb9"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "payload": "tree 3e8f89c98ab4dd1df8adb727a1e01e7f890a6bb9\nparent 6c8a92babb1d69fbf08d4ff1680783802f85bd63\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796153699 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796833356 -0500\nchange-id twzpqsklnymtolrsyxrztqolouqlkrmx\n\nBIP-375: check that SP keys and ECDH shares are valid points\n\nPSBT Structure rejects a scan key, ECDH share, or either\nPSBT_OUT_SP_V0_INFO key that is 33 bytes but not a valid point. \nMatching Bitcoin Core and rust-psbt deserialize behavior.\n\nAdd 4 invalid vectors:\n- PSBT_IN_SP_ECDH_SHARE scan key is not a valid point\n- PSBT_IN_SP_ECDH_SHARE value is not a valid point\n- PSBT_OUT_SP_V0_INFO scan key is not a valid point\n- PSBT_OUT_SP_V0_INFO spend key is not a valid point\n",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxmATAAKCRAck0j8i7Vh\ng5BQAP0X1yXODNwL+0l7Twsx6Ms4i9oeLUOLXITmwTjkLSyrjQEAxgUTsmVSYVmJ\nLwgDO605NKG/k9UvMZZqiffPcD32CwE=\n=ss+N\n-----END PGP SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/6c8a92babb1d69fbf08d4ff1680783802f85bd63",
+          "sha": "6c8a92babb1d69fbf08d4ff1680783802f85bd63",
+          "html_url": "https://github.com/bitcoin/bips/commit/6c8a92babb1d69fbf08d4ff1680783802f85bd63"
+        }
+      ],
+      "message": "BIP-375: check that SP keys and ECDH shares are valid points\n\nPSBT Structure rejects a scan key, ECDH share, or either\nPSBT_OUT_SP_V0_INFO key that is 33 bytes but not a valid point. \nMatching Bitcoin Core and rust-psbt deserialize behavior.\n\nAdd 4 invalid vectors:\n- PSBT_IN_SP_ECDH_SHARE scan key is not a valid point\n- PSBT_IN_SP_ECDH_SHARE value is not a valid point\n- PSBT_OUT_SP_V0_INFO scan key is not a valid point\n- PSBT_OUT_SP_V0_INFO spend key is not a valid point",
+      "committer": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-09T16:22:36Z"
+      },
+      "author": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-01T19:34:59Z"
+      },
+      "sha": "8686c0a1ae2bba46b389c47a38d64c21e7b88994"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKGY0NTYxYmNjZGIwYzkyN2UzOTkwNjA1YWQ5NTc3YzgzNDc3ZmU2YjY",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/f4561bccdb0c927e3990605ad9577c83477fe6b6",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/f4561bccdb0c927e3990605ad9577c83477fe6b6",
+      "tree": {
+        "sha": "2496bc635e6f91ba6a85f28dc6ad9263fa1f9c7d",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/2496bc635e6f91ba6a85f28dc6ad9263fa1f9c7d"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "payload": "tree 2496bc635e6f91ba6a85f28dc6ad9263fa1f9c7d\nparent 8686c0a1ae2bba46b389c47a38d64c21e7b88994\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1795537622 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796833357 -0500\nchange-id rppnvnxvrxurzknlwksltlkmppluuxxn\n\nBIP-375: fail ECDH shares with no eligible key or an infinite key sum\n\nA global ECDH share fails when no input is eligible. Eligible input\npubkeys that sum to the point at infinity fail instead of crashing.\n\nAdd 3 invalid vectors:\n- PSBT_GLOBAL_SP_ECDH_SHARE set when the only input is ineligible (P2TR with NUMS internal key)\n- eligible input keys sum to the point at infinity when PSBT_GLOBAL_SP_ECDH_SHARE set and PSBT_OUT_SCRIPT not set for sp output\n- PSBT_OUT_SCRIPT set for sp output when the eligible input keys sum to the point at infinity\n",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxmATQAKCRAck0j8i7Vh\ng0vUAQDu+WM3w1Tz0SBJ7p176YM2EE4uxYSW5rGDe13AmPBzwwEA98anjrdl9UNu\npUShVEg9KtXyUC9AE+U2jUAp93HNlgY=\n=LEc7\n-----END PGP SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/8686c0a1ae2bba46b389c47a38d64c21e7b88994",
+          "sha": "8686c0a1ae2bba46b389c47a38d64c21e7b88994",
+          "html_url": "https://github.com/bitcoin/bips/commit/8686c0a1ae2bba46b389c47a38d64c21e7b88994"
+        }
+      ],
+      "message": "BIP-375: fail ECDH shares with no eligible key or an infinite key sum\n\nA global ECDH share fails when no input is eligible. Eligible input\npubkeys that sum to the point at infinity fail instead of crashing.\n\nAdd 3 invalid vectors:\n- PSBT_GLOBAL_SP_ECDH_SHARE set when the only input is ineligible (P2TR with NUMS internal key)\n- eligible input keys sum to the point at infinity when PSBT_GLOBAL_SP_ECDH_SHARE set and PSBT_OUT_SCRIPT not set for sp output\n- PSBT_OUT_SCRIPT set for sp output when the eligible input keys sum to the point at infinity",
+      "committer": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-09T16:22:37Z"
+      },
+      "author": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-11-24T16:27:02Z"
+      },
+      "sha": "f4561bccdb0c927e3990605ad9577c83477fe6b6"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKGY2NmFjYzBhNGM4MTE0MTM3ZmU5NWVjNmZiZTUyZmY5YmU2NTk1OTQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/f66acc0a4c8114137fe95ec6fbe52ff9be659594",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/f66acc0a4c8114137fe95ec6fbe52ff9be659594",
+      "tree": {
+        "sha": "8e633c2a8f16f4ffa7badf0654cfc93b0573d38b",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/8e633c2a8f16f4ffa7badf0654cfc93b0573d38b"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "payload": "tree 8e633c2a8f16f4ffa7badf0654cfc93b0573d38b\nparent f4561bccdb0c927e3990605ad9577c83477fe6b6\nauthor Ferdinando Ametrano <ferdinando@ametrano.net> 1794334281 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796833358 -0500\nchange-id vqyvtykwqyyrsrtpnwrspnnvszlzwtmm\n\nBIP-375: vendor Core's pure-Python RIPEMD-160 for hash160\n\nhashlib only offers RIPEMD-160 when OpenSSL provides it, and OpenSSL 3 moved\nit to the legacy provider. Bring in crypto/ripemd160.py from Bitcoin Core\ntest/functional/test_framework, and compute hash160 with it as Core's messages.py\ndoes.\n\nBased on bitcoin/bips#2317, which makes the same change.\n\nCo-authored-by: macgyver13 <4712150+macgyver13@users.noreply.github.com>\n",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxmATgAKCRAck0j8i7Vh\ng17bAP9tGxxzkM95n37fMQEj1GYw2seGpoQFkqMKrNY9BFU6UgD+IcIZMTgVnRck\ninkRAU3UAeEoLZj6Mv1lX9R47xZ6eQI=\n=KdLG\n-----END PGP SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/f4561bccdb0c927e3990605ad9577c83477fe6b6",
+          "sha": "f4561bccdb0c927e3990605ad9577c83477fe6b6",
+          "html_url": "https://github.com/bitcoin/bips/commit/f4561bccdb0c927e3990605ad9577c83477fe6b6"
+        }
+      ],
+      "message": "BIP-375: vendor Core's pure-Python RIPEMD-160 for hash160\n\nhashlib only offers RIPEMD-160 when OpenSSL provides it, and OpenSSL 3 moved\nit to the legacy provider. Bring in crypto/ripemd160.py from Bitcoin Core\ntest/functional/test_framework, and compute hash160 with it as Core's messages.py\ndoes.\n\nBased on bitcoin/bips#2317, which makes the same change.\n\nCo-authored-by: macgyver13 <4712150+macgyver13@users.noreply.github.com>",
+      "committer": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-09T16:22:38Z"
+      },
+      "author": {
+        "name": "Ferdinando Ametrano",
+        "email": "ferdinando@ametrano.net",
+        "date": "2026-11-10T18:11:21Z"
+      },
+      "sha": "f66acc0a4c8114137fe95ec6fbe52ff9be659594"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDVkOGE0Yzk2NzA0ZDE2OTljMGI1ZWFiNTA3NDQxZWY5ZjhjMTE2NDM",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/5d8a4c96704d1699c0b5eab507441ef9f8c11643",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/5d8a4c96704d1699c0b5eab507441ef9f8c11643",
+      "tree": {
+        "sha": "bffddf20ebb29ad1c407cee518a3a064ea5f1ae9",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/bffddf20ebb29ad1c407cee518a3a064ea5f1ae9"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "payload": "tree bffddf20ebb29ad1c407cee518a3a064ea5f1ae9\nparent f66acc0a4c8114137fe95ec6fbe52ff9be659594\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796328411 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796833358 -0500\nchange-id ullpkvyzpvvzsnpzpqrkompryvontsst\n\nBIP-375: check P2SH redeem scripts and skip uncompressed P2PKH inputs\n\nA P2SH redeem script must hash to the scriptPubKey before eligibility is\nread from it. An uncompressed P2PKH input is ineligible and should be\nskipped.\n\nAdd 1 invalid vector:\n- P2SH-P2WPKH input 1 with a non-P2WPKH PSBT_IN_REDEEM_SCRIPT that does not hash to scriptPubKey and no ECDH share\n\nAdd 1 valid vector:\n- two mixed input types - only eligible inputs contribute ECDH shares (uncompressed P2PKH excluded)\n\nThe redeem script check follows the P2SH commitment check fametrano\nproposed in bitcoin/bips#2317.\n\nCo-authored-by: Ferdinando Ametrano <ferdinando@ametrano.net>\n",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxmATgAKCRAck0j8i7Vh\ng8VqAQCJdgTDJ9RC9QLQPZwDAIJVp8noinobP8WN9zQDS8l3pAEAi/AquG28tNjX\na+dWsR19SrMGrfUIs2MCfQFYCf2Kyw4=\n=IQH5\n-----END PGP SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/f66acc0a4c8114137fe95ec6fbe52ff9be659594",
+          "sha": "f66acc0a4c8114137fe95ec6fbe52ff9be659594",
+          "html_url": "https://github.com/bitcoin/bips/commit/f66acc0a4c8114137fe95ec6fbe52ff9be659594"
+        }
+      ],
+      "message": "BIP-375: check P2SH redeem scripts and skip uncompressed P2PKH inputs\n\nA P2SH redeem script must hash to the scriptPubKey before eligibility is\nread from it. An uncompressed P2PKH input is ineligible and should be\nskipped.\n\nAdd 1 invalid vector:\n- P2SH-P2WPKH input 1 with a non-P2WPKH PSBT_IN_REDEEM_SCRIPT that does not hash to scriptPubKey and no ECDH share\n\nAdd 1 valid vector:\n- two mixed input types - only eligible inputs contribute ECDH shares (uncompressed P2PKH excluded)\n\nThe redeem script check follows the P2SH commitment check fametrano\nproposed in bitcoin/bips#2317.\n\nCo-authored-by: Ferdinando Ametrano <ferdinando@ametrano.net>",
+      "committer": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-09T16:22:38Z"
+      },
+      "author": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-03T20:06:51Z"
+      },
+      "sha": "5d8a4c96704d1699c0b5eab507441ef9f8c11643"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKGI0MzkxOTBkNGMzMzMzZTU3ZmMxMzczYTU4ZGFhYmJjNjRhN2I5NmI",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/b439190d4c3333e57fc1373a58daabbc64a7b96b",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/b439190d4c3333e57fc1373a58daabbc64a7b96b",
+      "tree": {
+        "sha": "7b885b868552b747c37529e1c30fb2d290ffc1e5",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/7b885b868552b747c37529e1c30fb2d290ffc1e5"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "payload": "tree 7b885b868552b747c37529e1c30fb2d290ffc1e5\nparent 5d8a4c96704d1699c0b5eab507441ef9f8c11643\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796328392 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796833359 -0500\nchange-id lwpklpwxsswxltnnvyspuktrzzsqwxsl\n\nBIP-375: regenerate test vectors with task field\n\nRefresh bip375_test_vectors.json with the bip375-test-generator file\n(version 1.2.0). The remaining 8 key binding v1.2.0 vectors arrive in the\nnext commit with the validator changes. \n\nUse the `task` field from each vector to determine the outcome a runner\nshould expect: fail_deserialize, fail_sign, deserialize, sign, finalize.\n\nEvery vector has new keys, prevouts, and derivations. The P2WPKH\nprograms and signatures that bitcoin/bips#2316 fixes are repaired. The\nrunner now maps PSBT Structure to fail_deserialize and the other checks\nto fail_sign.\n\nRename 1 vector: \"segwit version greater than 1 supplied via\nPSBT_IN_NON_WITNESS_UTXO...\" now ends with \"when\nPSBT_OUT_SCRIPT not set for sp output\"\n",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxmATwAKCRAck0j8i7Vh\ng3wWAP9GSsK6Va6kp4bB56Nbep0+VelT2Md+XDEMA0v1btjfcgEAxI76SPH7C3ep\nyT5UMjvbT2IAmPPhacSuVMS2Uym2QQM=\n=Ywao\n-----END PGP SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/5d8a4c96704d1699c0b5eab507441ef9f8c11643",
+          "sha": "5d8a4c96704d1699c0b5eab507441ef9f8c11643",
+          "html_url": "https://github.com/bitcoin/bips/commit/5d8a4c96704d1699c0b5eab507441ef9f8c11643"
+        }
+      ],
+      "message": "BIP-375: regenerate test vectors with task field\n\nRefresh bip375_test_vectors.json with the bip375-test-generator file\n(version 1.2.0). The remaining 8 key binding v1.2.0 vectors arrive in the\nnext commit with the validator changes. \n\nUse the `task` field from each vector to determine the outcome a runner\nshould expect: fail_deserialize, fail_sign, deserialize, sign, finalize.\n\nEvery vector has new keys, prevouts, and derivations. The P2WPKH\nprograms and signatures that bitcoin/bips#2316 fixes are repaired. The\nrunner now maps PSBT Structure to fail_deserialize and the other checks\nto fail_sign.\n\nRename 1 vector: \"segwit version greater than 1 supplied via\nPSBT_IN_NON_WITNESS_UTXO...\" now ends with \"when\nPSBT_OUT_SCRIPT not set for sp output\"",
+      "committer": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-09T16:22:39Z"
+      },
+      "author": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-03T20:06:32Z"
+      },
+      "sha": "b439190d4c3333e57fc1373a58daabbc64a7b96b"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKGJkMGJkZWRlZTk4ZTU0Zjc4YjA5MWMzOWM4ZjYyNmVlOGZlNGM5MTI",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/bd0bdedee98e54f78b091c39c8f626ee8fe4c912",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/bd0bdedee98e54f78b091c39c8f626ee8fe4c912",
+      "tree": {
+        "sha": "dba3ed1997c4b60f962c33d98c65e292a557b59d",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/dba3ed1997c4b60f962c33d98c65e292a557b59d"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "payload": "tree dba3ed1997c4b60f962c33d98c65e292a557b59d\nparent b439190d4c3333e57fc1373a58daabbc64a7b96b\nauthor macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796317792 -0500\ncommitter macgyver13 <4712150+macgyver13@users.noreply.github.com> 1796833360 -0500\nchange-id xwnmtssksluyoxlyvuysmtqkrmmwklwo\n\nBIP-375: bind input keys to scriptPubKeys\n\nNothing checked that a PSBT_IN_BIP32_DERIVATION pubkey matches the\nprevout script it claims to spend. A valid share and DLEQ proof made\nwith an incorrect key, intentional or accidental, do not catch it. A\nfalse NUMS PSBT_IN_TAP_INTERNAL_KEY on a key-path spendable input\nmakes the sender leave out an input the receiver expects. Either way the\nreceiver never finds the output.\n\nAn input's pubkey must now come from the BIP32 derivation its\nscriptPubKey commits to. A NUMS claim counts only when\nPSBT_IN_TAP_MERKLE_ROOT reproduces the scriptPubKey. An eligible input\nwith no usable pubkey now fails instead of dropping out of the global\nshare's key sum.\n\nAdd 6 invalid vectors:\n- PSBT_GLOBAL_SP_DLEQ proven without input 1 (also missing PSBT_IN_BIP32_DERIVATION)\n- P2WPKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n- P2PKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n- P2SH-P2WPKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n- global ECDH share computed from a PSBT_IN_BIP32_DERIVATION pubkey not matching scriptPubKey\n- P2TR input 1 with a NUMS PSBT_IN_TAP_INTERNAL_KEY that does not tweak to scriptPubKey and no ECDH share\n\nAdd 2 valid vectors:\n- P2WPKH with decoy PSBT_IN_BIP32_DERIVATION before the matching key\n- P2PKH with decoy PSBT_IN_BIP32_DERIVATION before the matching key\n\nA reviewer of the caravan BIP-375 PR raised this case. Binding input keys\nto the scriptPubKey adapts the key commitment check fametrano proposed\nfor the test vectors in bitcoin/bips#2317 (signatures.py).\n\nCo-authored-by: Ferdinando Ametrano <ferdinando@ametrano.net>\n",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQS420w6W8mRV21aKGock0j8i7VhgwUCaxmAUAAKCRAck0j8i7Vh\ng4ueAP9VIwbTfRMANZ4yMbKY3tNH8GpejlSeDHch072n+E6ekQD/R88oUFJ49Q9S\nPykoZtaOHv2bW1i0hWrJS6qBGcZAuAU=\n=4igq\n-----END PGP SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/b439190d4c3333e57fc1373a58daabbc64a7b96b",
+          "sha": "b439190d4c3333e57fc1373a58daabbc64a7b96b",
+          "html_url": "https://github.com/bitcoin/bips/commit/b439190d4c3333e57fc1373a58daabbc64a7b96b"
+        }
+      ],
+      "message": "BIP-375: bind input keys to scriptPubKeys\n\nNothing checked that a PSBT_IN_BIP32_DERIVATION pubkey matches the\nprevout script it claims to spend. A valid share and DLEQ proof made\nwith an incorrect key, intentional or accidental, do not catch it. A\nfalse NUMS PSBT_IN_TAP_INTERNAL_KEY on a key-path spendable input\nmakes the sender leave out an input the receiver expects. Either way the\nreceiver never finds the output.\n\nAn input's pubkey must now come from the BIP32 derivation its\nscriptPubKey commits to. A NUMS claim counts only when\nPSBT_IN_TAP_MERKLE_ROOT reproduces the scriptPubKey. An eligible input\nwith no usable pubkey now fails instead of dropping out of the global\nshare's key sum.\n\nAdd 6 invalid vectors:\n- PSBT_GLOBAL_SP_DLEQ proven without input 1 (also missing PSBT_IN_BIP32_DERIVATION)\n- P2WPKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n- P2PKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n- P2SH-P2WPKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n- global ECDH share computed from a PSBT_IN_BIP32_DERIVATION pubkey not matching scriptPubKey\n- P2TR input 1 with a NUMS PSBT_IN_TAP_INTERNAL_KEY that does not tweak to scriptPubKey and no ECDH share\n\nAdd 2 valid vectors:\n- P2WPKH with decoy PSBT_IN_BIP32_DERIVATION before the matching key\n- P2PKH with decoy PSBT_IN_BIP32_DERIVATION before the matching key\n\nA reviewer of the caravan BIP-375 PR raised this case. Binding input keys\nto the scriptPubKey adapts the key commitment check fametrano proposed\nfor the test vectors in bitcoin/bips#2317 (signatures.py).\n\nCo-authored-by: Ferdinando Ametrano <ferdinando@ametrano.net>",
+      "committer": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-09T16:22:40Z"
+      },
+      "author": {
+        "name": "macgyver13",
+        "email": "4712150+macgyver13@users.noreply.github.com",
+        "date": "2026-12-03T17:09:52Z"
+      },
+      "sha": "bd0bdedee98e54f78b091c39c8f626ee8fe4c912"
+    },
+    {
+      "event": "head_ref_force_pushed",
+      "id": 38801790662,
+      "node_id": "HRFPE_lADOAN28mc8AAAABlaKfVM8AAAAJCMRWxg",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/38801790662",
+      "actor": {
+        "login": "macgyver13",
+        "id": 4712150,
+        "node_id": "MDQ6VXNlcjQ3MTIxNTA=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/4712150?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/macgyver13",
+        "html_url": "https://github.com/macgyver13",
+        "followers_url": "https://api.github.com/users/macgyver13/followers",
+        "following_url": "https://api.github.com/users/macgyver13/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/macgyver13/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/macgyver13/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/macgyver13/subscriptions",
+        "organizations_url": "https://api.github.com/users/macgyver13/orgs",
+        "repos_url": "https://api.github.com/users/macgyver13/repos",
+        "events_url": "https://api.github.com/users/macgyver13/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/macgyver13/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": "bd0bdedee98e54f78b091c39c8f626ee8fe4c912",
+      "commit_url": "https://api.github.com/repos/macgyver13/bips/commits/bd0bdedee98e54f78b091c39c8f626ee8fe4c912",
+      "created_at": "2026-12-09T19:51:36Z"
     }
   ],
   "comments": [
@@ -1008,7 +1039,7 @@
       "node_id": "PRRC_kwDOAN28mc8AAAABIZj9CQ",
       "diff_hunk": "@@ -189,8 +189,9 @@ If any output does not have PSBT_OUT_SCRIPT set, the Signer must not yet add a s\n \n The Signer should additionally compute the silent payment addresses, optionally showing this data to the user instead of the computed segwit v1 addresses.\n \n-If a sighash type is provided and there are silent payment outputs present, the signer must fail if the sighash type is not SIGHASH_ALL.\n-If a sighash type is not provided and there are silent payment outputs present, the signer must sign using SIGHASH_ALL.<ref name=\"why_use_sighash_all\"> ''' Why use only SIGHASH_ALL?''' BIP352 allows signing with SIGHASH_NONE and SIGHASH_SINGLE. However, silent payment capable PSBTs compute the output scripts deterministically based on the number and position of silent payment codes with the same scan key. SIGHASH_NONE and SIGHASH_SINGLE allow changing the amount or position of silent payment codes with the same scan and spend keys, which would invalidate computed output scripts.</ref>\n+If a sighash type is provided<ref name=\"where_sighash_type\"> ''' Where can a sighash type be provided?''' An input can declare it in PSBT_IN_SIGHASH_TYPE, and each signature the input already has also uses one.</ref> and there are silent payment outputs present, the Signer must fail if the sighash type is not SIGHASH_ALL.",
       "path": "bip-0375.mediawiki",
-      "position": 15,
+      "position": 1,
       "original_position": 15,
       "commit_id": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
       "original_commit_id": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
@@ -1051,7 +1082,7 @@
       "start_line": null,
       "original_start_line": null,
       "start_side": null,
-      "line": 192,
+      "line": null,
       "original_line": 192,
       "side": "RIGHT"
     },
@@ -1062,7 +1093,7 @@
       "node_id": "PRRC_kwDOAN28mc8AAAABIZ1btg",
       "diff_hunk": "@@ -322,15 +356,60 @@ Use the provided [[bip-0375/test_runner.py|test runner]] to validate each test v\n | ECDH Coverage\n | input 1 missing ECDH share for scan key with two inputs / one sp output\n |-\n+| ECDH Coverage\n+| P2WPKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n+|-\n+| ECDH Coverage\n+| P2PKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n+|-\n+| ECDH Coverage\n+| P2SH-P2WPKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n+|-\n+| ECDH Coverage\n+| global ECDH share computed from a PSBT_IN_BIP32_DERIVATION pubkey not matching scriptPubKey\n+|-\n+| ECDH Coverage\n+| P2TR input 1 with a NUMS PSBT_IN_TAP_INTERNAL_KEY that does not tweak to scriptPubKey and no ECDH share\n+|-\n+| ECDH Coverage\n+| P2SH-P2WPKH input 1 with a non-P2WPKH PSBT_IN_REDEEM_SCRIPT that does not hash to scriptPubKey and no ECDH share\n+|-\n | Input Eligibility\n | segwit version greater than 1 in transaction inputs with sp output\n |-\n | Input Eligibility\n-| segwit version greater than 1 supplied via PSBT_IN_NON_WITNESS_UTXO with sp output\n+| segwit version greater than 1 supplied via PSBT_IN_NON_WITNESS_UTXO when PSBT_OUT_SCRIPT not set for sp output\n |-\n | Input Eligibility\n | non-SIGHASH_ALL signature on input with sp output\n |-\n+| Input Eligibility\n+| non-SIGHASH_ALL signature on input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n+|-\n+| Input Eligibility\n+| non-SIGHASH_ALL signature on ineligible input with sp output\n+|-\n+| Input Eligibility\n+| non-SIGHASH_ALL signature on ineligible input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n+|-\n+| Input Eligibility\n+| non-SIGHASH_ALL signature on taproot input with sp output",
       "path": "bip-0375.mediawiki",
-      "position": 138,
+      "position": 1,
       "original_position": 138,
       "commit_id": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
       "original_commit_id": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
@@ -1105,7 +1136,7 @@
       "start_line": null,
       "original_start_line": null,
       "start_side": null,
-      "line": 396,
+      "line": null,
       "original_line": 396,
       "side": "RIGHT"
     },
@@ -1116,7 +1147,7 @@
       "node_id": "PRRC_kwDOAN28mc8AAAABIadz0g",
       "diff_hunk": "@@ -322,15 +356,60 @@ Use the provided [[bip-0375/test_runner.py|test runner]] to validate each test v\n | ECDH Coverage\n | input 1 missing ECDH share for scan key with two inputs / one sp output\n |-\n+| ECDH Coverage\n+| P2WPKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n+|-\n+| ECDH Coverage\n+| P2PKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n+|-\n+| ECDH Coverage\n+| P2SH-P2WPKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n+|-\n+| ECDH Coverage\n+| global ECDH share computed from a PSBT_IN_BIP32_DERIVATION pubkey not matching scriptPubKey\n+|-\n+| ECDH Coverage\n+| P2TR input 1 with a NUMS PSBT_IN_TAP_INTERNAL_KEY that does not tweak to scriptPubKey and no ECDH share\n+|-\n+| ECDH Coverage\n+| P2SH-P2WPKH input 1 with a non-P2WPKH PSBT_IN_REDEEM_SCRIPT that does not hash to scriptPubKey and no ECDH share\n+|-\n | Input Eligibility\n | segwit version greater than 1 in transaction inputs with sp output\n |-\n | Input Eligibility\n-| segwit version greater than 1 supplied via PSBT_IN_NON_WITNESS_UTXO with sp output\n+| segwit version greater than 1 supplied via PSBT_IN_NON_WITNESS_UTXO when PSBT_OUT_SCRIPT not set for sp output\n |-\n | Input Eligibility\n | non-SIGHASH_ALL signature on input with sp output\n |-\n+| Input Eligibility\n+| non-SIGHASH_ALL signature on input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n+|-\n+| Input Eligibility\n+| non-SIGHASH_ALL signature on ineligible input with sp output\n+|-\n+| Input Eligibility\n+| non-SIGHASH_ALL signature on ineligible input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n+|-\n+| Input Eligibility\n+| non-SIGHASH_ALL signature on taproot input with sp output",
       "path": "bip-0375.mediawiki",
-      "position": 138,
+      "position": 1,
       "original_position": 138,
       "commit_id": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
       "original_commit_id": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
@@ -1159,7 +1190,7 @@
       "start_line": null,
       "original_start_line": null,
       "start_side": null,
-      "line": 396,
+      "line": null,
       "original_line": 396,
       "side": "RIGHT"
     },
@@ -1170,7 +1201,7 @@
       "node_id": "PRRC_kwDOAN28mc8AAAABIahCsQ",
       "diff_hunk": "@@ -189,8 +189,9 @@ If any output does not have PSBT_OUT_SCRIPT set, the Signer must not yet add a s\n \n The Signer should additionally compute the silent payment addresses, optionally showing this data to the user instead of the computed segwit v1 addresses.\n \n-If a sighash type is provided and there are silent payment outputs present, the signer must fail if the sighash type is not SIGHASH_ALL.\n-If a sighash type is not provided and there are silent payment outputs present, the signer must sign using SIGHASH_ALL.<ref name=\"why_use_sighash_all\"> ''' Why use only SIGHASH_ALL?''' BIP352 allows signing with SIGHASH_NONE and SIGHASH_SINGLE. However, silent payment capable PSBTs compute the output scripts deterministically based on the number and position of silent payment codes with the same scan key. SIGHASH_NONE and SIGHASH_SINGLE allow changing the amount or position of silent payment codes with the same scan and spend keys, which would invalidate computed output scripts.</ref>\n+If a sighash type is provided<ref name=\"where_sighash_type\"> ''' Where can a sighash type be provided?''' An input can declare it in PSBT_IN_SIGHASH_TYPE, and each signature the input already has also uses one.</ref> and there are silent payment outputs present, the Signer must fail if the sighash type is not SIGHASH_ALL.",
       "path": "bip-0375.mediawiki",
-      "position": 15,
+      "position": 1,
       "original_position": 15,
       "commit_id": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
       "original_commit_id": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
@@ -1213,7 +1244,7 @@
       "start_line": null,
       "original_start_line": null,
       "start_side": null,
-      "line": 192,
+      "line": null,
       "original_line": 192,
       "side": "RIGHT"
     },
@@ -1224,7 +1255,7 @@
       "node_id": "PRRC_kwDOAN28mc8AAAABIci6JQ",
       "diff_hunk": "@@ -189,8 +189,9 @@ If any output does not have PSBT_OUT_SCRIPT set, the Signer must not yet add a s\n \n The Signer should additionally compute the silent payment addresses, optionally showing this data to the user instead of the computed segwit v1 addresses.\n \n-If a sighash type is provided and there are silent payment outputs present, the signer must fail if the sighash type is not SIGHASH_ALL.\n-If a sighash type is not provided and there are silent payment outputs present, the signer must sign using SIGHASH_ALL.<ref name=\"why_use_sighash_all\"> ''' Why use only SIGHASH_ALL?''' BIP352 allows signing with SIGHASH_NONE and SIGHASH_SINGLE. However, silent payment capable PSBTs compute the output scripts deterministically based on the number and position of silent payment codes with the same scan key. SIGHASH_NONE and SIGHASH_SINGLE allow changing the amount or position of silent payment codes with the same scan and spend keys, which would invalidate computed output scripts.</ref>\n+If a sighash type is provided<ref name=\"where_sighash_type\"> ''' Where can a sighash type be provided?''' An input can declare it in PSBT_IN_SIGHASH_TYPE, and each signature the input already has also uses one.</ref> and there are silent payment outputs present, the Signer must fail if the sighash type is not SIGHASH_ALL.",
       "path": "bip-0375.mediawiki",
-      "position": 15,
+      "position": 1,
       "original_position": 15,
       "commit_id": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
       "original_commit_id": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
@@ -1267,7 +1298,7 @@
       "start_line": null,
       "original_start_line": null,
       "start_side": null,
-      "line": 192,
+      "line": null,
       "original_line": 192,
       "side": "RIGHT"
     }
