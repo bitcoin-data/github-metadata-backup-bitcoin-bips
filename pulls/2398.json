@@ -52,7 +52,7 @@
       }
     ],
     "created_at": "2026-12-06T13:15:28Z",
-    "updated_at": "2026-12-09T15:31:13Z",
+    "updated_at": "2026-12-09T20:48:49Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -282,10 +282,10 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6077,
-        "stargazers_count": 11138,
-        "watchers_count": 11138,
-        "size": 21858,
+        "forks_count": 6080,
+        "stargazers_count": 11140,
+        "watchers_count": 11140,
+        "size": 21881,
         "default_branch": "master",
         "open_issues_count": 78,
         "is_template": false,
@@ -300,7 +300,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-09T15:20:18Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-09T09:49:32Z",
+        "updated_at": "2026-12-09T19:56:41Z",
         "allow_forking": true
       }
     },
@@ -316,7 +316,7 @@
     "changed_files": 1,
     "commits": 1,
     "review_comments": 0,
-    "comments": 6
+    "comments": 7
   },
   "events": [
     {
@@ -899,6 +899,64 @@
         "patch_url": null
       },
       "html_url": "https://github.com/bitcoin/bips/pull/2398#issuecomment-7556267107",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2398"
+    },
+    {
+      "event": "commented",
+      "id": 7565381712,
+      "node_id": "IC_kwDOAN28mc8AAAABwu6QUA",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7565381712",
+      "actor": {
+        "login": "OZARUMOTO",
+        "id": 310226866,
+        "node_id": "U_kgDOEn2vsg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/310226866?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/OZARUMOTO",
+        "html_url": "https://github.com/OZARUMOTO",
+        "followers_url": "https://api.github.com/users/OZARUMOTO/followers",
+        "following_url": "https://api.github.com/users/OZARUMOTO/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/OZARUMOTO/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/OZARUMOTO/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/OZARUMOTO/subscriptions",
+        "organizations_url": "https://api.github.com/users/OZARUMOTO/orgs",
+        "repos_url": "https://api.github.com/users/OZARUMOTO/repos",
+        "events_url": "https://api.github.com/users/OZARUMOTO/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/OZARUMOTO/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-09T20:48:49Z",
+      "updated_at": "2026-12-09T20:48:49Z",
+      "author_association": "NONE",
+      "body": "The draft says the Tapscript 520 byte stack item limit does not apply, because the leaf script is data interpreted by this rule and not Tapscript bytecode. I think that has to be settled in BIP 360 rather than asserted here, because BIP 360 currently says the opposite for every leaf version.\n\nIts spend step says: execute the script, according to the script rules specified in BIP 342, using the witness stack elements excluding the script, the control block and the annex as the initial stack. It then adds that for the future leaf versions, non 0xC0, the execution must succeed. BIP 342 keeps the 520 byte element limit for the initial stack. Read literally, a 0xC4 witness with a 1,952 byte public key and a 3,309 byte signature fails that check before any 0xC4 rule is reached.\n\nSo there are two coherent fixes and they are not the same change. One is that a leaf version may define its own execution and skip BIP 342, in which case BIP 360 needs that sentence, since the current wording reads as an execution requirement and not just a requirement that something succeed. The other is that the element limit is raised for these leaves, in which case it needs a number and a home, because the only place a raise is written today is the 0xC2 draft and that applies to 0xC2 alone.\n\nThe same question applies to the SHRINCS leaf in the P2MR with SHRINCS and P-521 proposal. Its smallest signature is 548 bytes, already over 520, and that proposal does not say where the raise comes from either. Whatever answer this draft gets should be the same one, or the two leaves will disagree about a consensus rule that would live in the same BIP.\n",
+      "user": {
+        "login": "OZARUMOTO",
+        "id": 310226866,
+        "node_id": "U_kgDOEn2vsg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/310226866?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/OZARUMOTO",
+        "html_url": "https://github.com/OZARUMOTO",
+        "followers_url": "https://api.github.com/users/OZARUMOTO/followers",
+        "following_url": "https://api.github.com/users/OZARUMOTO/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/OZARUMOTO/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/OZARUMOTO/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/OZARUMOTO/subscriptions",
+        "organizations_url": "https://api.github.com/users/OZARUMOTO/orgs",
+        "repos_url": "https://api.github.com/users/OZARUMOTO/repos",
+        "events_url": "https://api.github.com/users/OZARUMOTO/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/OZARUMOTO/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2398#issuecomment-7565381712",
       "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2398"
     }
   ],
