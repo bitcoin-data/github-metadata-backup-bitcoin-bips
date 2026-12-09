@@ -52,7 +52,7 @@
       }
     ],
     "created_at": "2026-09-18T10:37:23Z",
-    "updated_at": "2026-12-08T11:18:43Z",
+    "updated_at": "2026-12-09T11:52:47Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -305,12 +305,12 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6078,
-        "stargazers_count": 11131,
-        "watchers_count": 11131,
+        "forks_count": 6079,
+        "stargazers_count": 11138,
+        "watchers_count": 11138,
         "size": 21858,
         "default_branch": "master",
-        "open_issues_count": 78,
+        "open_issues_count": 79,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -323,7 +323,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-07T20:22:33Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-08T05:02:30Z",
+        "updated_at": "2026-12-09T09:49:32Z",
         "allow_forking": true
       }
     },
@@ -339,7 +339,7 @@
     "changed_files": 2,
     "commits": 85,
     "review_comments": 141,
-    "comments": 23
+    "comments": 24
   },
   "events": [
     {
@@ -6635,6 +6635,64 @@
       "commit_id": null,
       "commit_url": null,
       "created_at": "2026-12-08T11:18:44Z"
+    },
+    {
+      "event": "commented",
+      "id": 7550099495,
+      "node_id": "IC_kwDOAN28mc8AAAABwgVgJw",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7550099495",
+      "actor": {
+        "login": "AMA-CSharp-Code",
+        "id": 194626045,
+        "node_id": "U_kgDOC5nB_Q",
+        "avatar_url": "https://avatars.githubusercontent.com/u/194626045?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/AMA-CSharp-Code",
+        "html_url": "https://github.com/AMA-CSharp-Code",
+        "followers_url": "https://api.github.com/users/AMA-CSharp-Code/followers",
+        "following_url": "https://api.github.com/users/AMA-CSharp-Code/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/AMA-CSharp-Code/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/AMA-CSharp-Code/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/AMA-CSharp-Code/subscriptions",
+        "organizations_url": "https://api.github.com/users/AMA-CSharp-Code/orgs",
+        "repos_url": "https://api.github.com/users/AMA-CSharp-Code/repos",
+        "events_url": "https://api.github.com/users/AMA-CSharp-Code/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/AMA-CSharp-Code/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-09T11:52:47Z",
+      "updated_at": "2026-12-09T11:52:47Z",
+      "author_association": "NONE",
+      "body": "I ran a second independent implementation against `test_vectors.json` (sha256 `c9966ddf…4883ca`, 145 vectors), written from the 0.8.1 text at 89b9ef8 without reading the reference code. I had read the vector descriptions before writing the extraction part, so it is not blind to the vectors.\r\n\r\n144 of 145 agree. Code, pinned inputs and a script that changes one rule at a time to show which vectors depend on it: https://github.com/AMA-CSharp-Code/bip362-vector-check\r\n\r\nFive points, details in the README:\r\n\r\n1. \"Published\" is not specified as far as the extraction vectors need. They expect that a 32-byte x-only value counts as a key in a revealed leaf's pushes, in the internal key of a P2TR control block and in script-path stack items, but not in a `scriptSig` push, a P2WPKH or P2WSH witness item, or a non-P2TR output script. Reading Terminology literally (a valid x-coordinate in any item is a key) gives `EXPOSED_AT_REST` instead of `EXPOSED_ON_SPEND` for E-x-wpkh, E-x-wsh, E-x-sig and E-x-output. Four smaller rules of the same kind are listed in the README; one is the C75 case strangerschool met.\r\n2. C42 (key pushed with `OP_PUSHDATA1`) expects `EXPOSED_AT_REST`. Matching P2PK by the usual exact template gives `UNDETERMINED`. The text does not define the templates. Accepting any push opcode makes C42 agree and changes no other vector.\r\n3. The annex is set aside with at least two witness items here, at least three in BIP 360 for P2MR. It cannot change a result (a `0x50` control byte fails BIP 360's lowest-bit rule), so it is wording only.\r\n4. No vector covers the control block limit (m = 128 accepted, 129 refused) or the post-quantum leaf exception.\r\n5. H11, H14 and H17 are history rows 8, 10 and 7 of the BIP but have an empty `bip` field.\r\n\r\nHappy to rerun on a later revision.\r\n",
+      "user": {
+        "login": "AMA-CSharp-Code",
+        "id": 194626045,
+        "node_id": "U_kgDOC5nB_Q",
+        "avatar_url": "https://avatars.githubusercontent.com/u/194626045?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/AMA-CSharp-Code",
+        "html_url": "https://github.com/AMA-CSharp-Code",
+        "followers_url": "https://api.github.com/users/AMA-CSharp-Code/followers",
+        "following_url": "https://api.github.com/users/AMA-CSharp-Code/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/AMA-CSharp-Code/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/AMA-CSharp-Code/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/AMA-CSharp-Code/subscriptions",
+        "organizations_url": "https://api.github.com/users/AMA-CSharp-Code/orgs",
+        "repos_url": "https://api.github.com/users/AMA-CSharp-Code/repos",
+        "events_url": "https://api.github.com/users/AMA-CSharp-Code/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/AMA-CSharp-Code/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2294#issuecomment-7550099495",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2294"
     }
   ],
   "comments": [
