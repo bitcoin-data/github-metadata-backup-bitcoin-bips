@@ -12,7 +12,7 @@
     "review_comments_url": "https://api.github.com/repos/bitcoin/bips/pulls/2396/comments",
     "review_comment_url": "https://api.github.com/repos/bitcoin/bips/pulls/comments%7B/number%7D",
     "comments_url": "https://api.github.com/repos/bitcoin/bips/issues/2396/comments",
-    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/22e53a28e2057cb1a37419f5d8de8c8a28c5beba",
+    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/e006486eb2ade4089fd74d0243736ea8c5704638",
     "number": 2396,
     "state": "open",
     "locked": false,
@@ -40,7 +40,7 @@
       "name": null,
       "patch_url": null
     },
-    "body": "`bip-0360/ref-impl/python/p2mr.py` now runs `p2mr_spending.json`, which jonatack listed as a follow-up in #2232.\n\nI broke the validation rules one at a time (17 changes) and ran the vectors against each. Every change made at least one vector fail, except dropping the 0x00 check on 65-byte signatures and missing the annex on a three-element witness. #2382 adds vectors for both, and with its file all 24 cases pass and all 17 changes fail.\n\n#2388 restores Script execution at depth zero, and with its vector file the case `p2mr_spend_depth_zero_missing_signature` fails here. Whichever of the two goes in second needs a small change in `p2mr.py`: the depth-zero branch goes away, and an empty stack fails with \"missing signature\".\n\nThe spend checks avoid `assert`, so they still run under `python3 -O`. #2390 does the same for the construction checks. Every test passes, with and without `-O`.\n",
+    "body": "`bip-0360/ref-impl/python/p2mr.py` now runs `p2mr_spending.json`, which jonatack listed as a follow-up in #2232.\n\nI broke the validation rules one at a time (19 changes) and ran the vectors against each. Every change made at least one vector fail except four: dropping the 0x00 check on 65-byte signatures, missing the annex on a three-element witness, and two ways of letting SIGHASH_SINGLE through without a matching output. #2382 adds vectors for all four, and with its file all 27 cases pass and all 19 changes fail.\n\n#2388 went in first, so depth-zero leaves now run their script here too, and an empty stack fails with \"missing signature\", the error its new vector expects.\n\nThe spend checks avoid `assert`, so they still run under `python3 -O`. #2390 does the same for the construction checks. Every test passes, with and without `-O`.",
     "labels": [
       {
         "id": 275846070,
@@ -62,11 +62,11 @@
       }
     ],
     "created_at": "2026-12-05T22:24:10Z",
-    "updated_at": "2026-12-06T21:22:59Z",
+    "updated_at": "2026-12-09T21:50:53Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
-    "merge_commit_sha": "646e3ac7891b3940dceb4dc8458c352edfb0f902",
+    "merge_commit_sha": "e5b31deafc043fba07c7e4c39b7cb9124ca2b653",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -74,7 +74,7 @@
     "head": {
       "label": "jeanpablojp:bip360-p2mr-py-spend-vectors",
       "ref": "bip360-p2mr-py-spend-vectors",
-      "sha": "22e53a28e2057cb1a37419f5d8de8c8a28c5beba",
+      "sha": "e006486eb2ade4089fd74d0243736ea8c5704638",
       "user": {
         "login": "jeanpablojp",
         "id": 8968629,
@@ -186,7 +186,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-05T22:06:02Z",
+        "pushed_at": "2026-12-09T21:10:39Z",
         "created_at": "2026-07-27T20:39:06Z",
         "updated_at": "2026-07-27T20:39:06Z",
         "allow_forking": true
@@ -195,7 +195,7 @@
     "base": {
       "label": "bitcoin:master",
       "ref": "master",
-      "sha": "c597d68e983096f623817c9feb1692d46722eb89",
+      "sha": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
       "user": {
         "login": "bitcoin",
         "id": 528860,
@@ -292,12 +292,12 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6075,
-        "stargazers_count": 11115,
-        "watchers_count": 11115,
-        "size": 21844,
+        "forks_count": 6080,
+        "stargazers_count": 11141,
+        "watchers_count": 11141,
+        "size": 21881,
         "default_branch": "master",
-        "open_issues_count": 73,
+        "open_issues_count": 78,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -308,9 +308,9 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-06T02:46:07Z",
+        "pushed_at": "2026-12-09T15:20:18Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-06T20:54:37Z",
+        "updated_at": "2026-12-09T21:39:49Z",
         "allow_forking": true
       }
     },
@@ -321,54 +321,14 @@
     },
     "author_association": "CONTRIBUTOR",
     "draft": false,
-    "additions": 394,
+    "additions": 405,
     "deletions": 2,
     "changed_files": 1,
     "commits": 1,
     "review_comments": 0,
-    "comments": 0
+    "comments": 1
   },
   "events": [
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKDIyZTUzYTI4ZTIwNTdjYjFhMzc0MTlmNWQ4ZGU4YzhhMjhjNWJlYmE",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/22e53a28e2057cb1a37419f5d8de8c8a28c5beba",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/22e53a28e2057cb1a37419f5d8de8c8a28c5beba",
-      "tree": {
-        "sha": "1275c38d6aae90c7f17352c67c766bff097ecb99",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/1275c38d6aae90c7f17352c67c766bff097ecb99"
-      },
-      "verification": {
-        "verified": false,
-        "reason": "unsigned",
-        "payload": null,
-        "signature": null
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c597d68e983096f623817c9feb1692d46722eb89",
-          "sha": "c597d68e983096f623817c9feb1692d46722eb89",
-          "html_url": "https://github.com/bitcoin/bips/commit/c597d68e983096f623817c9feb1692d46722eb89"
-        }
-      ],
-      "message": "bip360: run the spend-path vectors in p2mr.py\n\np2mr.py only read the construction vectors. It now also runs\np2mr_spending.json, which jonatack listed as a follow-up in his review\nof bitcoin/bips#2232.\n\nFor each scriptPathSpending input, the leaf hash, Merkle root and\ncontrol block are rebuilt from the script tree with the existing\nconstruction functions, the annex has to match the one in the witness,\nand the group hashes, sigMsg and sigHash are checked against the\nvector. Signed inputs are signed again with privkey and all-zero aux,\nwhich has to give back the witness signature. Then the spend has to\npass the BIP 360 Script Validation rules. Each invalidSpending case has\nto fail with the error it names.\n\nValidation covers the witness and control block rules, the BIP 341\nsignature message with the BIP 342 extension, and BIP 340 signing and\nverification taken from bip-0340/reference.py. Script execution only\nhandles \"<32-byte key> OP_CHECKSIG\", the one leaf type the vectors\nexecute, and raises NotImplementedError on anything else. The new checks\ncall a check() helper that raises AssertionError instead of using\nassert, so they still run under python3 -O.",
-      "committer": {
-        "name": "jeanpablojp",
-        "email": "me@jeanpablo.jp",
-        "date": "2026-12-05T21:49:26Z"
-      },
-      "author": {
-        "name": "jeanpablojp",
-        "email": "me@jeanpablo.jp",
-        "date": "2026-12-04T19:14:29Z"
-      },
-      "sha": "22e53a28e2057cb1a37419f5d8de8c8a28c5beba"
-    },
     {
       "event": "labeled",
       "id": 38348877669,
@@ -477,6 +437,197 @@
       "submitted_at": "2026-12-06T21:22:59Z",
       "state": "COMMENTED",
       "pull_request_url": "https://api.github.com/repos/bitcoin/bips/pulls/2396"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKGUwMDY0ODZlYjJhZGU0MDg5ZmQ3NGQwMjQzNzM2ZWE4YzU3MDQ2Mzg",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/e006486eb2ade4089fd74d0243736ea8c5704638",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/e006486eb2ade4089fd74d0243736ea8c5704638",
+      "tree": {
+        "sha": "14d61688e5d4e2b726e9c1bddbcc64b97a264773",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/14d61688e5d4e2b726e9c1bddbcc64b97a264773"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c1adae92e056679a24d0849d46a9909e5f3cbf93",
+          "sha": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+          "html_url": "https://github.com/bitcoin/bips/commit/c1adae92e056679a24d0849d46a9909e5f3cbf93"
+        }
+      ],
+      "message": "bip360: run the spend-path vectors in p2mr.py\n\np2mr.py only read the construction vectors. It now also runs\np2mr_spending.json, which jonatack listed as a follow-up in his review\nof bitcoin/bips#2232.\n\nFor each scriptPathSpending input, the leaf hash, Merkle root and\ncontrol block are rebuilt from the script tree with the existing\nconstruction functions, the annex has to match the one in the witness,\nand the group hashes, sigMsg and sigHash are checked against the\nvector. Signed inputs are signed again with privkey and all-zero aux,\nwhich has to give back the witness signature. Then the spend has to\npass the BIP 360 Script Validation rules. Each invalidSpending case has\nto spend an OP_2 <32 bytes> output and fail with the error it names. A\ncase with more than one input names it with txinIndex and gives\nutxosSpent, as the valid groups do.\n\nValidation covers the witness and control block rules, the BIP 341\nsignature message with the BIP 342 extension, and BIP 340 signing and\nverification taken from bip-0340/reference.py. Script execution only\nhandles \"<32-byte key> OP_CHECKSIG\", the one leaf type the vectors\nexecute, and raises NotImplementedError on anything else. The new checks\ncall a check() helper that raises AssertionError instead of using\nassert, so they still run under python3 -O.",
+      "committer": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-09T20:19:15Z"
+      },
+      "author": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-04T19:14:29Z"
+      },
+      "sha": "e006486eb2ade4089fd74d0243736ea8c5704638"
+    },
+    {
+      "event": "head_ref_force_pushed",
+      "id": 38809652705,
+      "node_id": "HRFPE_lADOAN28mc8AAAABlmn6bc8AAAAJCTxN4Q",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/38809652705",
+      "actor": {
+        "login": "jeanpablojp",
+        "id": 8968629,
+        "node_id": "MDQ6VXNlcjg5Njg2Mjk=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/8968629?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jeanpablojp",
+        "html_url": "https://github.com/jeanpablojp",
+        "followers_url": "https://api.github.com/users/jeanpablojp/followers",
+        "following_url": "https://api.github.com/users/jeanpablojp/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jeanpablojp/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jeanpablojp/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jeanpablojp/subscriptions",
+        "organizations_url": "https://api.github.com/users/jeanpablojp/orgs",
+        "repos_url": "https://api.github.com/users/jeanpablojp/repos",
+        "events_url": "https://api.github.com/users/jeanpablojp/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jeanpablojp/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": "e006486eb2ade4089fd74d0243736ea8c5704638",
+      "commit_url": "https://api.github.com/repos/jeanpablojp/bips/commits/e006486eb2ade4089fd74d0243736ea8c5704638",
+      "created_at": "2026-12-09T21:10:41Z"
+    },
+    {
+      "event": "commented",
+      "id": 7566971383,
+      "node_id": "IC_kwDOAN28mc8AAAABwwbR9w",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7566971383",
+      "actor": {
+        "login": "jeanpablojp",
+        "id": 8968629,
+        "node_id": "MDQ6VXNlcjg5Njg2Mjk=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/8968629?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jeanpablojp",
+        "html_url": "https://github.com/jeanpablojp",
+        "followers_url": "https://api.github.com/users/jeanpablojp/followers",
+        "following_url": "https://api.github.com/users/jeanpablojp/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jeanpablojp/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jeanpablojp/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jeanpablojp/subscriptions",
+        "organizations_url": "https://api.github.com/users/jeanpablojp/orgs",
+        "repos_url": "https://api.github.com/users/jeanpablojp/repos",
+        "events_url": "https://api.github.com/users/jeanpablojp/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jeanpablojp/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-09T21:50:53Z",
+      "updated_at": "2026-12-09T21:50:53Z",
+      "author_association": "CONTRIBUTOR",
+      "body": "@devdavidejesus rebased after #2388: the branch for depth zero is gone, and an empty stack fails with \"missing signature\". `check_invalid_spend` now checks for `OP_2 <32 bytes>`, as you suggested, and reads the cases with two inputs that #2382 added. If #2397 goes in first, I'll rebase on it and use its `data_dir`.",
+      "user": {
+        "login": "jeanpablojp",
+        "id": 8968629,
+        "node_id": "MDQ6VXNlcjg5Njg2Mjk=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/8968629?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jeanpablojp",
+        "html_url": "https://github.com/jeanpablojp",
+        "followers_url": "https://api.github.com/users/jeanpablojp/followers",
+        "following_url": "https://api.github.com/users/jeanpablojp/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jeanpablojp/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jeanpablojp/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jeanpablojp/subscriptions",
+        "organizations_url": "https://api.github.com/users/jeanpablojp/orgs",
+        "repos_url": "https://api.github.com/users/jeanpablojp/repos",
+        "events_url": "https://api.github.com/users/jeanpablojp/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jeanpablojp/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2396#issuecomment-7566971383",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2396"
+    },
+    {
+      "event": "mentioned",
+      "id": 38813541012,
+      "node_id": "MEE_lADOAN28mc8AAAABlmn6bc8AAAAJCXeilA",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/38813541012",
+      "actor": {
+        "login": "devdavidejesus",
+        "id": 196319294,
+        "node_id": "U_kgDOC7OYPg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196319294?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/devdavidejesus",
+        "html_url": "https://github.com/devdavidejesus",
+        "followers_url": "https://api.github.com/users/devdavidejesus/followers",
+        "following_url": "https://api.github.com/users/devdavidejesus/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/devdavidejesus/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/devdavidejesus/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/devdavidejesus/subscriptions",
+        "organizations_url": "https://api.github.com/users/devdavidejesus/orgs",
+        "repos_url": "https://api.github.com/users/devdavidejesus/repos",
+        "events_url": "https://api.github.com/users/devdavidejesus/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/devdavidejesus/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-09T21:50:55Z"
+    },
+    {
+      "event": "subscribed",
+      "id": 38813541216,
+      "node_id": "SE_lADOAN28mc8AAAABlmn6bc8AAAAJCXejYA",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/38813541216",
+      "actor": {
+        "login": "devdavidejesus",
+        "id": 196319294,
+        "node_id": "U_kgDOC7OYPg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196319294?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/devdavidejesus",
+        "html_url": "https://github.com/devdavidejesus",
+        "followers_url": "https://api.github.com/users/devdavidejesus/followers",
+        "following_url": "https://api.github.com/users/devdavidejesus/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/devdavidejesus/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/devdavidejesus/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/devdavidejesus/subscriptions",
+        "organizations_url": "https://api.github.com/users/devdavidejesus/orgs",
+        "repos_url": "https://api.github.com/users/devdavidejesus/repos",
+        "events_url": "https://api.github.com/users/devdavidejesus/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/devdavidejesus/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-09T21:50:55Z"
     }
   ],
   "comments": []
