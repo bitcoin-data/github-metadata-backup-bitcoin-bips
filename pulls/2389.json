@@ -53,7 +53,7 @@
       }
     ],
     "created_at": "2026-12-05T02:21:59Z",
-    "updated_at": "2026-12-09T15:28:46Z",
+    "updated_at": "2026-12-09T16:11:56Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -287,9 +287,9 @@
         "forks_count": 6077,
         "stargazers_count": 11138,
         "watchers_count": 11138,
-        "size": 21858,
+        "size": 21881,
         "default_branch": "master",
-        "open_issues_count": 78,
+        "open_issues_count": 79,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -317,7 +317,7 @@
     "deletions": 981,
     "changed_files": 9,
     "commits": 12,
-    "review_comments": 2,
+    "review_comments": 4,
     "comments": 0
   },
   "events": [
@@ -1107,6 +1107,114 @@
       "start_side": null,
       "line": 396,
       "original_line": 396,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4859589586",
+      "pull_request_review_id": 6264250616,
+      "id": 4859589586,
+      "node_id": "PRRC_kwDOAN28mc8AAAABIadz0g",
+      "diff_hunk": "@@ -322,15 +356,60 @@ Use the provided [[bip-0375/test_runner.py|test runner]] to validate each test v\n | ECDH Coverage\n | input 1 missing ECDH share for scan key with two inputs / one sp output\n |-\n+| ECDH Coverage\n+| P2WPKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n+|-\n+| ECDH Coverage\n+| P2PKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n+|-\n+| ECDH Coverage\n+| P2SH-P2WPKH PSBT_IN_BIP32_DERIVATION pubkey does not match scriptPubKey\n+|-\n+| ECDH Coverage\n+| global ECDH share computed from a PSBT_IN_BIP32_DERIVATION pubkey not matching scriptPubKey\n+|-\n+| ECDH Coverage\n+| P2TR input 1 with a NUMS PSBT_IN_TAP_INTERNAL_KEY that does not tweak to scriptPubKey and no ECDH share\n+|-\n+| ECDH Coverage\n+| P2SH-P2WPKH input 1 with a non-P2WPKH PSBT_IN_REDEEM_SCRIPT that does not hash to scriptPubKey and no ECDH share\n+|-\n | Input Eligibility\n | segwit version greater than 1 in transaction inputs with sp output\n |-\n | Input Eligibility\n-| segwit version greater than 1 supplied via PSBT_IN_NON_WITNESS_UTXO with sp output\n+| segwit version greater than 1 supplied via PSBT_IN_NON_WITNESS_UTXO when PSBT_OUT_SCRIPT not set for sp output\n |-\n | Input Eligibility\n | non-SIGHASH_ALL signature on input with sp output\n |-\n+| Input Eligibility\n+| non-SIGHASH_ALL signature on input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n+|-\n+| Input Eligibility\n+| non-SIGHASH_ALL signature on ineligible input with sp output\n+|-\n+| Input Eligibility\n+| non-SIGHASH_ALL signature on ineligible input with sp output and PSBT_IN_SIGHASH_TYPE omitted\n+|-\n+| Input Eligibility\n+| non-SIGHASH_ALL signature on taproot input with sp output",
+      "path": "bip-0375.mediawiki",
+      "position": 138,
+      "original_position": 138,
+      "commit_id": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
+      "original_commit_id": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
+      "in_reply_to_id": 4858928054,
+      "user": {
+        "login": "macgyver13",
+        "id": 4712150,
+        "node_id": "MDQ6VXNlcjQ3MTIxNTA=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/4712150?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/macgyver13",
+        "html_url": "https://github.com/macgyver13",
+        "followers_url": "https://api.github.com/users/macgyver13/followers",
+        "following_url": "https://api.github.com/users/macgyver13/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/macgyver13/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/macgyver13/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/macgyver13/subscriptions",
+        "organizations_url": "https://api.github.com/users/macgyver13/orgs",
+        "repos_url": "https://api.github.com/users/macgyver13/repos",
+        "events_url": "https://api.github.com/users/macgyver13/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/macgyver13/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "I agree the current name is inaccurate now that SIGHASH_DEFAULT is allowed on taproot inputs.\n\nWhat do you think about \"SIGHASH_NONE signature on taproot input with sp output\"? It names the sighash type the vector uses, like the SIGHASH_ALL|ANYONECANPAY and SIGHASH_DEFAULT vectors below it. The PSBT_IN_SIGHASH_TYPE omitted variant would become \"SIGHASH_NONE signature on taproot input with sp output and PSBT_IN_SIGHASH_TYPE omitted\".",
+      "created_at": "2026-12-09T16:08:31Z",
+      "updated_at": "2026-12-09T16:08:32Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2389#discussion_r4859589586",
+      "author_association": "CONTRIBUTOR",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4859589586"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2389"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 396,
+      "original_line": 396,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4859642545",
+      "pull_request_review_id": 6264319637,
+      "id": 4859642545,
+      "node_id": "PRRC_kwDOAN28mc8AAAABIahCsQ",
+      "diff_hunk": "@@ -189,8 +189,9 @@ If any output does not have PSBT_OUT_SCRIPT set, the Signer must not yet add a s\n \n The Signer should additionally compute the silent payment addresses, optionally showing this data to the user instead of the computed segwit v1 addresses.\n \n-If a sighash type is provided and there are silent payment outputs present, the signer must fail if the sighash type is not SIGHASH_ALL.\n-If a sighash type is not provided and there are silent payment outputs present, the signer must sign using SIGHASH_ALL.<ref name=\"why_use_sighash_all\"> ''' Why use only SIGHASH_ALL?''' BIP352 allows signing with SIGHASH_NONE and SIGHASH_SINGLE. However, silent payment capable PSBTs compute the output scripts deterministically based on the number and position of silent payment codes with the same scan key. SIGHASH_NONE and SIGHASH_SINGLE allow changing the amount or position of silent payment codes with the same scan and spend keys, which would invalidate computed output scripts.</ref>\n+If a sighash type is provided<ref name=\"where_sighash_type\"> ''' Where can a sighash type be provided?''' An input can declare it in PSBT_IN_SIGHASH_TYPE, and each signature the input already has also uses one.</ref> and there are silent payment outputs present, the Signer must fail if the sighash type is not SIGHASH_ALL.",
+      "path": "bip-0375.mediawiki",
+      "position": 15,
+      "original_position": 15,
+      "commit_id": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
+      "original_commit_id": "c91d6c24397ebfdfe83559eb03ab9c3d24b2892a",
+      "in_reply_to_id": 4858641673,
+      "user": {
+        "login": "macgyver13",
+        "id": 4712150,
+        "node_id": "MDQ6VXNlcjQ3MTIxNTA=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/4712150?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/macgyver13",
+        "html_url": "https://github.com/macgyver13",
+        "followers_url": "https://api.github.com/users/macgyver13/followers",
+        "following_url": "https://api.github.com/users/macgyver13/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/macgyver13/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/macgyver13/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/macgyver13/subscriptions",
+        "organizations_url": "https://api.github.com/users/macgyver13/orgs",
+        "repos_url": "https://api.github.com/users/macgyver13/repos",
+        "events_url": "https://api.github.com/users/macgyver13/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/macgyver13/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "Thank you for the feedback. I wrestled with changing the first sentence but opted for a footnote instead. I had not considered defining it outright in a preceding sentence.\n\nWhat do you think of this version? \"A sighash type can be provided in PSBT_IN_SIGHASH_TYPE or by a signature already on the input.\"",
+      "created_at": "2026-12-09T16:11:56Z",
+      "updated_at": "2026-12-09T16:11:56Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2389#discussion_r4859642545",
+      "author_association": "CONTRIBUTOR",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4859642545"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2389"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 192,
+      "original_line": 192,
       "side": "RIGHT"
     }
   ]
