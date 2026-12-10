@@ -53,7 +53,7 @@
       }
     ],
     "created_at": "2026-12-05T02:21:59Z",
-    "updated_at": "2026-12-09T22:32:59Z",
+    "updated_at": "2026-12-10T17:57:40Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -284,9 +284,9 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6080,
-        "stargazers_count": 11141,
-        "watchers_count": 11141,
+        "forks_count": 6078,
+        "stargazers_count": 11140,
+        "watchers_count": 11140,
         "size": 21881,
         "default_branch": "master",
         "open_issues_count": 78,
@@ -302,7 +302,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-09T15:20:18Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-09T21:39:49Z",
+        "updated_at": "2026-12-10T14:58:39Z",
         "allow_forking": true
       }
     },
@@ -318,7 +318,7 @@
     "changed_files": 9,
     "commits": 12,
     "review_comments": 5,
-    "comments": 1
+    "comments": 2
   },
   "events": [
     {
@@ -1149,6 +1149,64 @@
       "commit_id": null,
       "commit_url": null,
       "created_at": "2026-12-09T22:33:02Z"
+    },
+    {
+      "event": "commented",
+      "id": 7595384061,
+      "node_id": "IC_kwDOAN28mc8AAAABxLhc_Q",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7595384061",
+      "actor": {
+        "login": "josuetrindade",
+        "id": 213710502,
+        "node_id": "U_kgDODLz2pg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/213710502?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/josuetrindade",
+        "html_url": "https://github.com/josuetrindade",
+        "followers_url": "https://api.github.com/users/josuetrindade/followers",
+        "following_url": "https://api.github.com/users/josuetrindade/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/josuetrindade/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/josuetrindade/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/josuetrindade/subscriptions",
+        "organizations_url": "https://api.github.com/users/josuetrindade/orgs",
+        "repos_url": "https://api.github.com/users/josuetrindade/repos",
+        "events_url": "https://api.github.com/users/josuetrindade/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/josuetrindade/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-10T17:57:40Z",
+      "updated_at": "2026-12-10T17:57:40Z",
+      "author_association": "NONE",
+      "body": "Ran `test_runner.py` on `bd0bded` (all 77 vectors pass) and checked the validator changes.\r\n\r\nOne edge case in `validate_output_scripts` (`bip-0375/validator/validate_psbt.py`, lines 350-366): it calls `collect_input_ecdh_and_pubkey` and `compute_silent_payment_output_script` even when `PSBT_OUT_SCRIPT` is not set on the output.\r\n\r\nOn a valid in-progress PSBT where only a subset of eligible inputs have added per-input ECDH shares so far, `collect_input_ecdh_and_pubkey` sums only those partial shares. If the full eligible set has a non-zero sum (e.g. inputs with keys `A`, `-A`, `B` where `A + (-A) + B = B`), but the first two signers add their shares before the third, `validate_ecdh_coverage` passes and `validate_output_scripts` rejects the PSBT with \"Eligible input public keys sum to the point at infinity\" even though no output script is set yet. It also runs `compute_silent_payment_output_script` on the partial share and discards the result in the existing \"missing ECDH share when PSBT_OUT_SCRIPT field is not set\" in-progress vectors.\r\n\r\nAdvancing `scan_key_k_values[scan_pubkey_bytes]` and skipping when `PSBT_OUT_SCRIPT not in output_map` avoids summing partial shares on unset outputs while still keeping `k` aligned if only a later output has a script set (and all 77 vectors still pass).\r\n\r\nAside from that, the validator hardening and the BIP-0375 0.2.0 text look solid.",
+      "user": {
+        "login": "josuetrindade",
+        "id": 213710502,
+        "node_id": "U_kgDODLz2pg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/213710502?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/josuetrindade",
+        "html_url": "https://github.com/josuetrindade",
+        "followers_url": "https://api.github.com/users/josuetrindade/followers",
+        "following_url": "https://api.github.com/users/josuetrindade/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/josuetrindade/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/josuetrindade/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/josuetrindade/subscriptions",
+        "organizations_url": "https://api.github.com/users/josuetrindade/orgs",
+        "repos_url": "https://api.github.com/users/josuetrindade/repos",
+        "events_url": "https://api.github.com/users/josuetrindade/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/josuetrindade/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2389#issuecomment-7595384061",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2389"
     }
   ],
   "comments": [
