@@ -12,7 +12,7 @@
     "review_comments_url": "https://api.github.com/repos/bitcoin/bips/pulls/2409/comments",
     "review_comment_url": "https://api.github.com/repos/bitcoin/bips/pulls/comments%7B/number%7D",
     "comments_url": "https://api.github.com/repos/bitcoin/bips/issues/2409/comments",
-    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/46dc83c8e2fba2ba8726d105c724fab824f212b3",
+    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/c7be2e3583f262d1d0e4b72ef28229805714e4d0",
     "number": 2409,
     "state": "open",
     "locked": false,
@@ -43,11 +43,11 @@
     "body": "This is a wallet layer draft for the post quantum output types now moving through the BIP process, such as BIP 360 Pay to Merkle Root. It defines the three things a wallet needs to actually use a post quantum key and that no signing proposal specifies, namely how ML-DSA and SLH-DSA keys are derived from a seed, how they are written in output descriptors, and how they are carried in a PSBT.\n\nKey points.\n\n* Derivation is hardened only. ML-DSA and SLH-DSA have no public child derivation, so a parent public key cannot yield child public keys. The draft states this plainly and defines an HKDF-SHA256 expansion over the seed and a hardened path.\n* Two descriptor key expressions, mldsa() and slhdsa(), each with a pqlr() leaf wrapper for a BIP 360 output, all checksummed with the BIP 380 algorithm.\n* Three new per input PSBT field types at 0x21, 0x22 and 0x23. The current registry frontier is 0x20 (PSBT_IN_SP_TWEAK), so these do not collide with any registered field.\n\nA reference implementation drives the libbitcoinpqc library through its public API and exercises the full flow for ML-DSA-44 and SLH-DSA-SHA2-128s, failing closed on any mismatch. The reference and the deterministic derivation, descriptor and PSBT vectors are at https://github.com/quantova-inc/pq-sign-vectors/tree/main/bitcoin-pqdesc\n\nAuthor is Paul O'Neil. No number is requested, PQDESC is a placeholder name until an editor assigns one.\n",
     "labels": [],
     "created_at": "2026-12-11T04:04:00Z",
-    "updated_at": "2026-12-11T07:42:56Z",
+    "updated_at": "2026-12-11T08:58:07Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
-    "merge_commit_sha": "cec955380fee52c283525304dba969db764a387f",
+    "merge_commit_sha": "6d79d2b2ef8aa7cbd14802ceb31aab4dcb8485b0",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -55,7 +55,7 @@
     "head": {
       "label": "quantova-inc:bip-pqdesc",
       "ref": "bip-pqdesc",
-      "sha": "46dc83c8e2fba2ba8726d105c724fab824f212b3",
+      "sha": "c7be2e3583f262d1d0e4b72ef28229805714e4d0",
       "user": {
         "login": "quantova-inc",
         "id": 194181239,
@@ -167,7 +167,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-11T04:03:44Z",
+        "pushed_at": "2026-12-11T08:58:06Z",
         "created_at": "2026-12-06T19:05:06Z",
         "updated_at": "2026-12-11T04:01:59Z",
         "allow_forking": true
@@ -302,10 +302,10 @@
     },
     "author_association": "NONE",
     "draft": false,
-    "additions": 114,
+    "additions": 119,
     "deletions": 0,
     "changed_files": 1,
-    "commits": 1,
+    "commits": 2,
     "review_comments": 0,
     "comments": 1
   },
@@ -407,6 +407,77 @@
       },
       "html_url": "https://github.com/bitcoin/bips/pull/2409#issuecomment-7613678062",
       "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2409"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKGM3YmUyZTM1ODNmMjYyZDFkMGU0YjcyZWYyODIyOTgwNTcxNGU0ZDA",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c7be2e3583f262d1d0e4b72ef28229805714e4d0",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/c7be2e3583f262d1d0e4b72ef28229805714e4d0",
+      "tree": {
+        "sha": "ecd16f2d4125cd29c66ad8e32479122cc0156d9b",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/ecd16f2d4125cd29c66ad8e32479122cc0156d9b"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "payload": "tree ecd16f2d4125cd29c66ad8e32479122cc0156d9b\nparent 46dc83c8e2fba2ba8726d105c724fab824f212b3\nauthor quantova-inc <Quantovaorg@gmail.com> 1796978576 +0800\ncommitter quantova-inc <Quantovaorg@gmail.com> 1796979484 +0800\n\nSpecify seed mapping fingerprint index bound and signature message in PQDESC\n",
+        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgqBYwt1W1/e6Zc3qF71c8XZoLZl\nPsOdc4SXpnAulddfoAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5\nAAAAQAxbTepm770e9RufVudzFaC1vXyHEaYSWrun5H4gh4Ju4/GNC8zHTcdW78mi81y0i6\nRiGtv7VmW3uDgKedUiXAc=\n-----END SSH SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/46dc83c8e2fba2ba8726d105c724fab824f212b3",
+          "sha": "46dc83c8e2fba2ba8726d105c724fab824f212b3",
+          "html_url": "https://github.com/bitcoin/bips/commit/46dc83c8e2fba2ba8726d105c724fab824f212b3"
+        }
+      ],
+      "message": "Specify seed mapping fingerprint index bound and signature message in PQDESC",
+      "committer": {
+        "name": "quantova-inc",
+        "email": "Quantovaorg@gmail.com",
+        "date": "2026-12-11T08:58:04Z"
+      },
+      "author": {
+        "name": "quantova-inc",
+        "email": "Quantovaorg@gmail.com",
+        "date": "2026-12-11T08:42:56Z"
+      },
+      "sha": "c7be2e3583f262d1d0e4b72ef28229805714e4d0"
+    },
+    {
+      "event": "head_ref_force_pushed",
+      "id": 38999046777,
+      "node_id": "HRFPE_lADOAN28mc8AAAABnXQWws8AAAAJFIY6eQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/38999046777",
+      "actor": {
+        "login": "quantova-inc",
+        "id": 194181239,
+        "node_id": "U_kgDOC5L4dw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/194181239?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/quantova-inc",
+        "html_url": "https://github.com/quantova-inc",
+        "followers_url": "https://api.github.com/users/quantova-inc/followers",
+        "following_url": "https://api.github.com/users/quantova-inc/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/quantova-inc/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/quantova-inc/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/quantova-inc/subscriptions",
+        "organizations_url": "https://api.github.com/users/quantova-inc/orgs",
+        "repos_url": "https://api.github.com/users/quantova-inc/repos",
+        "events_url": "https://api.github.com/users/quantova-inc/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/quantova-inc/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": "c7be2e3583f262d1d0e4b72ef28229805714e4d0",
+      "commit_url": "https://api.github.com/repos/quantova-inc/bips/commits/c7be2e3583f262d1d0e4b72ef28229805714e4d0",
+      "created_at": "2026-12-11T08:58:07Z"
     }
   ],
   "comments": []
