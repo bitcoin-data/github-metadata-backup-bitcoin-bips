@@ -62,7 +62,7 @@
       }
     ],
     "created_at": "2026-12-05T21:08:59Z",
-    "updated_at": "2026-12-11T11:21:44Z",
+    "updated_at": "2026-12-12T02:48:07Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -292,12 +292,12 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6082,
-        "stargazers_count": 11150,
-        "watchers_count": 11150,
+        "forks_count": 6085,
+        "stargazers_count": 11151,
+        "watchers_count": 11151,
         "size": 21881,
         "default_branch": "master",
-        "open_issues_count": 82,
+        "open_issues_count": 86,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -310,7 +310,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-09T15:20:18Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-11T11:04:46Z",
+        "updated_at": "2026-12-12T00:24:27Z",
         "allow_forking": true
       }
     },
@@ -326,7 +326,7 @@
     "changed_files": 1,
     "commits": 1,
     "review_comments": 0,
-    "comments": 1
+    "comments": 2
   },
   "events": [
     {
@@ -495,6 +495,64 @@
         "patch_url": null
       },
       "html_url": "https://github.com/bitcoin/bips/pull/2394#issuecomment-7618787339",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2394"
+    },
+    {
+      "event": "commented",
+      "id": 7642715411,
+      "node_id": "IC_kwDOAN28mc8AAAABx4qVEw",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7642715411",
+      "actor": {
+        "login": "SCDO-MEL",
+        "id": 349168522,
+        "node_id": "U_kgDOFM_jig",
+        "avatar_url": "https://avatars.githubusercontent.com/u/349168522?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/SCDO-MEL",
+        "html_url": "https://github.com/SCDO-MEL",
+        "followers_url": "https://api.github.com/users/SCDO-MEL/followers",
+        "following_url": "https://api.github.com/users/SCDO-MEL/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/SCDO-MEL/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/SCDO-MEL/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/SCDO-MEL/subscriptions",
+        "organizations_url": "https://api.github.com/users/SCDO-MEL/orgs",
+        "repos_url": "https://api.github.com/users/SCDO-MEL/repos",
+        "events_url": "https://api.github.com/users/SCDO-MEL/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/SCDO-MEL/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-12T02:48:07Z",
+      "updated_at": "2026-12-12T02:48:07Z",
+      "author_association": "NONE",
+      "body": "I merged this PR (head 2d7885d) onto current bitcoin/bips master (c1adae9) and compared tapleaf_hash for an odd leaf version.\n\nCommands:\ngit merge 2d7885d   (on master c1adae9; clean merge)\n# in bip-0360/ref-impl/python/p2mr.py:\n# tapleaf_hash(bytes.fromhex(\"51\"), 0xc0) and tapleaf_hash(..., 0xc1)\n\nResults:\n- Master: 0xc1 is accepted; tapleaf_hash masks with `ver & 0xfe`, so the 0xc1 digest equals the 0xc0 digest (a85b2107…d675).\n- With this PR: 0xc0 unchanged; 0xc1 raises ValueError from validate_leaf_version (“must be an even integer in [0x00, 0xfe]”).\n\nSo an odd tapleaf version is silently folded on master and rejected with this PR.\n",
+      "user": {
+        "login": "SCDO-MEL",
+        "id": 349168522,
+        "node_id": "U_kgDOFM_jig",
+        "avatar_url": "https://avatars.githubusercontent.com/u/349168522?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/SCDO-MEL",
+        "html_url": "https://github.com/SCDO-MEL",
+        "followers_url": "https://api.github.com/users/SCDO-MEL/followers",
+        "following_url": "https://api.github.com/users/SCDO-MEL/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/SCDO-MEL/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/SCDO-MEL/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/SCDO-MEL/subscriptions",
+        "organizations_url": "https://api.github.com/users/SCDO-MEL/orgs",
+        "repos_url": "https://api.github.com/users/SCDO-MEL/repos",
+        "events_url": "https://api.github.com/users/SCDO-MEL/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/SCDO-MEL/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2394#issuecomment-7642715411",
       "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2394"
     }
   ],
