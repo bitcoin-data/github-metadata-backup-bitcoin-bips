@@ -52,7 +52,7 @@
       }
     ],
     "created_at": "2026-12-10T18:16:33Z",
-    "updated_at": "2026-12-12T21:58:35Z",
+    "updated_at": "2026-12-12T22:00:20Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -316,7 +316,7 @@
     "changed_files": 11,
     "commits": 1,
     "review_comments": 5,
-    "comments": 26
+    "comments": 25
   },
   "events": [
     {
@@ -3814,64 +3814,6 @@
       "commit_id": null,
       "commit_url": null,
       "created_at": "2026-12-12T19:19:22Z"
-    },
-    {
-      "event": "commented",
-      "id": 7660412934,
-      "node_id": "IC_kwDOAN28mc8AAAAByJigBg",
-      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7660412934",
-      "actor": {
-        "login": "uNetworkingAB",
-        "id": 110806833,
-        "node_id": "U_kgDOBprHMQ",
-        "avatar_url": "https://avatars.githubusercontent.com/u/110806833?v=4",
-        "gravatar_id": "",
-        "url": "https://api.github.com/users/uNetworkingAB",
-        "html_url": "https://github.com/uNetworkingAB",
-        "followers_url": "https://api.github.com/users/uNetworkingAB/followers",
-        "following_url": "https://api.github.com/users/uNetworkingAB/following%7B/other_user%7D",
-        "gists_url": "https://api.github.com/users/uNetworkingAB/gists%7B/gist_id%7D",
-        "starred_url": "https://api.github.com/users/uNetworkingAB/starred%7B/owner%7D%7B/repo%7D",
-        "subscriptions_url": "https://api.github.com/users/uNetworkingAB/subscriptions",
-        "organizations_url": "https://api.github.com/users/uNetworkingAB/orgs",
-        "repos_url": "https://api.github.com/users/uNetworkingAB/repos",
-        "events_url": "https://api.github.com/users/uNetworkingAB/events%7B/privacy%7D",
-        "received_events_url": "https://api.github.com/users/uNetworkingAB/received_events",
-        "type": "User",
-        "site_admin": false,
-        "name": null,
-        "patch_url": null
-      },
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": "2026-12-12T21:38:31Z",
-      "updated_at": "2026-12-12T21:58:35Z",
-      "author_association": "NONE",
-      "body": "@JeremyRubin\r\n\r\n> I would prefer that the hot keys be incapable of producing valid stateful signatures, rather than relying on the signing implementation to refrain from doing so.\r\n\r\nThis line is not technically accurate. It's not the signer that \"refrains\" from using the stateful component (\"I pinky swear, trust me\"). No, you statically disable the ability to even use the stateful component at address derivation before the address even has any coins. It's impossible to sign statefully for addresses that derived no valid stateful pubkey.\r\n\r\n---\r\n\r\nTherefore, splitting into two OP-codes leaves the exact same footgun:\r\n\r\n* Disabling state: Deriving addresses without the stateful part (via a 0-depth/empty FXMSS tree) equals building spending trees without OP_FXMSS leaf. Same outcome.\r\n\r\n* Enabling state: Generating stateful keys equals building spending trees that include OP_FXMSS leaf. Same outcome.\r\n\r\nUltimately, it all comes down to whether wallet apps will derive addresses that include the stateful component or not. And that question remains even if you split the OP-code into 2.",
-      "user": {
-        "login": "uNetworkingAB",
-        "id": 110806833,
-        "node_id": "U_kgDOBprHMQ",
-        "avatar_url": "https://avatars.githubusercontent.com/u/110806833?v=4",
-        "gravatar_id": "",
-        "url": "https://api.github.com/users/uNetworkingAB",
-        "html_url": "https://github.com/uNetworkingAB",
-        "followers_url": "https://api.github.com/users/uNetworkingAB/followers",
-        "following_url": "https://api.github.com/users/uNetworkingAB/following%7B/other_user%7D",
-        "gists_url": "https://api.github.com/users/uNetworkingAB/gists%7B/gist_id%7D",
-        "starred_url": "https://api.github.com/users/uNetworkingAB/starred%7B/owner%7D%7B/repo%7D",
-        "subscriptions_url": "https://api.github.com/users/uNetworkingAB/subscriptions",
-        "organizations_url": "https://api.github.com/users/uNetworkingAB/orgs",
-        "repos_url": "https://api.github.com/users/uNetworkingAB/repos",
-        "events_url": "https://api.github.com/users/uNetworkingAB/events%7B/privacy%7D",
-        "received_events_url": "https://api.github.com/users/uNetworkingAB/received_events",
-        "type": "User",
-        "site_admin": false,
-        "name": null,
-        "patch_url": null
-      },
-      "html_url": "https://github.com/bitcoin/bips/pull/2407#issuecomment-7660412934",
-      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2407"
     },
     {
       "event": "mentioned",
