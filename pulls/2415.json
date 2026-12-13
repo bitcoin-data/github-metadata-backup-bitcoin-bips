@@ -12,7 +12,7 @@
     "review_comments_url": "https://api.github.com/repos/bitcoin/bips/pulls/2415/comments",
     "review_comment_url": "https://api.github.com/repos/bitcoin/bips/pulls/comments%7B/number%7D",
     "comments_url": "https://api.github.com/repos/bitcoin/bips/issues/2415/comments",
-    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/e25d2bec8be14d3006928cecb7f0d01d04129d05",
+    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/3da995a84b62219cc1a521294297a81cdd81aedb",
     "number": 2415,
     "state": "open",
     "locked": false,
@@ -43,11 +43,11 @@
     "body": "Hi everyone,\n\nThis is my first PR here.\n\nThe existing P2MR construction vectors contain scripts ranging from 7 to 69 bytes, so they only exercise single-byte CompactSize encoding for script lengths.\n\nAt 253 bytes, CompactSize switches from a single-byte encoding to a three-byte encoding.\n\nAn implementation could incorrectly handle this transition and still pass every existing construction vector. As the script length forms part of the TapLeaf hash, this could result in an incorrect Merkle root and receiving address.\n</br>\n\nLarger multisignature scripts can already exceed this boundary. For example, the following script sizes were verified using Bitcoin Core's test framework, with `OP_CHECKSIGADD` for multisignature scripts.\n</br>\n\n<!--StartFragment-->\nSpending condition | Script size | Length encoding\n-- | -- | --\nSingle signature | 34 bytes | 1 byte\n2-of-3 multisig | 104 bytes | 1 byte\n4-of-7 multisig | 240 bytes | 1 byte\n**5-of-8 multisig** | **274 bytes** | **3 bytes**\n\n<!--EndFragment-->\n</br>\n\nThis may also become relevant to future post-quantum signature schemes if larger public keys are embedded directly within spending scripts.\n</br>\n\n### Proposed change\nThis PR adds a single construction vector containing two script leaves, one on either side of the CompactSize boundary.\n\n</br>\n\n<!--StartFragment-->\nScript length | Expected CompactSize encoding\n-- | --\n252 bytes | `fc`\n253 bytes | `fd fd 00`\n<!--EndFragment-->\n\n</br>\n\nBoth leaves use the existing single-leaf `OP_CHECKSIG` script, prefixed with `OP_PUSHDATA1`, 215 or 216 bytes of data and `OP_DROP` to achieve the required script lengths.\n\nThe new vector verifies both TapLeaf hashes, the Merkle root, `scriptPubKey`, BIP 350 address and both script path control blocks.\n\n**The existing reference implementation handles both lengths correctly.** No changes to the implementation or consensus rules are required.\n</br>\n\n### Testing (Python 3.12.16 and 3.13.5)\nThe expected hashes were independently calculated using Python's `hashlib` and cross-checked against Bitcoin Core's functional test framework. Both script assembly representations and the resulting Bech32m address were also verified using Bitcoin Core's `bitcoin-tx` v31.1.\n\nTo confirm the additional coverage, three deliberate errors were introduced into copies of the reference implementation.\n</br>\n\n<!--StartFragment-->\nImplementation | Original vectors | With new vector\n-- | -- | --\nUnmodified | 9/9 | 10/10\nThree-byte encoding starts at 252 | 9/9 | **9/10**\nThree-byte encoding starts at 254 | 9/9 | **9/10**\nIncorrect byte order for 16-bit lengths | 9/9 | **9/10**\n\n<!--EndFragment-->\n\n</br>\n\nAll three errors went undetected by the existing construction vectors. The new vector caught each one with a leaf hash mismatch.\n</br>\n\n### Test output\n```\ncd bip-0360/ref-impl/python\npython3 -m p2mr\n```\n\n```\nPASSED 'p2mr_compactsize_script_length' with objective 'Test TapLeaf hashing with 252-byte and 253-byte scripts, whose CompactSize lengths are encoded as fc and fdfd00 respectively.'\n\n10/10 BIP-360 tests passed successfully.\n7/7 BIP-360 tests passed successfully.\n3/3 negative structure tests passed.\n```\n\nThe new vector was also tested alongside the proposed changes in #2396 and #2408. All 11 construction vectors, 7 PQC construction vectors, 23 spending tests and 4 negative structure tests passed.\n</br>\n\n### Related PRs\n\n- #2393 corrects the CompactSize boundary comment in the reference implementation.\n- #2390 keeps construction vector checks active under Python optimisation (-O). With these changes applied, the new vector also detected all three errors under optimisation.\n</br>\n\nThanks,\nBruce",
     "labels": [],
     "created_at": "2026-12-12T16:34:29Z",
-    "updated_at": "2026-12-12T16:34:29Z",
+    "updated_at": "2026-12-13T21:39:35Z",
     "mergeable": true,
     "mergeable_state": "unstable",
     "merged": false,
-    "merge_commit_sha": "34d5ca99307c8a33f8f89d237e3d01b8ef516681",
+    "merge_commit_sha": "4896172782dde814e8dee4c3b5d901326a787036",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -55,7 +55,7 @@
     "head": {
       "label": "bruce-104:bip360-compactsize-vector",
       "ref": "bip360-compactsize-vector",
-      "sha": "e25d2bec8be14d3006928cecb7f0d01d04129d05",
+      "sha": "3da995a84b62219cc1a521294297a81cdd81aedb",
       "user": {
         "login": "bruce-104",
         "id": 367593630,
@@ -167,7 +167,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-12T15:50:42Z",
+        "pushed_at": "2026-12-13T21:39:34Z",
         "created_at": "2026-12-12T12:30:07Z",
         "updated_at": "2026-12-12T12:30:08Z",
         "allow_forking": true
@@ -273,12 +273,12 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6086,
-        "stargazers_count": 11154,
-        "watchers_count": 11154,
+        "forks_count": 6092,
+        "stargazers_count": 11160,
+        "watchers_count": 11160,
         "size": 21881,
         "default_branch": "master",
-        "open_issues_count": 87,
+        "open_issues_count": 90,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -291,7 +291,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-09T15:20:18Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-12T12:02:53Z",
+        "updated_at": "2026-12-13T18:52:55Z",
         "allow_forking": true
       }
     },
@@ -313,13 +313,13 @@
     {
       "event": "committed",
       "id": null,
-      "node_id": "C_kwDOAN28mdoAKGUyNWQyYmVjOGJlMTRkMzAwNjkyOGNlY2I3ZjBkMDFkMDQxMjlkMDU",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/e25d2bec8be14d3006928cecb7f0d01d04129d05",
+      "node_id": "C_kwDOAN28mdoAKDNkYTk5NWE4NGI2MjIxOWNjMWE1MjEyOTQyOTdhODFjZGQ4MWFlZGI",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/3da995a84b62219cc1a521294297a81cdd81aedb",
       "actor": null,
       "commit_id": null,
       "commit_url": null,
       "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/e25d2bec8be14d3006928cecb7f0d01d04129d05",
+      "html_url": "https://github.com/bitcoin/bips/commit/3da995a84b62219cc1a521294297a81cdd81aedb",
       "tree": {
         "sha": "3549f4445b793647e8adc3ddd89ab9c4697363fb",
         "url": "https://api.github.com/repos/bitcoin/bips/git/trees/3549f4445b793647e8adc3ddd89ab9c4697363fb"
@@ -337,18 +337,49 @@
           "html_url": "https://github.com/bitcoin/bips/commit/c1adae92e056679a24d0849d46a9909e5f3cbf93"
         }
       ],
-      "message": "bip360: test the CompactSize boundary for TapLeaf script lengths\n\nThe existing construction vectors only use single-byte script lengths.\nAdd a two-leaf tree with 252-byte and 253-byte scripts to exercise the\ntransition from fc to fd fd 00. This catches off-by-one errors in the\nlength threshold and use of the wrong byte order for the 16-bit length.\n\nCo-authored-by: Codex <codex@openai.com>",
+      "message": "bip360: test the CompactSize boundary for TapLeaf script lengths\n\nThe existing construction vectors only use single-byte script lengths.\nAdd a two-leaf tree with 252-byte and 253-byte scripts to exercise the\ntransition from fc to fd fd 00. This catches off-by-one errors in the\nlength threshold and use of the wrong byte order for the 16-bit length.\n\nThe test vector was developed with AI assistance.",
       "committer": {
         "name": "Bruce",
         "email": "bruceshort1989@msn.com",
-        "date": "2026-12-12T15:50:37Z"
+        "date": "2026-12-13T21:39:24Z"
       },
       "author": {
         "name": "Bruce",
         "email": "bruceshort1989@msn.com",
-        "date": "2026-12-12T15:50:37Z"
+        "date": "2026-12-13T21:39:24Z"
       },
-      "sha": "e25d2bec8be14d3006928cecb7f0d01d04129d05"
+      "sha": "3da995a84b62219cc1a521294297a81cdd81aedb"
+    },
+    {
+      "event": "head_ref_force_pushed",
+      "id": 39226101144,
+      "node_id": "HRFPE_lADOAN28mc8AAAABn0616c8AAAAJIg7NmA",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/39226101144",
+      "actor": {
+        "login": "bruce-104",
+        "id": 367593630,
+        "node_id": "U_kgDOFekIng",
+        "avatar_url": "https://avatars.githubusercontent.com/u/367593630?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bruce-104",
+        "html_url": "https://github.com/bruce-104",
+        "followers_url": "https://api.github.com/users/bruce-104/followers",
+        "following_url": "https://api.github.com/users/bruce-104/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/bruce-104/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/bruce-104/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/bruce-104/subscriptions",
+        "organizations_url": "https://api.github.com/users/bruce-104/orgs",
+        "repos_url": "https://api.github.com/users/bruce-104/repos",
+        "events_url": "https://api.github.com/users/bruce-104/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/bruce-104/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": "3da995a84b62219cc1a521294297a81cdd81aedb",
+      "commit_url": "https://api.github.com/repos/bruce-104/bips/commits/3da995a84b62219cc1a521294297a81cdd81aedb",
+      "created_at": "2026-12-13T21:39:35Z"
     }
   ],
   "comments": []
