@@ -12,7 +12,7 @@
     "review_comments_url": "https://api.github.com/repos/bitcoin/bips/pulls/2413/comments",
     "review_comment_url": "https://api.github.com/repos/bitcoin/bips/pulls/comments%7B/number%7D",
     "comments_url": "https://api.github.com/repos/bitcoin/bips/issues/2413/comments",
-    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/454ff1163053ddedf9d1d0a365d1a0eb1baef8fa",
+    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/919d3318ef923e2354f64cd06873318e35a1e798",
     "number": 2413,
     "state": "open",
     "locked": false,
@@ -40,14 +40,14 @@
       "name": null,
       "patch_url": null
     },
-    "body": "This PR clarifies three parts of the BIP-360 text: it sorts TapBranch children in the pseudocode example as specified by BIP-341, adds the BIP-341 \"remain unencumbered\" wording for witness v2 outputs, and clarifies the scope of applicable script rules for P2MR leaf version 0xc0. Following the current pseudocode literally gives a wrong Merkle root for 9 of the 13 construction-vector trees. These changes align the examples and wording with the existing BIP references and validation behavior. No version or changelog changes are included; versioning remains at the authors' discretion.\n",
+    "body": "This PR clarifies two parts of the BIP-360 text: it sorts TapBranch children in the pseudocode example as specified by BIP-341, and it specifies that the script validation rules apply only to the native 34-byte version 2 scriptPubKey (`OP_2 OP_PUSHBYTES_32 <hash>`), with any other version 2 witness program remaining anyone-can-spend. Following the current pseudocode literally gives a wrong Merkle root for 9 of the 13 valid trees in the construction test vectors (5 of 7 in `p2mr_construction.json`, 4 of 6 in `p2mr_pqc_construction.json`); with sorted children, all 13 match the expected roots. No version or changelog changes are included; versioning remains at the authors' discretion.",
     "labels": [],
     "created_at": "2026-12-11T16:55:19Z",
-    "updated_at": "2026-12-13T00:33:48Z",
+    "updated_at": "2026-12-13T01:49:20Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
-    "merge_commit_sha": "92ec90f0eb87f5634eeba6eb5f0ed051d579d90e",
+    "merge_commit_sha": "eeb41b7037a5dbf86693bf3784c4cf0cd0e28320",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -55,7 +55,7 @@
     "head": {
       "label": "devdavidejesus:bip360-spec-clarifications",
       "ref": "bip360-spec-clarifications",
-      "sha": "454ff1163053ddedf9d1d0a365d1a0eb1baef8fa",
+      "sha": "919d3318ef923e2354f64cd06873318e35a1e798",
       "user": {
         "login": "devdavidejesus",
         "id": 196319294,
@@ -168,7 +168,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-11T16:55:32Z",
+        "pushed_at": "2026-12-13T01:49:15Z",
         "created_at": "2026-11-29T01:25:38Z",
         "updated_at": "2026-12-02T23:20:55Z",
         "allow_forking": true
@@ -275,8 +275,8 @@
         "homepage": "",
         "language": "Wikitext",
         "forks_count": 6090,
-        "stargazers_count": 11155,
-        "watchers_count": 11155,
+        "stargazers_count": 11156,
+        "watchers_count": 11156,
         "size": 21881,
         "default_branch": "master",
         "open_issues_count": 89,
@@ -292,7 +292,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-09T15:20:18Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-12T21:23:23Z",
+        "updated_at": "2026-12-13T01:30:03Z",
         "allow_forking": true
       }
     },
@@ -303,54 +303,14 @@
     },
     "author_association": "CONTRIBUTOR",
     "draft": false,
-    "additions": 5,
-    "deletions": 5,
+    "additions": 4,
+    "deletions": 4,
     "changed_files": 1,
     "commits": 1,
-    "review_comments": 2,
-    "comments": 3
+    "review_comments": 4,
+    "comments": 4
   },
   "events": [
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKDQ1NGZmMTE2MzA1M2RkZWRmOWQxZDBhMzY1ZDFhMGViMWJhZWY4ZmE",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/454ff1163053ddedf9d1d0a365d1a0eb1baef8fa",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/454ff1163053ddedf9d1d0a365d1a0eb1baef8fa",
-      "tree": {
-        "sha": "932cc4cef653dbba83f7a0a32ac010bc4e9d6363",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/932cc4cef653dbba83f7a0a32ac010bc4e9d6363"
-      },
-      "verification": {
-        "verified": true,
-        "reason": "valid",
-        "payload": "tree 932cc4cef653dbba83f7a0a32ac010bc4e9d6363\nparent c1adae92e056679a24d0849d46a9909e5f3cbf93\nauthor devdavidejesus <davidejesus.log@proton.me> 1797008105 -0300\ncommitter devdavidejesus <davidejesus.log@proton.me> 1797008105 -0300\n\nbip360: clarify tree hashing and script validation\n\nSort TapBranch children in the example to match BIP-341.\nClarify unencumbered witness v2 outputs and applicable script rules.\n",
-        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8YU6MqpA5tYH8RiDmfPsmN8wzT\nL7oIiI9lueL024neAAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5\nAAAAQF2Qw1pD3gqtrJ94fVEaQncDwS1qWy6rFRjinudTR+9p2cjlNZO5imSqvYZA/1gcGm\n0F6AvyLBFLcxxdlf8rLws=\n-----END SSH SIGNATURE-----"
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c1adae92e056679a24d0849d46a9909e5f3cbf93",
-          "sha": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
-          "html_url": "https://github.com/bitcoin/bips/commit/c1adae92e056679a24d0849d46a9909e5f3cbf93"
-        }
-      ],
-      "message": "bip360: clarify tree hashing and script validation\n\nSort TapBranch children in the example to match BIP-341.\nClarify unencumbered witness v2 outputs and applicable script rules.",
-      "committer": {
-        "name": "devdavidejesus",
-        "email": "davidejesus.log@proton.me",
-        "date": "2026-12-11T16:55:05Z"
-      },
-      "author": {
-        "name": "devdavidejesus",
-        "email": "davidejesus.log@proton.me",
-        "date": "2026-12-11T16:55:05Z"
-      },
-      "sha": "454ff1163053ddedf9d1d0a365d1a0eb1baef8fa"
-    },
     {
       "event": "commented",
       "id": 7652718794,
@@ -749,6 +709,197 @@
       "submitted_at": "2026-12-13T00:33:48Z",
       "state": "COMMENTED",
       "pull_request_url": "https://api.github.com/repos/bitcoin/bips/pulls/2413"
+    },
+    {
+      "event": "commented",
+      "id": 7663329912,
+      "node_id": "IC_kwDOAN28mc8AAAAByMUieA",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7663329912",
+      "actor": {
+        "login": "bruce-104",
+        "id": 367593630,
+        "node_id": "U_kgDOFekIng",
+        "avatar_url": "https://avatars.githubusercontent.com/u/367593630?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bruce-104",
+        "html_url": "https://github.com/bruce-104",
+        "followers_url": "https://api.github.com/users/bruce-104/followers",
+        "following_url": "https://api.github.com/users/bruce-104/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/bruce-104/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/bruce-104/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/bruce-104/subscriptions",
+        "organizations_url": "https://api.github.com/users/bruce-104/orgs",
+        "repos_url": "https://api.github.com/users/bruce-104/repos",
+        "events_url": "https://api.github.com/users/bruce-104/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/bruce-104/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-13T01:05:29Z",
+      "updated_at": "2026-12-13T01:05:29Z",
+      "author_association": "NONE",
+      "body": "Hi @cryptoquick,\n\nI checked all 13 valid construction vectors again. Each produces a 34-byte `scriptPubKey` consisting of `OP_2`, `OP_PUSHBYTES_32` and the 32-byte Merkle root.\n\nWould it be clearer to explicitly distinguish the 32-byte witness program from the 34-byte `scriptPubKey`, consistent with [BIP 141](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki#witness-program)?\n\nPerhaps something along these lines?\n\n> These rules apply only to native SegWit v2 outputs with a 32-byte witness program (34-byte `scriptPubKey`). This BIP imposes no additional spending conditions on other v2 witness programs.\n\nThanks,  \nBruce",
+      "user": {
+        "login": "bruce-104",
+        "id": 367593630,
+        "node_id": "U_kgDOFekIng",
+        "avatar_url": "https://avatars.githubusercontent.com/u/367593630?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bruce-104",
+        "html_url": "https://github.com/bruce-104",
+        "followers_url": "https://api.github.com/users/bruce-104/followers",
+        "following_url": "https://api.github.com/users/bruce-104/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/bruce-104/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/bruce-104/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/bruce-104/subscriptions",
+        "organizations_url": "https://api.github.com/users/bruce-104/orgs",
+        "repos_url": "https://api.github.com/users/bruce-104/repos",
+        "events_url": "https://api.github.com/users/bruce-104/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/bruce-104/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2413#issuecomment-7663329912",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2413"
+    },
+    {
+      "event": "mentioned",
+      "id": 39163140654,
+      "node_id": "MEE_lADOAN28mc8AAAABnjtYm88AAAAJHk4aLg",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/39163140654",
+      "actor": {
+        "login": "cryptoquick",
+        "id": 285690,
+        "node_id": "MDQ6VXNlcjI4NTY5MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/285690?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cryptoquick",
+        "html_url": "https://github.com/cryptoquick",
+        "followers_url": "https://api.github.com/users/cryptoquick/followers",
+        "following_url": "https://api.github.com/users/cryptoquick/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/cryptoquick/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/cryptoquick/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/cryptoquick/subscriptions",
+        "organizations_url": "https://api.github.com/users/cryptoquick/orgs",
+        "repos_url": "https://api.github.com/users/cryptoquick/repos",
+        "events_url": "https://api.github.com/users/cryptoquick/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/cryptoquick/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-13T01:05:31Z"
+    },
+    {
+      "event": "subscribed",
+      "id": 39163140755,
+      "node_id": "SE_lADOAN28mc8AAAABnjtYm88AAAAJHk4akw",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/39163140755",
+      "actor": {
+        "login": "cryptoquick",
+        "id": 285690,
+        "node_id": "MDQ6VXNlcjI4NTY5MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/285690?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cryptoquick",
+        "html_url": "https://github.com/cryptoquick",
+        "followers_url": "https://api.github.com/users/cryptoquick/followers",
+        "following_url": "https://api.github.com/users/cryptoquick/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/cryptoquick/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/cryptoquick/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/cryptoquick/subscriptions",
+        "organizations_url": "https://api.github.com/users/cryptoquick/orgs",
+        "repos_url": "https://api.github.com/users/cryptoquick/repos",
+        "events_url": "https://api.github.com/users/cryptoquick/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/cryptoquick/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-13T01:05:31Z"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDkxOWQzMzE4ZWY5MjNlMjM1NGY2NGNkMDY4NzMzMThlMzVhMWU3OTg",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/919d3318ef923e2354f64cd06873318e35a1e798",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/919d3318ef923e2354f64cd06873318e35a1e798",
+      "tree": {
+        "sha": "3f0b540601a9a86aa2ef19ba5e71ab75d600b68c",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/3f0b540601a9a86aa2ef19ba5e71ab75d600b68c"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "payload": "tree 3f0b540601a9a86aa2ef19ba5e71ab75d600b68c\nparent c1adae92e056679a24d0849d46a9909e5f3cbf93\nauthor devdavidejesus <davidejesus.log@proton.me> 1797008105 -0300\ncommitter devdavidejesus <davidejesus.log@proton.me> 1797126436 -0300\n\nbip360: clarify tree hashing and script validation\n\nSort TapBranch children in the example to match BIP-341.\nSpecify that P2MR applies only to the native 34-byte version 2\nscriptPubKey and that other version 2 witness programs remain\nanyone-can-spend.\n",
+        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8YU6MqpA5tYH8RiDmfPsmN8wzT\nL7oIiI9lueL024neAAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5\nAAAAQO8dUH4YF8PmvB7FZd64OadoGqvEYAPvsT3XhjcgDyDxvrRPIo3P5bzio9caPHU6oO\nEyfSm1bsx0k+flaTLZdwk=\n-----END SSH SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c1adae92e056679a24d0849d46a9909e5f3cbf93",
+          "sha": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+          "html_url": "https://github.com/bitcoin/bips/commit/c1adae92e056679a24d0849d46a9909e5f3cbf93"
+        }
+      ],
+      "message": "bip360: clarify tree hashing and script validation\n\nSort TapBranch children in the example to match BIP-341.\nSpecify that P2MR applies only to the native 34-byte version 2\nscriptPubKey and that other version 2 witness programs remain\nanyone-can-spend.",
+      "committer": {
+        "name": "devdavidejesus",
+        "email": "davidejesus.log@proton.me",
+        "date": "2026-12-13T01:47:16Z"
+      },
+      "author": {
+        "name": "devdavidejesus",
+        "email": "davidejesus.log@proton.me",
+        "date": "2026-12-11T16:55:05Z"
+      },
+      "sha": "919d3318ef923e2354f64cd06873318e35a1e798"
+    },
+    {
+      "event": "head_ref_force_pushed",
+      "id": 39165209303,
+      "node_id": "HRFPE_lADOAN28mc8AAAABnjtYm88AAAAJHm2q1w",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/39165209303",
+      "actor": {
+        "login": "devdavidejesus",
+        "id": 196319294,
+        "node_id": "U_kgDOC7OYPg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196319294?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/devdavidejesus",
+        "html_url": "https://github.com/devdavidejesus",
+        "followers_url": "https://api.github.com/users/devdavidejesus/followers",
+        "following_url": "https://api.github.com/users/devdavidejesus/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/devdavidejesus/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/devdavidejesus/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/devdavidejesus/subscriptions",
+        "organizations_url": "https://api.github.com/users/devdavidejesus/orgs",
+        "repos_url": "https://api.github.com/users/devdavidejesus/repos",
+        "events_url": "https://api.github.com/users/devdavidejesus/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/devdavidejesus/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": "919d3318ef923e2354f64cd06873318e35a1e798",
+      "commit_url": "https://api.github.com/repos/devdavidejesus/bips/commits/919d3318ef923e2354f64cd06873318e35a1e798",
+      "created_at": "2026-12-13T01:49:16Z"
     }
   ],
   "comments": [
@@ -759,7 +910,7 @@
       "node_id": "PRRC_kwDOAN28mc8AAAABJCZ3gQ",
       "diff_hunk": "@@ -218,7 +218,7 @@ Where:\n \n ===Script Validation===\n \n-A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) with version 2 and a 32-byte witness program. For the sake of comparison, we have — as much as possible — copied the language verbatim from the script validation section of [[bip-0341.mediawiki|BIP 341]].\n+A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) with version 2 and a 32-byte witness program. The following rules only apply when such an output is being spent. Any other outputs, including version 2 outputs with lengths other than 32 bytes, or P2SH-wrapped version 2 outputs, remain unencumbered. For the sake of comparison, we have — as much as possible — copied the language verbatim from the script validation section of [[bip-0341.mediawiki|BIP 341]].",
       "path": "bip-0360.mediawiki",
-      "position": 18,
+      "position": 1,
       "original_position": 18,
       "commit_id": "454ff1163053ddedf9d1d0a365d1a0eb1baef8fa",
       "original_commit_id": "454ff1163053ddedf9d1d0a365d1a0eb1baef8fa",
@@ -802,7 +953,7 @@
       "start_line": null,
       "original_start_line": null,
       "start_side": null,
-      "line": 221,
+      "line": null,
       "original_line": 221,
       "side": "RIGHT"
     },
@@ -813,7 +964,7 @@
       "node_id": "PRRC_kwDOAN28mc8AAAABJCaIKA",
       "diff_hunk": "@@ -236,7 +236,7 @@ A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) wit\n **** If ''k<sub>j</sub> &ge; e<sub>j</sub>'': ''k<sub>j+1</sub> = hash<sub>TapBranch</sub>(e<sub>j</sub> || k<sub>j</sub>)''.\n ** Let ''r = k<sub>m</sub>''.\n ** If ''q &ne; r'', fail.\n-** Execute the script, according to the script rules specified in BIP 342, using the witness stack elements excluding the script ''s'', the control block ''c'', and the annex ''a'' if present, as initial stack. This implies that for the future leaf versions (non-''0xC0'') the execution must succeed.\n+** Execute the script, according to the applicable script rules, using the witness stack elements excluding the script ''s'', the control block ''c'', and the annex ''a'' if present, as initial stack. For leaf version ''0xc0'', the applicable script rules are those of [[bip-0342.mediawiki|BIP 342]], which apply to P2MR script path spends in the same way as they apply to Taproot script path spends, with the steps above taking the place of the BIP 341 script path validation. This implies that for the future leaf versions (non-''0xC0'') the execution must succeed.",
       "path": "bip-0360.mediawiki",
-      "position": 27,
+      "position": 1,
       "original_position": 27,
       "commit_id": "454ff1163053ddedf9d1d0a365d1a0eb1baef8fa",
       "original_commit_id": "454ff1163053ddedf9d1d0a365d1a0eb1baef8fa",
@@ -856,7 +1007,115 @@
       "start_line": null,
       "original_start_line": null,
       "start_side": null,
-      "line": 239,
+      "line": null,
+      "original_line": 239,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4901733363",
+      "pull_request_review_id": 6316851664,
+      "id": 4901733363,
+      "node_id": "PRRC_kwDOAN28mc8AAAABJCqD8w",
+      "diff_hunk": "@@ -218,7 +218,7 @@ Where:\n \n ===Script Validation===\n \n-A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) with version 2 and a 32-byte witness program. For the sake of comparison, we have — as much as possible — copied the language verbatim from the script validation section of [[bip-0341.mediawiki|BIP 341]].\n+A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) with version 2 and a 32-byte witness program. The following rules only apply when such an output is being spent. Any other outputs, including version 2 outputs with lengths other than 32 bytes, or P2SH-wrapped version 2 outputs, remain unencumbered. For the sake of comparison, we have — as much as possible — copied the language verbatim from the script validation section of [[bip-0341.mediawiki|BIP 341]].",
+      "path": "bip-0360.mediawiki",
+      "position": 1,
+      "original_position": 18,
+      "commit_id": "454ff1163053ddedf9d1d0a365d1a0eb1baef8fa",
+      "original_commit_id": "454ff1163053ddedf9d1d0a365d1a0eb1baef8fa",
+      "in_reply_to_id": 4901468033,
+      "user": {
+        "login": "devdavidejesus",
+        "id": 196319294,
+        "node_id": "U_kgDOC7OYPg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196319294?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/devdavidejesus",
+        "html_url": "https://github.com/devdavidejesus",
+        "followers_url": "https://api.github.com/users/devdavidejesus/followers",
+        "following_url": "https://api.github.com/users/devdavidejesus/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/devdavidejesus/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/devdavidejesus/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/devdavidejesus/subscriptions",
+        "organizations_url": "https://api.github.com/users/devdavidejesus/orgs",
+        "repos_url": "https://api.github.com/users/devdavidejesus/repos",
+        "events_url": "https://api.github.com/users/devdavidejesus/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/devdavidejesus/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "Updated: the section now states that P2MR applies only to the 34-byte scriptPubKey `OP_2 OP_PUSHBYTES_32 <hash>`, and that any other version 2 witness program is anyone-can-spend. I took the \"P2SH-wrapped\" wording from [BIP 341](https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0341.mediawiki?plain=1#L58-L59), which this section copies. It meant a P2SH output whose redeemScript is a v2 witness program, so the new text uses BIP 141's terminology instead (\"nested in P2SH\", as in \"P2WPKH nested in BIP16 P2SH\"). Your fork already handles that case this way, skipping P2MR validation for P2SH-wrapped v2 and treating it as an unknown witness program ([interpreter.cpp#L2627-L2636](https://github.com/cryptoquick/bitcoin/blob/1966bbbf0c88c4688b9b56a99a981e2411dd8391/src/script/interpreter.cpp#L2627-L2636)). Would you like to keep the P2SH mention in the text, or drop it?",
+      "created_at": "2026-12-13T01:49:20Z",
+      "updated_at": "2026-12-13T01:49:20Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2413#discussion_r4901733363",
+      "author_association": "CONTRIBUTOR",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4901733363"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2413"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": 221,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4901733433",
+      "pull_request_review_id": 6316851735,
+      "id": 4901733433,
+      "node_id": "PRRC_kwDOAN28mc8AAAABJCqEOQ",
+      "diff_hunk": "@@ -236,7 +236,7 @@ A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) wit\n **** If ''k<sub>j</sub> &ge; e<sub>j</sub>'': ''k<sub>j+1</sub> = hash<sub>TapBranch</sub>(e<sub>j</sub> || k<sub>j</sub>)''.\n ** Let ''r = k<sub>m</sub>''.\n ** If ''q &ne; r'', fail.\n-** Execute the script, according to the script rules specified in BIP 342, using the witness stack elements excluding the script ''s'', the control block ''c'', and the annex ''a'' if present, as initial stack. This implies that for the future leaf versions (non-''0xC0'') the execution must succeed.\n+** Execute the script, according to the applicable script rules, using the witness stack elements excluding the script ''s'', the control block ''c'', and the annex ''a'' if present, as initial stack. For leaf version ''0xc0'', the applicable script rules are those of [[bip-0342.mediawiki|BIP 342]], which apply to P2MR script path spends in the same way as they apply to Taproot script path spends, with the steps above taking the place of the BIP 341 script path validation. This implies that for the future leaf versions (non-''0xC0'') the execution must succeed.",
+      "path": "bip-0360.mediawiki",
+      "position": 1,
+      "original_position": 27,
+      "commit_id": "454ff1163053ddedf9d1d0a365d1a0eb1baef8fa",
+      "original_commit_id": "454ff1163053ddedf9d1d0a365d1a0eb1baef8fa",
+      "in_reply_to_id": 4901472296,
+      "user": {
+        "login": "devdavidejesus",
+        "id": 196319294,
+        "node_id": "U_kgDOC7OYPg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196319294?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/devdavidejesus",
+        "html_url": "https://github.com/devdavidejesus",
+        "followers_url": "https://api.github.com/users/devdavidejesus/followers",
+        "following_url": "https://api.github.com/users/devdavidejesus/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/devdavidejesus/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/devdavidejesus/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/devdavidejesus/subscriptions",
+        "organizations_url": "https://api.github.com/users/devdavidejesus/orgs",
+        "repos_url": "https://api.github.com/users/devdavidejesus/repos",
+        "events_url": "https://api.github.com/users/devdavidejesus/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/devdavidejesus/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "Agreed. I've reverted this line to the original text from master.",
+      "created_at": "2026-12-13T01:49:21Z",
+      "updated_at": "2026-12-13T01:49:22Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2413#discussion_r4901733433",
+      "author_association": "CONTRIBUTOR",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4901733433"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2413"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
       "original_line": 239,
       "side": "RIGHT"
     }
