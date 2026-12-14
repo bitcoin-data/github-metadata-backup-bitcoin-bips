@@ -43,7 +43,7 @@
     "body": "`scripts/diffcheck.sh` could print a success message after a diff command failed to read an input. Keep the normal \"files differ\" status for the generated-table comparison, propagate errors, and let the final unified diff report mismatches and missing inputs directly.\n\nThe repository’s current table check passes. A local fixture also exercised a mismatch and each missing-input case.",
     "labels": [],
     "created_at": "2026-12-13T00:14:51Z",
-    "updated_at": "2026-12-13T00:14:51Z",
+    "updated_at": "2026-12-14T01:19:14Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -274,11 +274,11 @@
         "homepage": "",
         "language": "Wikitext",
         "forks_count": 6090,
-        "stargazers_count": 11155,
-        "watchers_count": 11155,
+        "stargazers_count": 11160,
+        "watchers_count": 11160,
         "size": 21881,
         "default_branch": "master",
-        "open_issues_count": 89,
+        "open_issues_count": 90,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -291,7 +291,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-09T15:20:18Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-12T21:23:23Z",
+        "updated_at": "2026-12-13T18:52:55Z",
         "allow_forking": true
       }
     },
@@ -307,7 +307,7 @@
     "changed_files": 1,
     "commits": 1,
     "review_comments": 0,
-    "comments": 0
+    "comments": 1
   },
   "events": [
     {
@@ -349,6 +349,64 @@
         "date": "2026-12-13T00:13:09Z"
       },
       "sha": "195316e76d1502c8542945643ab84533c1725c8d"
+    },
+    {
+      "event": "commented",
+      "id": 7684430526,
+      "node_id": "IC_kwDOAN28mc8AAAABygcavg",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7684430526",
+      "actor": {
+        "login": "SCDO-MEL",
+        "id": 349168522,
+        "node_id": "U_kgDOFM_jig",
+        "avatar_url": "https://avatars.githubusercontent.com/u/349168522?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/SCDO-MEL",
+        "html_url": "https://github.com/SCDO-MEL",
+        "followers_url": "https://api.github.com/users/SCDO-MEL/followers",
+        "following_url": "https://api.github.com/users/SCDO-MEL/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/SCDO-MEL/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/SCDO-MEL/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/SCDO-MEL/subscriptions",
+        "organizations_url": "https://api.github.com/users/SCDO-MEL/orgs",
+        "repos_url": "https://api.github.com/users/SCDO-MEL/repos",
+        "events_url": "https://api.github.com/users/SCDO-MEL/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/SCDO-MEL/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-14T01:19:14Z",
+      "updated_at": "2026-12-14T01:19:14Z",
+      "author_association": "NONE",
+      "body": "I merged this PR (head 195316e7) onto current bitcoin/bips master (c1adae92) and checked `scripts/diffcheck.sh` error propagation, on Linux.\n\nMerge note: clean fast-forward onto master. Diff vs master is `scripts/diffcheck.sh` only (how `diff` / `grep` exit codes are handled).\n\nResults:\n- Happy path unchanged: both master and this PR report that the README table matches and exit 0.\n- On master, if the expected file is missing, `diff` fails, `grep` sees no `[-+]` lines, `newdiff` is empty, and the script still prints the success message (false success).\n- With this PR: `diff` / `grep` failures other than \"files differ\" (`exit 1`) are propagated; the missing-expected fixture exits **2** instead of claiming success.\n\nCaveat: Linux bash. Did not modify repo BIP sources; the missing-file case used a fixture path outside the tree.\n",
+      "user": {
+        "login": "SCDO-MEL",
+        "id": 349168522,
+        "node_id": "U_kgDOFM_jig",
+        "avatar_url": "https://avatars.githubusercontent.com/u/349168522?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/SCDO-MEL",
+        "html_url": "https://github.com/SCDO-MEL",
+        "followers_url": "https://api.github.com/users/SCDO-MEL/followers",
+        "following_url": "https://api.github.com/users/SCDO-MEL/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/SCDO-MEL/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/SCDO-MEL/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/SCDO-MEL/subscriptions",
+        "organizations_url": "https://api.github.com/users/SCDO-MEL/orgs",
+        "repos_url": "https://api.github.com/users/SCDO-MEL/repos",
+        "events_url": "https://api.github.com/users/SCDO-MEL/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/SCDO-MEL/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2417#issuecomment-7684430526",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2417"
     }
   ],
   "comments": []
