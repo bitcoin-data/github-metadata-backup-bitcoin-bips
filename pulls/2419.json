@@ -12,12 +12,12 @@
     "review_comments_url": "https://api.github.com/repos/bitcoin/bips/pulls/2419/comments",
     "review_comment_url": "https://api.github.com/repos/bitcoin/bips/pulls/comments%7B/number%7D",
     "comments_url": "https://api.github.com/repos/bitcoin/bips/issues/2419/comments",
-    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/b5fee4eb16e631fa568f95db55e93d53a0e68dc1",
+    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/9e17a626597eb0ea513841fa22e54c739d597b06",
     "number": 2419,
     "state": "open",
     "locked": false,
     "maintainer_can_modify": true,
-    "title": "BIP 348: check witness keys and CTV hashes are 32 bytes in the examples",
+    "title": "BIP 348: note on 32-byte checks in the examples",
     "user": {
       "login": "aaron-recompile",
       "id": 218444072,
@@ -40,14 +40,14 @@
       "name": null,
       "patch_url": null
     },
-    "body": "The example scripts take a key or a CTV hash from the witness without checking its length. A non-32-byte key is an unknown key type and accepts any non-empty signature, and CTV ignores a non-32-byte argument. So any signature `<pubkey>` ever made over a message of another length can be reused to spend.\n\nThis adds `SIZE 32 EQUALVERIFY` where those values enter (4 bytes each) and one sentence on why. It also points the reference implementation to the merged Inquisition PR, since bitcoin/bitcoin#29270 is closed.\n\nTested on Inquisition 29.4 regtest, before and after, for Delegation, Advanced delegation (CAT) and LN Symmetry: https://gist.github.com/aaron-recompile/a559dedc552948a6c97061d6fb7139d5. PAIRCOMMIT form changed the same way, not tested.\n\ncc @reardencode @JeremyRubin",
+    "body": "The examples take keys and CTV hashes from the witness. If `<pubkey>` ever signs a message that is not 32 bytes, that signature can be reused: a key of unknown type accepts any non-empty signature, and CTV does not check a non-32-byte argument. This adds a short note after the examples, and leaves the examples themselves unchanged.\n\nIt also points the reference implementation to the merged Inquisition PR, since bitcoin/bitcoin#29270 is closed.\n\nRegtest tests: https://gist.github.com/aaron-recompile/a559dedc552948a6c97061d6fb7139d5\n\ncc @reardencode @JeremyRubin\n",
     "labels": [],
     "created_at": "2026-12-14T17:34:17Z",
-    "updated_at": "2026-12-14T17:34:17Z",
+    "updated_at": "2026-12-14T18:04:12Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
-    "merge_commit_sha": "1cba77f2a5b565333b7fa1af6014e544f31f1e19",
+    "merge_commit_sha": "35f8826ccb9c1e7852b2ee02aa24b0fe1ff225a2",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -55,7 +55,7 @@
     "head": {
       "label": "aaron-recompile:bip348-32-byte-checks",
       "ref": "bip348-32-byte-checks",
-      "sha": "b5fee4eb16e631fa568f95db55e93d53a0e68dc1",
+      "sha": "9e17a626597eb0ea513841fa22e54c739d597b06",
       "user": {
         "login": "aaron-recompile",
         "id": 218444072,
@@ -154,7 +154,7 @@
         "forks_count": 0,
         "stargazers_count": 0,
         "watchers_count": 0,
-        "size": 21881,
+        "size": 21874,
         "default_branch": "master",
         "open_issues_count": 0,
         "is_template": false,
@@ -167,7 +167,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-14T17:28:56Z",
+        "pushed_at": "2026-12-14T18:04:10Z",
         "created_at": "2026-12-14T17:28:41Z",
         "updated_at": "2026-12-14T17:28:42Z",
         "allow_forking": true
@@ -274,8 +274,8 @@
         "homepage": "",
         "language": "Wikitext",
         "forks_count": 6091,
-        "stargazers_count": 11158,
-        "watchers_count": 11158,
+        "stargazers_count": 11159,
+        "watchers_count": 11159,
         "size": 21881,
         "default_branch": "master",
         "open_issues_count": 89,
@@ -291,7 +291,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-09T15:20:18Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-14T12:04:08Z",
+        "updated_at": "2026-12-14T18:47:08Z",
         "allow_forking": true
       }
     },
@@ -302,54 +302,14 @@
     },
     "author_association": "NONE",
     "draft": false,
-    "additions": 13,
-    "deletions": 8,
+    "additions": 7,
+    "deletions": 2,
     "changed_files": 1,
     "commits": 1,
     "review_comments": 0,
     "comments": 0
   },
   "events": [
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKGI1ZmVlNGViMTZlNjMxZmE1NjhmOTVkYjU1ZTkzZDUzYTBlNjhkYzE",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/b5fee4eb16e631fa568f95db55e93d53a0e68dc1",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/b5fee4eb16e631fa568f95db55e93d53a0e68dc1",
-      "tree": {
-        "sha": "e71f87d3838213710416083bd296c864fbe67716",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/e71f87d3838213710416083bd296c864fbe67716"
-      },
-      "verification": {
-        "verified": false,
-        "reason": "unsigned",
-        "payload": null,
-        "signature": null
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c1adae92e056679a24d0849d46a9909e5f3cbf93",
-          "sha": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
-          "html_url": "https://github.com/bitcoin/bips/commit/c1adae92e056679a24d0849d46a9909e5f3cbf93"
-        }
-      ],
-      "message": "BIP 348: check witness keys and CTV hashes are 32 bytes in the examples",
-      "committer": {
-        "name": "aaron-recompile",
-        "email": "aaron.recompile@gmail.com",
-        "date": "2026-12-14T17:28:54Z"
-      },
-      "author": {
-        "name": "aaron-recompile",
-        "email": "aaron.recompile@gmail.com",
-        "date": "2026-12-14T17:28:54Z"
-      },
-      "sha": "b5fee4eb16e631fa568f95db55e93d53a0e68dc1"
-    },
     {
       "event": "mentioned",
       "id": 39333199977,
@@ -473,6 +433,112 @@
       "commit_id": null,
       "commit_url": null,
       "created_at": "2026-12-14T17:34:19Z"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDllMTdhNjI2NTk3ZWIwZWE1MTM4NDFmYTIyZTU0YzczOWQ1OTdiMDY",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/9e17a626597eb0ea513841fa22e54c739d597b06",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/9e17a626597eb0ea513841fa22e54c739d597b06",
+      "tree": {
+        "sha": "a2a7fd5840b122e02dc25e2d400e23daaf8c0dc8",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/a2a7fd5840b122e02dc25e2d400e23daaf8c0dc8"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c1adae92e056679a24d0849d46a9909e5f3cbf93",
+          "sha": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+          "html_url": "https://github.com/bitcoin/bips/commit/c1adae92e056679a24d0849d46a9909e5f3cbf93"
+        }
+      ],
+      "message": "BIP 348: note on 32-byte checks in the examples",
+      "committer": {
+        "name": "aaron-recompile",
+        "email": "aaron.recompile@gmail.com",
+        "date": "2026-12-14T18:02:55Z"
+      },
+      "author": {
+        "name": "aaron-recompile",
+        "email": "aaron.recompile@gmail.com",
+        "date": "2026-12-14T17:28:54Z"
+      },
+      "sha": "9e17a626597eb0ea513841fa22e54c739d597b06"
+    },
+    {
+      "event": "head_ref_force_pushed",
+      "id": 39336550293,
+      "node_id": "HRFPE_lADOAN28mc8AAAABoalDlc8AAAAJKKQflQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/39336550293",
+      "actor": {
+        "login": "aaron-recompile",
+        "id": 218444072,
+        "node_id": "U_kgDODQUxKA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/218444072?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/aaron-recompile",
+        "html_url": "https://github.com/aaron-recompile",
+        "followers_url": "https://api.github.com/users/aaron-recompile/followers",
+        "following_url": "https://api.github.com/users/aaron-recompile/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/aaron-recompile/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/aaron-recompile/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/aaron-recompile/subscriptions",
+        "organizations_url": "https://api.github.com/users/aaron-recompile/orgs",
+        "repos_url": "https://api.github.com/users/aaron-recompile/repos",
+        "events_url": "https://api.github.com/users/aaron-recompile/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/aaron-recompile/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": "9e17a626597eb0ea513841fa22e54c739d597b06",
+      "commit_url": "https://api.github.com/repos/aaron-recompile/bips/commits/9e17a626597eb0ea513841fa22e54c739d597b06",
+      "created_at": "2026-12-14T18:04:12Z"
+    },
+    {
+      "event": "renamed",
+      "id": 39336551091,
+      "node_id": "RTE_lADOAN28mc8AAAABoalDlc8AAAAJKKQisw",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/39336551091",
+      "actor": {
+        "login": "aaron-recompile",
+        "id": 218444072,
+        "node_id": "U_kgDODQUxKA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/218444072?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/aaron-recompile",
+        "html_url": "https://github.com/aaron-recompile",
+        "followers_url": "https://api.github.com/users/aaron-recompile/followers",
+        "following_url": "https://api.github.com/users/aaron-recompile/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/aaron-recompile/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/aaron-recompile/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/aaron-recompile/subscriptions",
+        "organizations_url": "https://api.github.com/users/aaron-recompile/orgs",
+        "repos_url": "https://api.github.com/users/aaron-recompile/repos",
+        "events_url": "https://api.github.com/users/aaron-recompile/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/aaron-recompile/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-14T18:04:12Z",
+      "rename": {
+        "from": "BIP 348: check witness keys and CTV hashes are 32 bytes in the examples",
+        "to": "BIP 348: note on 32-byte checks in the examples"
+      }
     }
   ],
   "comments": []
