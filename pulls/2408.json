@@ -41,9 +41,19 @@
       "patch_url": null
     },
     "body": "Includes commits from and resolves https://github.com/bitcoin/bips/pull/2387\n\nThis PR changes `bip-0360/ref-impl/python/p2mr.py` to allow empty leaf scripts, to properly bound sibling depth for leaves, and to make `depth` a required parameter in `compute_merkle_root`.\n\nPreviously, with a default of 0, omitting `depth` at interior call sites silently reset the depth budget and still passed every test except (now) the depth-129 vector. With `depth` required, such a call produces an immediate `TypeError`.",
-    "labels": [],
+    "labels": [
+      {
+        "id": 275846070,
+        "node_id": "MDU6TGFiZWwyNzU4NDYwNzA=",
+        "url": "https://api.github.com/repos/bitcoin/bips/labels/Proposed%20BIP%20modification",
+        "name": "Proposed BIP modification",
+        "description": "PR by non-owner to update BIP content",
+        "color": "5319e7",
+        "default": false
+      }
+    ],
     "created_at": "2026-12-11T00:19:02Z",
-    "updated_at": "2026-12-11T00:19:02Z",
+    "updated_at": "2026-12-15T03:32:58Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -274,12 +284,12 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6079,
-        "stargazers_count": 11144,
-        "watchers_count": 11144,
+        "forks_count": 6093,
+        "stargazers_count": 11162,
+        "watchers_count": 11162,
         "size": 21881,
         "default_branch": "master",
-        "open_issues_count": 80,
+        "open_issues_count": 88,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -292,7 +302,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-09T15:20:18Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-10T20:56:15Z",
+        "updated_at": "2026-12-15T01:56:56Z",
         "allow_forking": true
       }
     },
@@ -308,7 +318,7 @@
     "changed_files": 2,
     "commits": 3,
     "review_comments": 0,
-    "comments": 0
+    "comments": 1
   },
   "events": [
     {
@@ -430,6 +440,99 @@
         "date": "2026-12-08T00:29:12Z"
       },
       "sha": "4779eaeac333ec237944000df189bc700a54537a"
+    },
+    {
+      "event": "commented",
+      "id": 7721779045,
+      "node_id": "IC_kwDOAN28mc8AAAABzED_ZQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7721779045",
+      "actor": {
+        "login": "00xJS",
+        "id": 56056764,
+        "node_id": "MDQ6VXNlcjU2MDU2NzY0",
+        "avatar_url": "https://avatars.githubusercontent.com/u/56056764?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/00xJS",
+        "html_url": "https://github.com/00xJS",
+        "followers_url": "https://api.github.com/users/00xJS/followers",
+        "following_url": "https://api.github.com/users/00xJS/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/00xJS/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/00xJS/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/00xJS/subscriptions",
+        "organizations_url": "https://api.github.com/users/00xJS/orgs",
+        "repos_url": "https://api.github.com/users/00xJS/repos",
+        "events_url": "https://api.github.com/users/00xJS/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/00xJS/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-15T03:00:06Z",
+      "updated_at": "2026-12-15T03:00:06Z",
+      "author_association": "NONE",
+      "body": "Code review ACK 4779eaeac333ec237944000df189bc700a54537a\n\nI read the diff and checked the new vector with a standalone script written from the BIP text. I did not run `p2mr.py` itself.\n\n- `p2mr_empty_leaf_script` reproduces independently: both leaf hashes, the Merkle root, `scriptPubKey`, address and both control blocks. The empty leaf hashes as `TapLeaf(0xc0 || 0x00)`, a CompactSize of 0 and no script bytes.\n- The objective's claim holds under BIP 342: an empty script with an initial stack of `[0x01]` finishes with exactly one true element.\n- Depth accounting in `compute_control_block` looks right. `depth` is incremented before the sibling is hashed, so the sibling is passed its real depth, and a sibling subtree that would put a leaf at depth 129 now raises in the same way as hashing the whole tree from the root.\n- With `depth` required, every call in the file passes it: the two recursive calls use `depth + 1`, the sibling call uses the tracked depth, and the four root-level calls pass `0`. There is no remaining call that could reset the budget silently.\n- The branch is based on an older master. It merges cleanly onto current master (c1adae9), and on the merge result all construction, PQC construction and spending vectors still reproduce with my script.\n",
+      "user": {
+        "login": "00xJS",
+        "id": 56056764,
+        "node_id": "MDQ6VXNlcjU2MDU2NzY0",
+        "avatar_url": "https://avatars.githubusercontent.com/u/56056764?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/00xJS",
+        "html_url": "https://github.com/00xJS",
+        "followers_url": "https://api.github.com/users/00xJS/followers",
+        "following_url": "https://api.github.com/users/00xJS/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/00xJS/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/00xJS/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/00xJS/subscriptions",
+        "organizations_url": "https://api.github.com/users/00xJS/orgs",
+        "repos_url": "https://api.github.com/users/00xJS/repos",
+        "events_url": "https://api.github.com/users/00xJS/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/00xJS/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2408#issuecomment-7721779045",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2408"
+    },
+    {
+      "event": "labeled",
+      "id": 39388342374,
+      "node_id": "LE_lADOAN28mc8AAAABnUXacM8AAAAJK7poZg",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/39388342374",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-15T03:32:58Z",
+      "label": {
+        "name": "Proposed BIP modification",
+        "color": "5319e7"
+      }
     }
   ],
   "comments": []
