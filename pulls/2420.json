@@ -12,7 +12,7 @@
     "review_comments_url": "https://api.github.com/repos/bitcoin/bips/pulls/2420/comments",
     "review_comment_url": "https://api.github.com/repos/bitcoin/bips/pulls/comments%7B/number%7D",
     "comments_url": "https://api.github.com/repos/bitcoin/bips/issues/2420/comments",
-    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/3b9c6e01588cce38ce2aca95695d737e13a544f2",
+    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/110fe04460cac43bd467c0d2118c0b13849c5910",
     "number": 2420,
     "state": "open",
     "locked": false,
@@ -43,11 +43,11 @@
     "body": "BIP-360 \"Script Validation\" sets no minimum size for the leaf script *s*: *k0 = hash_TapLeaf(v || compact_size(size of s) || s)* is defined for an empty *s*, as in BIP 341. The Python reference implementation, however, raises `ValueError(\"tapleaf_hash: script is required\")` for an empty script, so `compute_merkle_root` and `compute_control_block` refuse any tree that contains one. Construction and validation therefore disagree on which trees exist.\n\nWe found this while running an independent conformance check of BIP-360 v0.13.0 (`c1adae92`): a validator written from the specification text accepts all spending vectors and agrees with the reference on every leaf it can build, but in a differential run over 300 random script trees the reference refused 171 of them for this reason alone. A spend of an empty-leaf P2MR output with witness `[0x01, <empty script>, <control block>]` validates under the specification ([test](https://github.com/fboiero/MIESC/blob/cce6674/bitcoin-pq/tests/test_p2mr.py), [validator and results](https://github.com/fboiero/MIESC/tree/cce6674/bitcoin-pq)).\n\n**Change.** `tapleaf_hash` now rejects only a missing script (`None`), and a structure test builds a tree with an empty leaf and checks that its control block commits to the root. All existing construction vectors still pass (9/9 and 7/7), and the structure tests pass (4/4).\n\n**Alternative, if the authors prefer.** Keep refusing empty scripts in the reference code and add a note to the BIP that wallets must never create them, since an empty leaf is spendable by anyone who knows the tree. Happy to switch the PR to that.\n\nThis is not a consensus issue (the same holds for P2TR); it is about the reference code matching the rules it illustrates.",
     "labels": [],
     "created_at": "2026-12-15T01:36:54Z",
-    "updated_at": "2026-12-15T01:36:54Z",
+    "updated_at": "2026-12-15T18:34:31Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
-    "merge_commit_sha": "3ec8102a5d9ebebf87976d5adc4fc0a4bea33e6c",
+    "merge_commit_sha": "971178cb709a936a296e9f108fd662cfca725b22",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -55,7 +55,7 @@
     "head": {
       "label": "fboiero:bip360-allow-empty-leaf-script",
       "ref": "bip360-allow-empty-leaf-script",
-      "sha": "3b9c6e01588cce38ce2aca95695d737e13a544f2",
+      "sha": "110fe04460cac43bd467c0d2118c0b13849c5910",
       "user": {
         "login": "fboiero",
         "id": 6774971,
@@ -154,7 +154,7 @@
         "forks_count": 0,
         "stargazers_count": 0,
         "watchers_count": 0,
-        "size": 21881,
+        "size": 21875,
         "default_branch": "master",
         "open_issues_count": 0,
         "is_template": false,
@@ -167,7 +167,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-15T01:36:14Z",
+        "pushed_at": "2026-12-15T18:34:30Z",
         "created_at": "2026-12-15T01:35:30Z",
         "updated_at": "2026-12-15T01:35:30Z",
         "allow_forking": true
@@ -273,9 +273,9 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6092,
-        "stargazers_count": 11162,
-        "watchers_count": 11162,
+        "forks_count": 6093,
+        "stargazers_count": 11163,
+        "watchers_count": 11163,
         "size": 21881,
         "default_branch": "master",
         "open_issues_count": 90,
@@ -289,9 +289,9 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-09T15:20:18Z",
+        "pushed_at": "2026-12-15T18:22:05Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-15T01:56:56Z",
+        "updated_at": "2026-12-15T12:36:20Z",
         "allow_forking": true
       }
     },
@@ -302,10 +302,10 @@
     },
     "author_association": "NONE",
     "draft": false,
-    "additions": 15,
+    "additions": 19,
     "deletions": 3,
-    "changed_files": 1,
-    "commits": 1,
+    "changed_files": 2,
+    "commits": 2,
     "review_comments": 0,
     "comments": 0
   },
@@ -349,6 +349,85 @@
         "date": "2026-12-15T01:36:12Z"
       },
       "sha": "3b9c6e01588cce38ce2aca95695d737e13a544f2"
+    },
+    {
+      "event": "reviewed",
+      "id": 6357178640,
+      "node_id": "PRR_kwDOAN28mc8AAAABeurZEA",
+      "url": null,
+      "actor": null,
+      "commit_id": "3b9c6e01588cce38ce2aca95695d737e13a544f2",
+      "commit_url": null,
+      "created_at": null,
+      "updated_at": "2026-12-15T18:02:42Z",
+      "author_association": "CONTRIBUTOR",
+      "body": "This is great. Can we please also update the language of the BIP to explicitly explain what the test vectors also specify?",
+      "user": {
+        "login": "cryptoquick",
+        "id": 285690,
+        "node_id": "MDQ6VXNlcjI4NTY5MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/285690?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cryptoquick",
+        "html_url": "https://github.com/cryptoquick",
+        "followers_url": "https://api.github.com/users/cryptoquick/followers",
+        "following_url": "https://api.github.com/users/cryptoquick/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/cryptoquick/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/cryptoquick/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/cryptoquick/subscriptions",
+        "organizations_url": "https://api.github.com/users/cryptoquick/orgs",
+        "repos_url": "https://api.github.com/users/cryptoquick/repos",
+        "events_url": "https://api.github.com/users/cryptoquick/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/cryptoquick/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2420#pullrequestreview-6357178640",
+      "submitted_at": "2026-12-15T18:02:42Z",
+      "state": "COMMENTED",
+      "pull_request_url": "https://api.github.com/repos/bitcoin/bips/pulls/2420"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDExMGZlMDQ0NjBjYWM0M2JkNDY3YzBkMjExOGMwYjEzODQ5YzU5MTA",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/110fe04460cac43bd467c0d2118c0b13849c5910",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/110fe04460cac43bd467c0d2118c0b13849c5910",
+      "tree": {
+        "sha": "ea7f2f92d987ab6ba3ff7b16cc19512bf2d66736",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/ea7f2f92d987ab6ba3ff7b16cc19512bf2d66736"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unknown_key",
+        "payload": "tree ea7f2f92d987ab6ba3ff7b16cc19512bf2d66736\nparent 3b9c6e01588cce38ce2aca95695d737e13a544f2\nauthor Fernando Boiero <fboiero@frvm.utn.edu.ar> 1797359667 -0300\ncommitter Fernando Boiero <fboiero@frvm.utn.edu.ar> 1797359667 -0300\n\nBIP360: state that empty leaf scripts are valid and describe the structure tests\n\nAddress review: make the BIP text explicit about what the reference\nimplementation's tests now check. Script Validation sets no minimum\nsize for the leaf script; note the consequence (anyone-can-spend) and\nthat wallets should not create such leaves.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n",
+        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQEA5z5H4\nRz5KGa5PIWQi8qckPF/AOTYUKbmJt1ERnxn2VhrjXRIgYST/y4HkPyz8/izHm4NiNafZqqc8mywA\nmgg=\n-----END SSH SIGNATURE-----"
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/3b9c6e01588cce38ce2aca95695d737e13a544f2",
+          "sha": "3b9c6e01588cce38ce2aca95695d737e13a544f2",
+          "html_url": "https://github.com/bitcoin/bips/commit/3b9c6e01588cce38ce2aca95695d737e13a544f2"
+        }
+      ],
+      "message": "BIP360: state that empty leaf scripts are valid and describe the structure tests\n\nAddress review: make the BIP text explicit about what the reference\nimplementation's tests now check. Script Validation sets no minimum\nsize for the leaf script; note the consequence (anyone-can-spend) and\nthat wallets should not create such leaves.\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
+      "committer": {
+        "name": "Fernando Boiero",
+        "email": "fboiero@frvm.utn.edu.ar",
+        "date": "2026-12-15T18:34:27Z"
+      },
+      "author": {
+        "name": "Fernando Boiero",
+        "email": "fboiero@frvm.utn.edu.ar",
+        "date": "2026-12-15T18:34:27Z"
+      },
+      "sha": "110fe04460cac43bd467c0d2118c0b13849c5910"
     }
   ],
   "comments": []
