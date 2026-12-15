@@ -43,7 +43,7 @@
     "body": "Hi everyone,\n\nThis is my first PR here.\n\nThe existing P2MR construction vectors contain scripts ranging from 7 to 69 bytes, so they only exercise single-byte CompactSize encoding for script lengths.\n\nAt 253 bytes, CompactSize switches from a single-byte encoding to a three-byte encoding.\n\nAn implementation could incorrectly handle this transition and still pass every existing construction vector. As the script length forms part of the TapLeaf hash, this could result in an incorrect Merkle root and receiving address.\n</br>\n\nLarger multisignature scripts can already exceed this boundary. For example, the following script sizes were verified using Bitcoin Core's test framework, with `OP_CHECKSIGADD` for multisignature scripts.\n</br>\n\n<!--StartFragment-->\nSpending condition | Script size | Length encoding\n-- | -- | --\nSingle signature | 34 bytes | 1 byte\n2-of-3 multisig | 104 bytes | 1 byte\n4-of-7 multisig | 240 bytes | 1 byte\n**5-of-8 multisig** | **274 bytes** | **3 bytes**\n\n<!--EndFragment-->\n</br>\n\nThis may also become relevant to future post-quantum signature schemes if larger public keys are embedded directly within spending scripts.\n</br>\n\n### Proposed change\nThis PR adds a single construction vector containing two script leaves, one on either side of the CompactSize boundary.\n\n</br>\n\n<!--StartFragment-->\nScript length | Expected CompactSize encoding\n-- | --\n252 bytes | `fc`\n253 bytes | `fd fd 00`\n<!--EndFragment-->\n\n</br>\n\nBoth leaves use the existing single-leaf `OP_CHECKSIG` script, prefixed with `OP_PUSHDATA1`, 215 or 216 bytes of data and `OP_DROP` to achieve the required script lengths.\n\nThe new vector verifies both TapLeaf hashes, the Merkle root, `scriptPubKey`, BIP 350 address and both script path control blocks.\n\n**The existing reference implementation handles both lengths correctly.** No changes to the implementation or consensus rules are required.\n</br>\n\n### Testing (Python 3.12.16 and 3.13.5)\nThe expected hashes were independently calculated using Python's `hashlib` and cross-checked against Bitcoin Core's functional test framework. Both script assembly representations and the resulting Bech32m address were also verified using Bitcoin Core's `bitcoin-tx` v31.1.\n\nTo confirm the additional coverage, three deliberate errors were introduced into copies of the reference implementation.\n</br>\n\n<!--StartFragment-->\nImplementation | Original vectors | With new vector\n-- | -- | --\nUnmodified | 9/9 | 10/10\nThree-byte encoding starts at 252 | 9/9 | **9/10**\nThree-byte encoding starts at 254 | 9/9 | **9/10**\nIncorrect byte order for 16-bit lengths | 9/9 | **9/10**\n\n<!--EndFragment-->\n\n</br>\n\nAll three errors went undetected by the existing construction vectors. The new vector caught each one with a leaf hash mismatch.\n</br>\n\n### Test output\n```\ncd bip-0360/ref-impl/python\npython3 -m p2mr\n```\n\n```\nPASSED 'p2mr_compactsize_script_length' with objective 'Test TapLeaf hashing with 252-byte and 253-byte scripts, whose CompactSize lengths are encoded as fc and fdfd00 respectively.'\n\n10/10 BIP-360 tests passed successfully.\n7/7 BIP-360 tests passed successfully.\n3/3 negative structure tests passed.\n```\n\nThe new vector was also tested alongside the proposed changes in #2396 and #2408. All 11 construction vectors, 7 PQC construction vectors, 23 spending tests and 4 negative structure tests passed.\n</br>\n\n### Related PRs\n\n- #2393 corrects the CompactSize boundary comment in the reference implementation.\n- #2390 keeps construction vector checks active under Python optimisation (-O). With these changes applied, the new vector also detected all three errors under optimisation.\n</br>\n\nThanks,\nBruce",
     "labels": [],
     "created_at": "2026-12-12T16:34:29Z",
-    "updated_at": "2026-12-13T21:39:35Z",
+    "updated_at": "2026-12-15T01:23:20Z",
     "mergeable": true,
     "mergeable_state": "unstable",
     "merged": false,
@@ -274,8 +274,8 @@
         "homepage": "",
         "language": "Wikitext",
         "forks_count": 6092,
-        "stargazers_count": 11160,
-        "watchers_count": 11160,
+        "stargazers_count": 11162,
+        "watchers_count": 11162,
         "size": 21881,
         "default_branch": "master",
         "open_issues_count": 90,
@@ -291,7 +291,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-09T15:20:18Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-13T18:52:55Z",
+        "updated_at": "2026-12-15T01:56:56Z",
         "allow_forking": true
       }
     },
@@ -307,7 +307,7 @@
     "changed_files": 1,
     "commits": 1,
     "review_comments": 0,
-    "comments": 0
+    "comments": 1
   },
   "events": [
     {
@@ -380,6 +380,64 @@
       "commit_id": "3da995a84b62219cc1a521294297a81cdd81aedb",
       "commit_url": "https://api.github.com/repos/bruce-104/bips/commits/3da995a84b62219cc1a521294297a81cdd81aedb",
       "created_at": "2026-12-13T21:39:35Z"
+    },
+    {
+      "event": "commented",
+      "id": 7719855528,
+      "node_id": "IC_kwDOAN28mc8AAAABzCOlqA",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7719855528",
+      "actor": {
+        "login": "00xJS",
+        "id": 56056764,
+        "node_id": "MDQ6VXNlcjU2MDU2NzY0",
+        "avatar_url": "https://avatars.githubusercontent.com/u/56056764?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/00xJS",
+        "html_url": "https://github.com/00xJS",
+        "followers_url": "https://api.github.com/users/00xJS/followers",
+        "following_url": "https://api.github.com/users/00xJS/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/00xJS/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/00xJS/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/00xJS/subscriptions",
+        "organizations_url": "https://api.github.com/users/00xJS/orgs",
+        "repos_url": "https://api.github.com/users/00xJS/repos",
+        "events_url": "https://api.github.com/users/00xJS/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/00xJS/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-15T01:23:20Z",
+      "updated_at": "2026-12-15T01:23:20Z",
+      "author_association": "NONE",
+      "body": "tACK 3da995a84b62219cc1a521294297a81cdd81aedb\n\nI checked the new vector with a standalone Python script written from the text of BIPs 340/341/342/350/360, standard library only, without using `p2mr.py`.\n\n- `p2mr_compactsize_script_length` reproduces in full: both leaf hashes, the Merkle root, `scriptPubKey`, the bech32m address, and both control blocks.\n- The two scripts are 252 and 253 bytes, so their lengths serialize as `fc` and `fdfd00`. Each parses as `OP_PUSHDATA1 <215 or 216 sequential bytes> OP_DROP <32-byte key> OP_CHECKSIG`, and both `asm` fields match the script bytes.\n- The claim about existing coverage holds on master (c1adae9): leaf scripts are 7 to 69 bytes in `p2mr_construction.json` and `p2mr_pqc_construction.json`, and 1 to 34 bytes in `p2mr_spending.json`, so nothing there reaches the three-byte CompactSize form.\n- I repeated the three faulty encoders in my own code (three-byte form starting at 252, starting at 254, and big-endian 16-bit length). Each still produces every existing Merkle root on master and fails only on this vector. Having a leaf on each side of the boundary is what catches both off-by-one directions.\n- The rest of the vector files are unaffected: the other construction, PQC construction and spending vectors reproduce as before on this branch.\n",
+      "user": {
+        "login": "00xJS",
+        "id": 56056764,
+        "node_id": "MDQ6VXNlcjU2MDU2NzY0",
+        "avatar_url": "https://avatars.githubusercontent.com/u/56056764?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/00xJS",
+        "html_url": "https://github.com/00xJS",
+        "followers_url": "https://api.github.com/users/00xJS/followers",
+        "following_url": "https://api.github.com/users/00xJS/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/00xJS/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/00xJS/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/00xJS/subscriptions",
+        "organizations_url": "https://api.github.com/users/00xJS/orgs",
+        "repos_url": "https://api.github.com/users/00xJS/repos",
+        "events_url": "https://api.github.com/users/00xJS/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/00xJS/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2415#issuecomment-7719855528",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2415"
     }
   ],
   "comments": []
