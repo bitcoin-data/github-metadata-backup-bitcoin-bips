@@ -41,9 +41,19 @@
       "patch_url": null
     },
     "body": "BIP-360 \"Script Validation\" sets no minimum size for the leaf script *s*: *k0 = hash_TapLeaf(v || compact_size(size of s) || s)* is defined for an empty *s*, as in BIP 341. The Python reference implementation, however, raises `ValueError(\"tapleaf_hash: script is required\")` for an empty script, so `compute_merkle_root` and `compute_control_block` refuse any tree that contains one. Construction and validation therefore disagree on which trees exist.\n\nWe found this while running an independent conformance check of BIP-360 v0.13.0 (`c1adae92`): a validator written from the specification text accepts all spending vectors and agrees with the reference on every leaf it can build, but in a differential run over 300 random script trees the reference refused 171 of them for this reason alone. A spend of an empty-leaf P2MR output with witness `[0x01, <empty script>, <control block>]` validates under the specification ([test](https://github.com/fboiero/MIESC/blob/cce6674/bitcoin-pq/tests/test_p2mr.py), [validator and results](https://github.com/fboiero/MIESC/tree/cce6674/bitcoin-pq)).\n\n**Change.** `tapleaf_hash` now rejects only a missing script (`None`), and a structure test builds a tree with an empty leaf and checks that its control block commits to the root. All existing construction vectors still pass (9/9 and 7/7), and the structure tests pass (4/4).\n\n**Alternative, if the authors prefer.** Keep refusing empty scripts in the reference code and add a note to the BIP that wallets must never create them, since an empty leaf is spendable by anyone who knows the tree. Happy to switch the PR to that.\n\nThis is not a consensus issue (the same holds for P2TR); it is about the reference code matching the rules it illustrates.",
-    "labels": [],
+    "labels": [
+      {
+        "id": 10999942923,
+        "node_id": "LA_kwDOAN28mc8AAAACj6XPCw",
+        "url": "https://api.github.com/repos/bitcoin/bips/labels/Fixups",
+        "name": "Fixups",
+        "description": "Minor fixups not worth bothering the BIP author(s) for",
+        "color": "052447",
+        "default": false
+      }
+    ],
     "created_at": "2026-12-15T01:36:54Z",
-    "updated_at": "2026-12-15T18:34:31Z",
+    "updated_at": "2026-12-15T19:37:59Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -154,7 +164,7 @@
         "forks_count": 0,
         "stargazers_count": 0,
         "watchers_count": 0,
-        "size": 21875,
+        "size": 21876,
         "default_branch": "master",
         "open_issues_count": 0,
         "is_template": false,
@@ -276,7 +286,7 @@
         "forks_count": 6093,
         "stargazers_count": 11163,
         "watchers_count": 11163,
-        "size": 21881,
+        "size": 21875,
         "default_branch": "master",
         "open_issues_count": 90,
         "is_template": false,
@@ -291,7 +301,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-15T18:22:05Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-15T12:36:20Z",
+        "updated_at": "2026-12-15T19:42:41Z",
         "allow_forking": true
       }
     },
@@ -306,7 +316,7 @@
     "deletions": 3,
     "changed_files": 2,
     "commits": 2,
-    "review_comments": 0,
+    "review_comments": 4,
     "comments": 0
   },
   "events": [
@@ -428,7 +438,298 @@
         "date": "2026-12-15T18:34:27Z"
       },
       "sha": "110fe04460cac43bd467c0d2118c0b13849c5910"
+    },
+    {
+      "event": "reviewed",
+      "id": 6358595082,
+      "node_id": "PRR_kwDOAN28mc8AAAABewB2Cg",
+      "url": null,
+      "actor": null,
+      "commit_id": "110fe04460cac43bd467c0d2118c0b13849c5910",
+      "commit_url": null,
+      "created_at": null,
+      "updated_at": "2026-12-15T19:36:42Z",
+      "author_association": "MEMBER",
+      "body": "Concept ACK",
+      "user": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2420#pullrequestreview-6358595082",
+      "submitted_at": "2026-12-15T19:36:42Z",
+      "state": "COMMENTED",
+      "pull_request_url": "https://api.github.com/repos/bitcoin/bips/pulls/2420"
+    },
+    {
+      "event": "labeled",
+      "id": 39487067364,
+      "node_id": "LE_lADOAN28mc8AAAABoisXX88AAAAJMZzU5A",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/39487067364",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-15T19:37:59Z",
+      "label": {
+        "name": "Fixups",
+        "color": "052447"
+      }
     }
   ],
-  "comments": []
+  "comments": [
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4935468521",
+      "pull_request_review_id": 6358595082,
+      "id": 4935468521,
+      "node_id": "PRRC_kwDOAN28mc8AAAABJi1F6Q",
+      "diff_hunk": "@@ -238,6 +238,8 @@ A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) wit\n ** If ''q &ne; r'', fail.\n ** Execute the script, according to the script rules specified in BIP 342, using the witness stack elements excluding the script ''s'', the control block ''c'', and the annex ''a'' if present, as initial stack. This implies that for the future leaf versions (non-''0xC0'') the execution must succeed.\n \n+As in [[bip-0341.mediawiki|BIP 341]], these rules set no minimum size for the script ''s'': the tapleaf hash is defined for an empty ''s'', and an empty script is a valid leaf. An empty script executes no opcodes, so under the [[bip-0342.mediawiki|BIP 342]] rules it succeeds exactly when the initial stack is a single element that evaluates to true. An output that commits to an empty leaf script can therefore be spent by anyone who knows the script tree, and wallets should not create such leaves.",
+      "path": "bip-0360.mediawiki",
+      "position": 4,
+      "original_position": 4,
+      "commit_id": "110fe04460cac43bd467c0d2118c0b13849c5910",
+      "original_commit_id": "110fe04460cac43bd467c0d2118c0b13849c5910",
+      "in_reply_to_id": null,
+      "user": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "```suggestion\nAs in [[bip-0341.mediawiki|BIP 341]], these rules set no minimum size for the script ''s'': the tapleaf hash is defined for an empty ''s'', and an empty script is a valid leaf. An empty script executes no opcodes, so under the [[bip-0342.mediawiki|BIP 342]] rules (leaf version 0xC0), it succeeds if and only if the initial stack is a single element of at most 520 bytes that evaluates to true. An output that commits to an empty leaf script can therefore be spent by anyone who knows the Merkle path to that leaf (or by anyone at all for a single-leaf tree), and wallets should not create such leaves.\n```",
+      "created_at": "2026-12-15T19:28:45Z",
+      "updated_at": "2026-12-15T19:36:42Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2420#discussion_r4935468521",
+      "author_association": "MEMBER",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4935468521"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2420"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 241,
+      "original_line": 241,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4935511801",
+      "pull_request_review_id": 6358595082,
+      "id": 4935511801,
+      "node_id": "PRRC_kwDOAN28mc8AAAABJi3u-Q",
+      "diff_hunk": "@@ -331,6 +333,8 @@ These test vectors build off of the test vectors for [[bip-0341.mediawiki|BIP 34\n \n Also included is a [https://github.com/bitcoin/bips/tree/master/bip-0360/ref-impl/python python implementation]. One of its tests demonstrates a tapscript that requires a secp256k1 signature to spend the P2MR UTXO (modeled after one of the extremely valuable examples provided by [https://learnmeabitcoin.com/technical/upgrades/taproot/#example-3-script-path-spend-signature this Taproot script path spend example]. Similar to BIP 341 test vectors, all signatures are created with an all-zero (0x0000...0000) [[bip-0340.mediawiki|BIP 340]] auxiliary randomness array.\n \n+The python implementation also runs structure tests that are not part of the JSON test vector data: malformed script trees must be rejected at construction, and a tree containing an empty leaf script must be constructible, with a control block that commits to the Merkle root (see Script Validation).",
+      "path": "bip-0360.mediawiki",
+      "position": 13,
+      "original_position": 13,
+      "commit_id": "110fe04460cac43bd467c0d2118c0b13849c5910",
+      "original_commit_id": "110fe04460cac43bd467c0d2118c0b13849c5910",
+      "in_reply_to_id": null,
+      "user": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "Should an empty-leaf case should also be added to p2mr_construction.json (which already supports valid trees cleanly)?",
+      "created_at": "2026-12-15T19:31:48Z",
+      "updated_at": "2026-12-15T19:36:42Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2420#discussion_r4935511801",
+      "author_association": "MEMBER",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4935511801"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2420"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 336,
+      "original_line": 336,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4935538613",
+      "pull_request_review_id": 6358595082,
+      "id": 4935538613,
+      "node_id": "PRRC_kwDOAN28mc8AAAABJi5XtQ",
+      "diff_hunk": "@@ -434,7 +436,7 @@ def run_single_test(v: Dict[str, Any], test_num: int) -> bool:\n \n def negative_structure_tests() -> None:\n     \"\"\"Malformed trees must raise -- never silently return a wrong root -- including under python -O.\"\"\"\n-    print(\"\\nRunning negative structure tests...\")",
+      "path": "bip-0360/ref-impl/python/p2mr.py",
+      "position": 15,
+      "original_position": 15,
+      "commit_id": "110fe04460cac43bd467c0d2118c0b13849c5910",
+      "original_commit_id": "110fe04460cac43bd467c0d2118c0b13849c5910",
+      "in_reply_to_id": null,
+      "user": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "Stale function name and docstring (lines 437–438, 493):\n\nHalf of the 4 tests are now positive validity checks, but the function is still named negative_structure_tests() with the docstring \"Malformed trees must raise -- never silently return a wrong root -- including under python -O.\".\n\nRenaming it to structure_tests() and updating the docstring would keep them consistent.",
+      "created_at": "2026-12-15T19:33:33Z",
+      "updated_at": "2026-12-15T19:36:42Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2420#discussion_r4935538613",
+      "author_association": "MEMBER",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4935538613"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2420"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 437,
+      "original_line": 437,
+      "side": "LEFT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4935555298",
+      "pull_request_review_id": 6358595082,
+      "id": 4935555298,
+      "node_id": "PRRC_kwDOAN28mc8AAAABJi6Y4g",
+      "diff_hunk": "@@ -462,7 +464,17 @@ def negative_structure_tests() -> None:\n         except ValueError:\n             pass\n \n-    print(\"3/3 negative structure tests passed.\")\n+    # An empty leaf script is consensus-valid (no minimum size in Script Validation)\n+    # and must be constructible, with a control block that commits to the root.\n+    empty = {\"leafVersion\": 0xC0, \"script\": \"\"}\n+    tree = [empty, leaf_a]\n+    root = compute_merkle_root(tree)\n+    cb = compute_control_block(0, tree)\n+    k = tapbranch_hash(tapleaf_hash(b\"\", 0xC0), cb[1:33])\n+    if cb[0] != 0xC1 or k != root:\n+        raise SystemExit(\"FAILED: empty leaf script not constructible\")",
+      "path": "bip-0360/ref-impl/python/p2mr.py",
+      "position": 33,
+      "original_position": 33,
+      "commit_id": "110fe04460cac43bd467c0d2118c0b13849c5910",
+      "original_commit_id": "110fe04460cac43bd467c0d2118c0b13849c5910",
+      "in_reply_to_id": null,
+      "user": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "Code nits from Neon:\n\nChecking len(cb) != 33 alongside cb[0] != 0xC1 or k != root ensures cb[1:33] isn't slicing a malformed longer control block.\n\nOptionally also calling compute_control_block(1, tree) (for leaf_a, where empty is the sibling) exercises compute_control_block's own call to compute_merkle_root(sibling) on an empty leaf...currently compute_control_block(0, [empty, leaf_a]) only hashes leaf_a as the sibling (though compute_merkle_root(tree) already covers tapleaf_hash(b\"\", 0xC0)).",
+      "created_at": "2026-12-15T19:34:44Z",
+      "updated_at": "2026-12-15T19:36:42Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2420#discussion_r4935555298",
+      "author_association": "MEMBER",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4935555298"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2420"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 475,
+      "original_line": 475,
+      "side": "RIGHT"
+    }
+  ]
 }
