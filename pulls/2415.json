@@ -41,9 +41,19 @@
       "patch_url": null
     },
     "body": "Hi everyone,\n\nThis is my first PR here.\n\nThe existing P2MR construction vectors contain scripts ranging from 7 to 69 bytes, so they only exercise single-byte CompactSize encoding for script lengths.\n\nAt 253 bytes, CompactSize switches from a single-byte encoding to a three-byte encoding.\n\nAn implementation could incorrectly handle this transition and still pass every existing construction vector. As the script length forms part of the TapLeaf hash, this could result in an incorrect Merkle root and receiving address.\n</br>\n\nLarger multisignature scripts can already exceed this boundary. For example, the following script sizes were verified using Bitcoin Core's test framework, with `OP_CHECKSIGADD` for multisignature scripts.\n</br>\n\n<!--StartFragment-->\nSpending condition | Script size | Length encoding\n-- | -- | --\nSingle signature | 34 bytes | 1 byte\n2-of-3 multisig | 104 bytes | 1 byte\n4-of-7 multisig | 240 bytes | 1 byte\n**5-of-8 multisig** | **274 bytes** | **3 bytes**\n\n<!--EndFragment-->\n</br>\n\nThis may also become relevant to future post-quantum signature schemes if larger public keys are embedded directly within spending scripts.\n</br>\n\n### Proposed change\nThis PR adds a single construction vector containing two script leaves, one on either side of the CompactSize boundary.\n\n</br>\n\n<!--StartFragment-->\nScript length | Expected CompactSize encoding\n-- | --\n252 bytes | `fc`\n253 bytes | `fd fd 00`\n<!--EndFragment-->\n\n</br>\n\nBoth leaves use the existing single-leaf `OP_CHECKSIG` script, prefixed with `OP_PUSHDATA1`, 215 or 216 bytes of data and `OP_DROP` to achieve the required script lengths.\n\nThe new vector verifies both TapLeaf hashes, the Merkle root, `scriptPubKey`, BIP 350 address and both script path control blocks.\n\n**The existing reference implementation handles both lengths correctly.** No changes to the implementation or consensus rules are required.\n</br>\n\n### Testing (Python 3.12.16 and 3.13.5)\nThe expected hashes were independently calculated using Python's `hashlib` and cross-checked against Bitcoin Core's functional test framework. Both script assembly representations and the resulting Bech32m address were also verified using Bitcoin Core's `bitcoin-tx` v31.1.\n\nTo confirm the additional coverage, three deliberate errors were introduced into copies of the reference implementation.\n</br>\n\n<!--StartFragment-->\nImplementation | Original vectors | With new vector\n-- | -- | --\nUnmodified | 9/9 | 10/10\nThree-byte encoding starts at 252 | 9/9 | **9/10**\nThree-byte encoding starts at 254 | 9/9 | **9/10**\nIncorrect byte order for 16-bit lengths | 9/9 | **9/10**\n\n<!--EndFragment-->\n\n</br>\n\nAll three errors went undetected by the existing construction vectors. The new vector caught each one with a leaf hash mismatch.\n</br>\n\n### Test output\n```\ncd bip-0360/ref-impl/python\npython3 -m p2mr\n```\n\n```\nPASSED 'p2mr_compactsize_script_length' with objective 'Test TapLeaf hashing with 252-byte and 253-byte scripts, whose CompactSize lengths are encoded as fc and fdfd00 respectively.'\n\n10/10 BIP-360 tests passed successfully.\n7/7 BIP-360 tests passed successfully.\n3/3 negative structure tests passed.\n```\n\nThe new vector was also tested alongside the proposed changes in #2396 and #2408. All 11 construction vectors, 7 PQC construction vectors, 23 spending tests and 4 negative structure tests passed.\n</br>\n\n### Related PRs\n\n- #2393 corrects the CompactSize boundary comment in the reference implementation.\n- #2390 keeps construction vector checks active under Python optimisation (-O). With these changes applied, the new vector also detected all three errors under optimisation.\n</br>\n\nThanks,\nBruce",
-    "labels": [],
+    "labels": [
+      {
+        "id": 12812532102,
+        "node_id": "LA_kwDOAN28mc8AAAAC-6-5hg",
+        "url": "https://api.github.com/repos/bitcoin/bips/labels/Tests",
+        "name": "Tests",
+        "description": "",
+        "color": "6d3b2d",
+        "default": false
+      }
+    ],
     "created_at": "2026-12-12T16:34:29Z",
-    "updated_at": "2026-12-15T18:03:56Z",
+    "updated_at": "2026-12-15T20:07:11Z",
     "mergeable": true,
     "mergeable_state": "unstable",
     "merged": false,
@@ -276,9 +286,9 @@
         "forks_count": 6093,
         "stargazers_count": 11163,
         "watchers_count": 11163,
-        "size": 21881,
+        "size": 21875,
         "default_branch": "master",
-        "open_issues_count": 90,
+        "open_issues_count": 89,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -291,7 +301,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-15T18:22:05Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-15T12:36:20Z",
+        "updated_at": "2026-12-15T19:42:41Z",
         "allow_forking": true
       }
     },
@@ -496,6 +506,41 @@
       },
       "html_url": "https://github.com/bitcoin/bips/pull/2415#issuecomment-7744805125",
       "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2415"
+    },
+    {
+      "event": "labeled",
+      "id": 39490123738,
+      "node_id": "LE_lADOAN28mc8AAAABn0616c8AAAAJMct32g",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/39490123738",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-15T20:07:11Z",
+      "label": {
+        "name": "Tests",
+        "color": "6d3b2d"
+      }
     }
   ],
   "comments": []
