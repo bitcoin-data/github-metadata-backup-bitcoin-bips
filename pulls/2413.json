@@ -43,7 +43,7 @@
     "body": "This PR clarifies two parts of the BIP-360 text: it sorts TapBranch children in the pseudocode example as specified by BIP-341, and it specifies that the script validation rules apply only to the native 34-byte version 2 scriptPubKey (`OP_2 OP_PUSHBYTES_32 <hash>`), with any other version 2 witness program remaining anyone-can-spend. Following the current pseudocode literally gives a wrong Merkle root for 9 of the 13 valid trees in the construction test vectors (5 of 7 in `p2mr_construction.json`, 4 of 6 in `p2mr_pqc_construction.json`); with sorted children, all 13 match the expected roots. No version or changelog changes are included; versioning remains at the authors' discretion.",
     "labels": [],
     "created_at": "2026-12-11T16:55:19Z",
-    "updated_at": "2026-12-16T23:55:00Z",
+    "updated_at": "2026-12-17T02:01:53Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -277,9 +277,9 @@
         "forks_count": 6097,
         "stargazers_count": 11168,
         "watchers_count": 11168,
-        "size": 21857,
+        "size": 21869,
         "default_branch": "master",
-        "open_issues_count": 89,
+        "open_issues_count": 88,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -290,7 +290,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-16T20:48:12Z",
+        "pushed_at": "2026-12-17T00:07:46Z",
         "created_at": "2013-11-19T17:18:41Z",
         "updated_at": "2026-12-16T22:01:41Z",
         "allow_forking": true
@@ -307,7 +307,7 @@
     "deletions": 4,
     "changed_files": 1,
     "commits": 1,
-    "review_comments": 6,
+    "review_comments": 9,
     "comments": 6
   },
   "events": [
@@ -1117,6 +1117,44 @@
       },
       "html_url": "https://github.com/bitcoin/bips/pull/2413#issuecomment-7789765597",
       "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2413"
+    },
+    {
+      "event": "reviewed",
+      "id": 6383762440,
+      "node_id": "PRR_kwDOAN28mc8AAAABfIB8CA",
+      "url": null,
+      "actor": null,
+      "commit_id": "919d3318ef923e2354f64cd06873318e35a1e798",
+      "commit_url": null,
+      "created_at": null,
+      "updated_at": "2026-12-17T01:59:51Z",
+      "author_association": "NONE",
+      "user": {
+        "login": "vitrixLab",
+        "id": 144500546,
+        "node_id": "U_kgDOCJznQg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/144500546?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/vitrixLab",
+        "html_url": "https://github.com/vitrixLab",
+        "followers_url": "https://api.github.com/users/vitrixLab/followers",
+        "following_url": "https://api.github.com/users/vitrixLab/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/vitrixLab/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/vitrixLab/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/vitrixLab/subscriptions",
+        "organizations_url": "https://api.github.com/users/vitrixLab/orgs",
+        "repos_url": "https://api.github.com/users/vitrixLab/repos",
+        "events_url": "https://api.github.com/users/vitrixLab/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/vitrixLab/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2413#pullrequestreview-6383762440",
+      "submitted_at": "2026-12-17T01:59:51Z",
+      "state": "COMMENTED",
+      "pull_request_url": "https://api.github.com/repos/bitcoin/bips/pulls/2413"
     }
   ],
   "comments": [
@@ -1432,6 +1470,168 @@
       "_links": {
         "self": {
           "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4934245892"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2413"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 221,
+      "original_line": 221,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4956140191",
+      "pull_request_review_id": 6383762440,
+      "id": 4956140191,
+      "node_id": "PRRC_kwDOAN28mc8AAAABJ2iynw",
+      "diff_hunk": "@@ -218,7 +218,7 @@ Where:\n \n ===Script Validation===\n \n-A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) with version 2 and a 32-byte witness program. For the sake of comparison, we have — as much as possible — copied the language verbatim from the script validation section of [[bip-0341.mediawiki|BIP 341]].\n+A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) with version 2 and a 32-byte witness program, that is, a 34-byte scriptPubKey <code>OP_2 OP_PUSHBYTES_32 <hash></code>. The following rules only apply when such an output is being spent. Any other version 2 witness program, whether native with a length other than 32 bytes or nested in P2SH, remains anyone-can-spend. For the sake of comparison, we have — as much as possible — copied the language verbatim from the script validation section of [[bip-0341.mediawiki|BIP 341]].",
+      "path": "bip-0360.mediawiki",
+      "position": 18,
+      "original_position": 18,
+      "commit_id": "919d3318ef923e2354f64cd06873318e35a1e798",
+      "original_commit_id": "919d3318ef923e2354f64cd06873318e35a1e798",
+      "in_reply_to_id": null,
+      "user": {
+        "login": "vitrixLab",
+        "id": 144500546,
+        "node_id": "U_kgDOCJznQg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/144500546?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/vitrixLab",
+        "html_url": "https://github.com/vitrixLab",
+        "followers_url": "https://api.github.com/users/vitrixLab/followers",
+        "following_url": "https://api.github.com/users/vitrixLab/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/vitrixLab/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/vitrixLab/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/vitrixLab/subscriptions",
+        "organizations_url": "https://api.github.com/users/vitrixLab/orgs",
+        "repos_url": "https://api.github.com/users/vitrixLab/repos",
+        "events_url": "https://api.github.com/users/vitrixLab/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/vitrixLab/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "**Qualify the anyone-can-spend claim for false programs**\n\nWhen a version 2 witness program has a `CastToBool` value of zero, it is not anyone-can-spend: BIP 141 requires such a program to fail. This blanket claim could lead implementers to accept spends of consensus-invalid outputs; qualify it to exclude false-valued programs.\n\nref: https://github.com/Peper-Cruz/bips/pull/7#pullrequestreview-6364988363",
+      "created_at": "2026-12-17T01:59:51Z",
+      "updated_at": "2026-12-17T01:59:51Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2413#discussion_r4956140191",
+      "author_association": "NONE",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4956140191"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2413"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 221,
+      "original_line": 221,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4956148386",
+      "pull_request_review_id": 6383771596,
+      "id": 4956148386,
+      "node_id": "PRRC_kwDOAN28mc8AAAABJ2jSog",
+      "diff_hunk": "@@ -218,7 +218,7 @@ Where:\n \n ===Script Validation===\n \n-A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) with version 2 and a 32-byte witness program. For the sake of comparison, we have — as much as possible — copied the language verbatim from the script validation section of [[bip-0341.mediawiki|BIP 341]].\n+A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) with version 2 and a 32-byte witness program, that is, a 34-byte scriptPubKey <code>OP_2 OP_PUSHBYTES_32 <hash></code>. The following rules only apply when such an output is being spent. Any other version 2 witness program, whether native with a length other than 32 bytes or nested in P2SH, remains anyone-can-spend. For the sake of comparison, we have — as much as possible — copied the language verbatim from the script validation section of [[bip-0341.mediawiki|BIP 341]].",
+      "path": "bip-0360.mediawiki",
+      "position": 18,
+      "original_position": 18,
+      "commit_id": "919d3318ef923e2354f64cd06873318e35a1e798",
+      "original_commit_id": "919d3318ef923e2354f64cd06873318e35a1e798",
+      "in_reply_to_id": 4934245892,
+      "user": {
+        "login": "vitrixLab",
+        "id": 144500546,
+        "node_id": "U_kgDOCJznQg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/144500546?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/vitrixLab",
+        "html_url": "https://github.com/vitrixLab",
+        "followers_url": "https://api.github.com/users/vitrixLab/followers",
+        "following_url": "https://api.github.com/users/vitrixLab/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/vitrixLab/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/vitrixLab/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/vitrixLab/subscriptions",
+        "organizations_url": "https://api.github.com/users/vitrixLab/orgs",
+        "repos_url": "https://api.github.com/users/vitrixLab/repos",
+        "events_url": "https://api.github.com/users/vitrixLab/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/vitrixLab/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "https://github.com/bitcoin/bips/pull/2413#discussion_r4956140191",
+      "created_at": "2026-12-17T02:00:57Z",
+      "updated_at": "2026-12-17T02:00:57Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2413#discussion_r4956148386",
+      "author_association": "NONE",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4956148386"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2413"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 221,
+      "original_line": 221,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4956154750",
+      "pull_request_review_id": 6383779102,
+      "id": 4956154750,
+      "node_id": "PRRC_kwDOAN28mc8AAAABJ2jrfg",
+      "diff_hunk": "@@ -218,7 +218,7 @@ Where:\n \n ===Script Validation===\n \n-A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) with version 2 and a 32-byte witness program. For the sake of comparison, we have — as much as possible — copied the language verbatim from the script validation section of [[bip-0341.mediawiki|BIP 341]].\n+A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) with version 2 and a 32-byte witness program, that is, a 34-byte scriptPubKey <code>OP_2 OP_PUSHBYTES_32 <hash></code>. The following rules only apply when such an output is being spent. Any other version 2 witness program, whether native with a length other than 32 bytes or nested in P2SH, remains anyone-can-spend. For the sake of comparison, we have — as much as possible — copied the language verbatim from the script validation section of [[bip-0341.mediawiki|BIP 341]].",
+      "path": "bip-0360.mediawiki",
+      "position": 18,
+      "original_position": 18,
+      "commit_id": "919d3318ef923e2354f64cd06873318e35a1e798",
+      "original_commit_id": "919d3318ef923e2354f64cd06873318e35a1e798",
+      "in_reply_to_id": 4956140191,
+      "user": {
+        "login": "vitrixLab",
+        "id": 144500546,
+        "node_id": "U_kgDOCJznQg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/144500546?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/vitrixLab",
+        "html_url": "https://github.com/vitrixLab",
+        "followers_url": "https://api.github.com/users/vitrixLab/followers",
+        "following_url": "https://api.github.com/users/vitrixLab/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/vitrixLab/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/vitrixLab/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/vitrixLab/subscriptions",
+        "organizations_url": "https://api.github.com/users/vitrixLab/orgs",
+        "repos_url": "https://api.github.com/users/vitrixLab/repos",
+        "events_url": "https://api.github.com/users/vitrixLab/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/vitrixLab/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "https://github.com/bitcoin/bips/pull/2413#pullrequestreview-6357148764",
+      "created_at": "2026-12-17T02:01:52Z",
+      "updated_at": "2026-12-17T02:01:53Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2413#discussion_r4956154750",
+      "author_association": "NONE",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4956154750"
         },
         "pull_request": {
           "href": "https://api.github.com/repos/bitcoin/bips/pulls/2413"
