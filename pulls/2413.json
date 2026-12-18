@@ -43,7 +43,7 @@
     "body": "This PR clarifies two parts of the BIP-360 text: it sorts TapBranch children in the pseudocode example as specified by BIP-341, and it specifies that the script validation rules apply only to the native 34-byte version 2 scriptPubKey (`OP_2 OP_PUSHBYTES_32 <hash>`), with any other version 2 witness program remaining anyone-can-spend. Following the current pseudocode literally gives a wrong Merkle root for 9 of the 13 valid trees in the construction test vectors (5 of 7 in `p2mr_construction.json`, 4 of 6 in `p2mr_pqc_construction.json`); with sorted children, all 13 match the expected roots. No version or changelog changes are included; versioning remains at the authors' discretion.",
     "labels": [],
     "created_at": "2026-12-11T16:55:19Z",
-    "updated_at": "2026-12-18T10:52:10Z",
+    "updated_at": "2026-12-18T11:40:59Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -155,7 +155,7 @@
         "forks_count": 0,
         "stargazers_count": 0,
         "watchers_count": 0,
-        "size": 21866,
+        "size": 21889,
         "default_branch": "master",
         "open_issues_count": 0,
         "is_template": false,
@@ -275,8 +275,8 @@
         "homepage": "",
         "language": "Wikitext",
         "forks_count": 6098,
-        "stargazers_count": 11170,
-        "watchers_count": 11170,
+        "stargazers_count": 11171,
+        "watchers_count": 11171,
         "size": 21869,
         "default_branch": "master",
         "open_issues_count": 84,
@@ -292,7 +292,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-17T00:07:46Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-18T10:31:08Z",
+        "updated_at": "2026-12-18T11:56:07Z",
         "allow_forking": true
       }
     },
@@ -307,7 +307,7 @@
     "deletions": 4,
     "changed_files": 1,
     "commits": 3,
-    "review_comments": 12,
+    "review_comments": 13,
     "comments": 7
   },
   "events": [
@@ -2033,6 +2033,60 @@
       "_links": {
         "self": {
           "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4976228308"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2413"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": 221,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4976795106",
+      "pull_request_review_id": 6409700276,
+      "id": 4976795106,
+      "node_id": "PRRC_kwDOAN28mc8AAAABKKPd4g",
+      "diff_hunk": "@@ -218,7 +218,7 @@ Where:\n \n ===Script Validation===\n \n-A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) with version 2 and a 32-byte witness program. For the sake of comparison, we have — as much as possible — copied the language verbatim from the script validation section of [[bip-0341.mediawiki|BIP 341]].\n+A P2MR output is a native SegWit output (see [[bip-0141.mediawiki|BIP 141]]) with version 2 and a 32-byte witness program, that is, a 34-byte scriptPubKey <code>OP_2 OP_PUSHBYTES_32 <hash></code>. The following rules only apply when such an output is being spent. Any other version 2 witness program, whether native with a length other than 32 bytes or nested in P2SH, remains anyone-can-spend. For the sake of comparison, we have — as much as possible — copied the language verbatim from the script validation section of [[bip-0341.mediawiki|BIP 341]].",
+      "path": "bip-0360.mediawiki",
+      "position": 1,
+      "original_position": 18,
+      "commit_id": "919d3318ef923e2354f64cd06873318e35a1e798",
+      "original_commit_id": "919d3318ef923e2354f64cd06873318e35a1e798",
+      "in_reply_to_id": 4956140191,
+      "user": {
+        "login": "vitrixLab",
+        "id": 144500546,
+        "node_id": "U_kgDOCJznQg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/144500546?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/vitrixLab",
+        "html_url": "https://github.com/vitrixLab",
+        "followers_url": "https://api.github.com/users/vitrixLab/followers",
+        "following_url": "https://api.github.com/users/vitrixLab/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/vitrixLab/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/vitrixLab/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/vitrixLab/subscriptions",
+        "organizations_url": "https://api.github.com/users/vitrixLab/orgs",
+        "repos_url": "https://api.github.com/users/vitrixLab/repos",
+        "events_url": "https://api.github.com/users/vitrixLab/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/vitrixLab/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "@cryptoquick and @devdavidejesus, I would avoid adding another technical comment because the existing revision already addresses the findings here https://github.com/bitcoin/bips/pull/2413#discussion_r4976148403.\n\ndownstream ref: https://github.com/Peper-Cruz/bips/pull/7/changes/619319e7049c53fe2a0fc229da0f3f9862ff3ae7",
+      "created_at": "2026-12-18T11:32:45Z",
+      "updated_at": "2026-12-18T11:38:22Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2413#discussion_r4976795106",
+      "author_association": "NONE",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4976795106"
         },
         "pull_request": {
           "href": "https://api.github.com/repos/bitcoin/bips/pulls/2413"
