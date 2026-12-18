@@ -12,7 +12,7 @@
     "review_comments_url": "https://api.github.com/repos/bitcoin/bips/pulls/2382/comments",
     "review_comment_url": "https://api.github.com/repos/bitcoin/bips/pulls/comments%7B/number%7D",
     "comments_url": "https://api.github.com/repos/bitcoin/bips/issues/2382/comments",
-    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/a5efdcc8c2a4fdd3d46d96e6331da81c3c8e9684",
+    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/5b9b7e3d721bdab05244da6d56559d05a2f5f4a3",
     "number": 2382,
     "state": "open",
     "locked": false,
@@ -62,11 +62,11 @@
       }
     ],
     "created_at": "2026-12-03T20:38:50Z",
-    "updated_at": "2026-12-18T15:55:45Z",
+    "updated_at": "2026-12-18T21:59:19Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
-    "merge_commit_sha": "4e67a87e1bfc309c83511df021150a61118c3e3b",
+    "merge_commit_sha": "2a11add0f9ecdffe718a0f2908517ced6120b364",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -74,7 +74,7 @@
     "head": {
       "label": "jeanpablojp:bip360-spend-vectors-followup",
       "ref": "bip360-spend-vectors-followup",
-      "sha": "a5efdcc8c2a4fdd3d46d96e6331da81c3c8e9684",
+      "sha": "5b9b7e3d721bdab05244da6d56559d05a2f5f4a3",
       "user": {
         "login": "jeanpablojp",
         "id": 8968629,
@@ -186,7 +186,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-16T23:05:28Z",
+        "pushed_at": "2026-12-18T21:59:17Z",
         "created_at": "2026-07-27T20:39:06Z",
         "updated_at": "2026-12-16T01:13:56Z",
         "allow_forking": true
@@ -195,7 +195,7 @@
     "base": {
       "label": "bitcoin:master",
       "ref": "master",
-      "sha": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+      "sha": "0920e60638546bbb982dd5f2b7ad21a9f4617ea6",
       "user": {
         "login": "bitcoin",
         "id": 528860,
@@ -293,11 +293,11 @@
         "homepage": "",
         "language": "Wikitext",
         "forks_count": 6098,
-        "stargazers_count": 11171,
-        "watchers_count": 11171,
-        "size": 21869,
+        "stargazers_count": 11172,
+        "watchers_count": 11172,
+        "size": 22035,
         "default_branch": "master",
-        "open_issues_count": 81,
+        "open_issues_count": 77,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -308,9 +308,9 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-18T15:54:20Z",
+        "pushed_at": "2026-12-18T16:55:46Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-18T11:56:07Z",
+        "updated_at": "2026-12-18T16:38:31Z",
         "allow_forking": true
       }
     },
@@ -321,10 +321,10 @@
     },
     "author_association": "CONTRIBUTOR",
     "draft": false,
-    "additions": 116,
-    "deletions": 4,
+    "additions": 199,
+    "deletions": 50,
     "changed_files": 2,
-    "commits": 6,
+    "commits": 7,
     "review_comments": 3,
     "comments": 14
   },
@@ -1094,246 +1094,6 @@
       "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2382"
     },
     {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKGFjOTZkZjNjOTg5YzEzZmZlZWM5ZWQ0YzQ3ZjdmNTRhYTNlZjZjMmU",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/ac96df3c989c13ffeec9ed4c47f7f54aa3ef6c2e",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/ac96df3c989c13ffeec9ed4c47f7f54aa3ef6c2e",
-      "tree": {
-        "sha": "bb0090307be32e212fac63c7a506f40184e0f52e",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/bb0090307be32e212fac63c7a506f40184e0f52e"
-      },
-      "verification": {
-        "verified": false,
-        "reason": "unsigned",
-        "payload": null,
-        "signature": null
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c1adae92e056679a24d0849d46a9909e5f3cbf93",
-          "sha": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
-          "html_url": "https://github.com/bitcoin/bips/commit/c1adae92e056679a24d0849d46a9909e5f3cbf93"
-        }
-      ],
-      "message": "bip360: fail if the last bit of c[0] is 0\n\nThe control byte's last bit is masked off for the leaf version, so\nneither the tapleaf hash nor the signature message commits to it. The\ntext says it must be 1 but gives no failure condition, unlike the\nlength rule above it, and without one anyone relaying a spend can flip\nthe bit and change its wtxid. BIP 341 fails on the same bit for P2TR,\nwhere it carries the parity of Q.\n\nThe list of changes from BIP 341 now names the bit too.\np2mr_spend_control_byte_low_bit_zero in p2mr_spending.json already\nexpects failure. mossein raised this in bitcoin/bips#2232 and jonatack\nagreed there.",
-      "committer": {
-        "name": "jeanpablojp",
-        "email": "me@jeanpablo.jp",
-        "date": "2026-12-09T19:54:20Z"
-      },
-      "author": {
-        "name": "jeanpablojp",
-        "email": "me@jeanpablo.jp",
-        "date": "2026-12-03T19:44:55Z"
-      },
-      "sha": "ac96df3c989c13ffeec9ed4c47f7f54aa3ef6c2e"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKDkwNjJlNDU1OTRiYzAzMWY3MGE2NmI5MGFlNWE3MzNhMmU4MjRmNDI",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/9062e45594bc031f70a66b90ae5a733a2e824f42",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/9062e45594bc031f70a66b90ae5a733a2e824f42",
-      "tree": {
-        "sha": "c2cbb8b81b5cb5010b75e718bf694fbbcf206ac2",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/c2cbb8b81b5cb5010b75e718bf694fbbcf206ac2"
-      },
-      "verification": {
-        "verified": false,
-        "reason": "unsigned",
-        "payload": null,
-        "signature": null
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/ac96df3c989c13ffeec9ed4c47f7f54aa3ef6c2e",
-          "sha": "ac96df3c989c13ffeec9ed4c47f7f54aa3ef6c2e",
-          "html_url": "https://github.com/bitcoin/bips/commit/ac96df3c989c13ffeec9ed4c47f7f54aa3ef6c2e"
-        }
-      ],
-      "message": "bip360: point to the spend-path test vectors\n\np2mr_spending.json was added next to p2mr_construction.json in\nbitcoin/bips#2232, but Test Vectors and Reference Code still names only\nthe construction file.",
-      "committer": {
-        "name": "jeanpablojp",
-        "email": "me@jeanpablo.jp",
-        "date": "2026-12-09T19:54:28Z"
-      },
-      "author": {
-        "name": "jeanpablojp",
-        "email": "me@jeanpablo.jp",
-        "date": "2026-12-03T19:44:55Z"
-      },
-      "sha": "9062e45594bc031f70a66b90ae5a733a2e824f42"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKDRkNTY0Njk3NjFmNmE1ODgxMDZiNDA3ZjFkNmI2ODk1NWY5OTBhN2I",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/4d56469761f6a588106b407f1d6b68955f990a7b",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/4d56469761f6a588106b407f1d6b68955f990a7b",
-      "tree": {
-        "sha": "ab39298d4ac848526d1a44e989c2160688b270a2",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/ab39298d4ac848526d1a44e989c2160688b270a2"
-      },
-      "verification": {
-        "verified": false,
-        "reason": "unsigned",
-        "payload": null,
-        "signature": null
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/9062e45594bc031f70a66b90ae5a733a2e824f42",
-          "sha": "9062e45594bc031f70a66b90ae5a733a2e824f42",
-          "html_url": "https://github.com/bitcoin/bips/commit/9062e45594bc031f70a66b90ae5a733a2e824f42"
-        }
-      ],
-      "message": "bip360: note the nesting depth of the spend-path vectors\n\nThe depth-128 scriptTree in p2mr_spending.json puts the file at a JSON\nnesting depth of 135, past serde_json's default limit of 128. The\ntop-level comment now says so, as jonatack suggested in\nbitcoin/bips#2232. It also says that the prevout txids are in internal\nbyte order, which until now only the commit message of #2232 said.",
-      "committer": {
-        "name": "jeanpablojp",
-        "email": "me@jeanpablo.jp",
-        "date": "2026-12-09T19:54:36Z"
-      },
-      "author": {
-        "name": "jeanpablojp",
-        "email": "me@jeanpablo.jp",
-        "date": "2026-12-03T21:34:44Z"
-      },
-      "sha": "4d56469761f6a588106b407f1d6b68955f990a7b"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKGE5MWM3MDgxOGVkYjZlNTk0NjNjMTU0NmIzYzU1ZDM1YjJmZTJkZmI",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/a91c70818edb6e59463c1546b3c55d35b2fe2dfb",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/a91c70818edb6e59463c1546b3c55d35b2fe2dfb",
-      "tree": {
-        "sha": "634dce824dd17835fcb06ccd0829eebbcef62c87",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/634dce824dd17835fcb06ccd0829eebbcef62c87"
-      },
-      "verification": {
-        "verified": false,
-        "reason": "unsigned",
-        "payload": null,
-        "signature": null
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/4d56469761f6a588106b407f1d6b68955f990a7b",
-          "sha": "4d56469761f6a588106b407f1d6b68955f990a7b",
-          "html_url": "https://github.com/bitcoin/bips/commit/4d56469761f6a588106b407f1d6b68955f990a7b"
-        }
-      ],
-      "message": "bip360: cover an explicit 0x00 hash type and a depth-0 annex\n\np2mr_spend_explicit_default_hash_type signs correctly for\nSIGHASH_DEFAULT but appends 0x00, which BIP 341 rejects in a 65-byte\nsignature. A fourth transaction spends a depth-0 tree with an annex,\nthree witness elements, so the annex has to come off before the\ncontrol block is read. The tree's only leaf has the unknown version\n0xfa, which keeps the spend valid without a signature now that a\ndepth-0 leaf runs its script. Both were among the follow-ups jonatack\nlisted in bitcoin/bips#2232. The top-level comment now also says that\nannex is null unless the input carries one.",
-      "committer": {
-        "name": "jeanpablojp",
-        "email": "me@jeanpablo.jp",
-        "date": "2026-12-09T19:54:51Z"
-      },
-      "author": {
-        "name": "jeanpablojp",
-        "email": "me@jeanpablo.jp",
-        "date": "2026-12-03T21:34:44Z"
-      },
-      "sha": "a91c70818edb6e59463c1546b3c55d35b2fe2dfb"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKGIxMWQ0NmJmMTVjYTA4ZjE2YjhlOTFkZDFhZDlhNTIyZGZlZjE2NTI",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/b11d46bf15ca08f16b8e91dd1ad9a522dfef1652",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/b11d46bf15ca08f16b8e91dd1ad9a522dfef1652",
-      "tree": {
-        "sha": "d4d0849033b7aeeb7cd7c7e6fbbec3e4d35135e6",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/d4d0849033b7aeeb7cd7c7e6fbbec3e4d35135e6"
-      },
-      "verification": {
-        "verified": false,
-        "reason": "unsigned",
-        "payload": null,
-        "signature": null
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/a91c70818edb6e59463c1546b3c55d35b2fe2dfb",
-          "sha": "a91c70818edb6e59463c1546b3c55d35b2fe2dfb",
-          "html_url": "https://github.com/bitcoin/bips/commit/a91c70818edb6e59463c1546b3c55d35b2fe2dfb"
-        }
-      ],
-      "message": "bip360: cover SIGHASH_SINGLE without a matching output\n\nBIP 341 fails a SIGHASH_SINGLE signature when the input has no output\nat its index, and no vector covered it. Two invalid cases sign input 1\nof a two-input, one-output transaction, one with SIGHASH_SINGLE and one\nwith SIGHASH_SINGLE|ANYONECANPAY. The signature is over the message\nBitcoin Core's TaprootSignatureMsg builds, with 32 zero bytes where the\nmissing output goes, so an implementation that does the same instead of\nfailing accepts the spend. The ANYONECANPAY case also catches an\nimplementation that skips the check under ANYONECANPAY. jonatack listed\nthe case in bitcoin/bips#2232.\n\nThese are the first invalid cases with more than one input. They give\ntxinIndex and utxosSpent, as the valid groups do, and the top-level\ncomment says so.",
-      "committer": {
-        "name": "jeanpablojp",
-        "email": "me@jeanpablo.jp",
-        "date": "2026-12-09T20:18:09Z"
-      },
-      "author": {
-        "name": "jeanpablojp",
-        "email": "me@jeanpablo.jp",
-        "date": "2026-12-09T20:18:09Z"
-      },
-      "sha": "b11d46bf15ca08f16b8e91dd1ad9a522dfef1652"
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKGE1ZWZkY2M4YzJhNGZkZDNkNDZkOTZlNjMzMWRhODFjM2M4ZTk2ODQ",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/a5efdcc8c2a4fdd3d46d96e6331da81c3c8e9684",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/a5efdcc8c2a4fdd3d46d96e6331da81c3c8e9684",
-      "tree": {
-        "sha": "a9f2a9da7fc4e2bb95b5c2804b254bd7c5fb5b9b",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/a9f2a9da7fc4e2bb95b5c2804b254bd7c5fb5b9b"
-      },
-      "verification": {
-        "verified": false,
-        "reason": "unsigned",
-        "payload": null,
-        "signature": null
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/b11d46bf15ca08f16b8e91dd1ad9a522dfef1652",
-          "sha": "b11d46bf15ca08f16b8e91dd1ad9a522dfef1652",
-          "html_url": "https://github.com/bitcoin/bips/commit/b11d46bf15ca08f16b8e91dd1ad9a522dfef1652"
-        }
-      ],
-      "message": "bip360: add the 0.13.1 changelog entry\n\nRecord the new failure condition on the last bit of c[0] and the\nspend-path test vectors, which went in with bitcoin/bips#2232 without an\nentry, and move the Version header to 0.13.1.",
-      "committer": {
-        "name": "jeanpablojp",
-        "email": "me@jeanpablo.jp",
-        "date": "2026-12-09T20:18:09Z"
-      },
-      "author": {
-        "name": "jeanpablojp",
-        "email": "me@jeanpablo.jp",
-        "date": "2026-12-03T20:10:34Z"
-      },
-      "sha": "a5efdcc8c2a4fdd3d46d96e6331da81c3c8e9684"
-    },
-    {
       "event": "head_ref_force_pushed",
       "id": 38809647736,
       "node_id": "HRFPE_lADOAN28mc8AAAABk_8q8c8AAAAJCTw6eA",
@@ -1851,6 +1611,317 @@
         "name": "PR Author action required",
         "color": "e99695"
       }
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDNkNzkzZTVkMzQ4NjYyZWRiOTI0MGQyZWIyZjFlNjM0ZGRlZGZhMTI",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/3d793e5d348662edb9240d2eb2f1e634ddedfa12",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/3d793e5d348662edb9240d2eb2f1e634ddedfa12",
+      "tree": {
+        "sha": "f7943d867ee784d9b1619cd343387041f4c17b81",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/f7943d867ee784d9b1619cd343387041f4c17b81"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/0920e60638546bbb982dd5f2b7ad21a9f4617ea6",
+          "sha": "0920e60638546bbb982dd5f2b7ad21a9f4617ea6",
+          "html_url": "https://github.com/bitcoin/bips/commit/0920e60638546bbb982dd5f2b7ad21a9f4617ea6"
+        }
+      ],
+      "message": "bip360: fail if the lowest bit of c[0] is 0\n\nThe control byte's lowest bit is masked off for the leaf version, so\nneither the tapleaf hash nor the signature message commits to it. The\ntext says it must be 1 but gives no failure condition, unlike the\nlength rule above it, and without one anyone relaying a spend can flip\nthe bit and change its wtxid. BIP 341 fails on the same bit for P2TR,\nwhere it carries the parity of Q.\n\nThe footnote now gives that reason. It also says why a 0 fails instead\nof succeeding as an upgrade hook, which would let anyone who knew a\nleaf script and its Merkle path spend the output. The text says\n\"lowest bit\" and no longer calls the bit unused. cryptoquick asked for\nboth in bitcoin/bips#2382.\n\nThe list of changes from BIP 341 now names the bit too.\np2mr_spend_control_byte_low_bit_zero in p2mr_spending.json already\nexpects failure, and its comment now cites the failure step instead of\nthe old wording. mossein raised this in bitcoin/bips#2232 and jonatack\nagreed there.",
+      "committer": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-18T21:28:19Z"
+      },
+      "author": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-03T19:44:55Z"
+      },
+      "sha": "3d793e5d348662edb9240d2eb2f1e634ddedfa12"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKGY1MTMwZGRkNmEyZTRkNWI0OTU5Y2UxZjUzNzVjOTc4MDYyZGI1MDM",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/f5130ddd6a2e4d5b4959ce1f5375c978062db503",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/f5130ddd6a2e4d5b4959ce1f5375c978062db503",
+      "tree": {
+        "sha": "0f5174f224fa33754542793797d1bfc97e298bb5",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/0f5174f224fa33754542793797d1bfc97e298bb5"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/3d793e5d348662edb9240d2eb2f1e634ddedfa12",
+          "sha": "3d793e5d348662edb9240d2eb2f1e634ddedfa12",
+          "html_url": "https://github.com/bitcoin/bips/commit/3d793e5d348662edb9240d2eb2f1e634ddedfa12"
+        }
+      ],
+      "message": "bip360: point to the spend-path test vectors\n\np2mr_spending.json was added next to p2mr_construction.json in\nbitcoin/bips#2232, but Test Vectors and Reference Code still names only\nthe construction file.",
+      "committer": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-18T21:28:19Z"
+      },
+      "author": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-03T19:44:55Z"
+      },
+      "sha": "f5130ddd6a2e4d5b4959ce1f5375c978062db503"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKGMwNjAxZTQ5ODY1Njg3ZGRmNWU3NjBhYzU1MmIwZDBhZWFkNTIyMmM",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c0601e49865687ddf5e760ac552b0d0aead5222c",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/c0601e49865687ddf5e760ac552b0d0aead5222c",
+      "tree": {
+        "sha": "ba9a1a8cc81ac655f1233778c8bc4d49b7eb785a",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/ba9a1a8cc81ac655f1233778c8bc4d49b7eb785a"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/f5130ddd6a2e4d5b4959ce1f5375c978062db503",
+          "sha": "f5130ddd6a2e4d5b4959ce1f5375c978062db503",
+          "html_url": "https://github.com/bitcoin/bips/commit/f5130ddd6a2e4d5b4959ce1f5375c978062db503"
+        }
+      ],
+      "message": "bip360: note the nesting depth of the spend-path vectors\n\nThe depth-128 scriptTree in p2mr_spending.json puts the file at a JSON\nnesting depth of 135, past serde_json's default limit of 128. The\ntop-level comment now says so, as jonatack suggested in\nbitcoin/bips#2232. It also says that the prevout txids are in internal\nbyte order, which until now only the commit message of #2232 said.",
+      "committer": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-18T21:28:19Z"
+      },
+      "author": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-03T21:34:44Z"
+      },
+      "sha": "c0601e49865687ddf5e760ac552b0d0aead5222c"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKGZlMDJjMTNkMGVjMzRjNDQzMmY1MGEwYjAxNzM3YzkzM2E1MTM0YzU",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/fe02c13d0ec34c4432f50a0b01737c933a5134c5",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/fe02c13d0ec34c4432f50a0b01737c933a5134c5",
+      "tree": {
+        "sha": "cb50ffbbdb2bfab5bd7c35c27c2c5b6b4907357f",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/cb50ffbbdb2bfab5bd7c35c27c2c5b6b4907357f"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c0601e49865687ddf5e760ac552b0d0aead5222c",
+          "sha": "c0601e49865687ddf5e760ac552b0d0aead5222c",
+          "html_url": "https://github.com/bitcoin/bips/commit/c0601e49865687ddf5e760ac552b0d0aead5222c"
+        }
+      ],
+      "message": "bip360: cover an explicit 0x00 hash type and a depth-0 annex\n\np2mr_spend_explicit_default_hash_type signs correctly for\nSIGHASH_DEFAULT but appends 0x00, which BIP 341 rejects in a 65-byte\nsignature. A fourth transaction spends a depth-0 tree with an annex,\nthree witness elements, so the annex has to come off before the\ncontrol block is read. The tree's only leaf has the unknown version\n0xfa, which keeps the spend valid without a signature now that a\ndepth-0 leaf runs its script. Both were among the follow-ups jonatack\nlisted in bitcoin/bips#2232. The top-level comment now also says that\nannex is null unless the input carries one.",
+      "committer": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-18T21:28:19Z"
+      },
+      "author": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-03T21:34:44Z"
+      },
+      "sha": "fe02c13d0ec34c4432f50a0b01737c933a5134c5"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDJkNjAwZWFlYWQ0MTg2OTM4NmVkYTg2NjNhYWU0YzFiZDZjZDk5ZDI",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/2d600eaead41869386eda8663aae4c1bd6cd99d2",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/2d600eaead41869386eda8663aae4c1bd6cd99d2",
+      "tree": {
+        "sha": "136fd0affde57787eac02dfe62d0158cf4d37a4e",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/136fd0affde57787eac02dfe62d0158cf4d37a4e"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/fe02c13d0ec34c4432f50a0b01737c933a5134c5",
+          "sha": "fe02c13d0ec34c4432f50a0b01737c933a5134c5",
+          "html_url": "https://github.com/bitcoin/bips/commit/fe02c13d0ec34c4432f50a0b01737c933a5134c5"
+        }
+      ],
+      "message": "bip360: give txinIndex and utxosSpent in every invalid spend vector\n\nAn invalid case named the one output it spends with utxoSpent, which\ncannot describe a transaction with more than one input. Every invalid\ncase now gives txinIndex and utxosSpent, as the valid groups do, and\nthe file's version goes from 1 to 2. The transactions and the expected\nerrors are unchanged, and the top-level comment says what version 2\nchanged. cryptoquick asked for this in bitcoin/bips#2382.",
+      "committer": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-18T21:28:19Z"
+      },
+      "author": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-18T12:03:18Z"
+      },
+      "sha": "2d600eaead41869386eda8663aae4c1bd6cd99d2"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKGMxMGIxNzRjZDY4Yzk0MzdiMDQxNDdjNDJjNTVhMDhlMzZlZTc0MjI",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c10b174cd68c9437b04147c42c55a08e36ee7422",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/c10b174cd68c9437b04147c42c55a08e36ee7422",
+      "tree": {
+        "sha": "a07544d412dd35d3fc22ca141dcf9208a2b900c2",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/a07544d412dd35d3fc22ca141dcf9208a2b900c2"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/2d600eaead41869386eda8663aae4c1bd6cd99d2",
+          "sha": "2d600eaead41869386eda8663aae4c1bd6cd99d2",
+          "html_url": "https://github.com/bitcoin/bips/commit/2d600eaead41869386eda8663aae4c1bd6cd99d2"
+        }
+      ],
+      "message": "bip360: cover SIGHASH_SINGLE without a matching output\n\nBIP 341 fails a SIGHASH_SINGLE signature when the input has no output\nat its index, and no vector covered it. Two invalid cases sign input 1\nof a two-input, one-output transaction, one with SIGHASH_SINGLE and one\nwith SIGHASH_SINGLE|ANYONECANPAY. The signature is over the message\nBitcoin Core's TaprootSignatureMsg builds, with 32 zero bytes where the\nmissing output goes, so an implementation that does the same instead of\nfailing accepts the spend. The ANYONECANPAY case also catches an\nimplementation that skips the check under ANYONECANPAY. jonatack listed\nthe case in bitcoin/bips#2232.\n\nThese are the first invalid cases with more than one input.",
+      "committer": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-18T21:28:19Z"
+      },
+      "author": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-18T12:03:18Z"
+      },
+      "sha": "c10b174cd68c9437b04147c42c55a08e36ee7422"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDViOWI3ZTNkNzIxYmRhYjA1MjQ0ZGE2ZDU2NTU5ZDA1YTJmNWY0YTM",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/5b9b7e3d721bdab05244da6d56559d05a2f5f4a3",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/5b9b7e3d721bdab05244da6d56559d05a2f5f4a3",
+      "tree": {
+        "sha": "aca956d027d54026c7d2e5f7754ae06b18fb20f2",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/aca956d027d54026c7d2e5f7754ae06b18fb20f2"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c10b174cd68c9437b04147c42c55a08e36ee7422",
+          "sha": "c10b174cd68c9437b04147c42c55a08e36ee7422",
+          "html_url": "https://github.com/bitcoin/bips/commit/c10b174cd68c9437b04147c42c55a08e36ee7422"
+        }
+      ],
+      "message": "bip360: add the 0.13.1 changelog entry\n\nRecord that c[0] & 1 = 0 fails validation, the link to the spending\ntest vectors, the new cases and version 2 of the vector file, and move\nthe Version header to 0.13.1. The vector file itself went in with\nbitcoin/bips#2232 without an entry.",
+      "committer": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-18T21:28:19Z"
+      },
+      "author": {
+        "name": "jeanpablojp",
+        "email": "me@jeanpablo.jp",
+        "date": "2026-12-18T12:03:54Z"
+      },
+      "sha": "5b9b7e3d721bdab05244da6d56559d05a2f5f4a3"
+    },
+    {
+      "event": "head_ref_force_pushed",
+      "id": 39901838675,
+      "node_id": "HRFPE_lADOAN28mc8AAAABk_8q8c8AAAAJSlW9Uw",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/39901838675",
+      "actor": {
+        "login": "jeanpablojp",
+        "id": 8968629,
+        "node_id": "MDQ6VXNlcjg5Njg2Mjk=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/8968629?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jeanpablojp",
+        "html_url": "https://github.com/jeanpablojp",
+        "followers_url": "https://api.github.com/users/jeanpablojp/followers",
+        "following_url": "https://api.github.com/users/jeanpablojp/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jeanpablojp/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jeanpablojp/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jeanpablojp/subscriptions",
+        "organizations_url": "https://api.github.com/users/jeanpablojp/orgs",
+        "repos_url": "https://api.github.com/users/jeanpablojp/repos",
+        "events_url": "https://api.github.com/users/jeanpablojp/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jeanpablojp/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": "5b9b7e3d721bdab05244da6d56559d05a2f5f4a3",
+      "commit_url": "https://api.github.com/repos/jeanpablojp/bips/commits/5b9b7e3d721bdab05244da6d56559d05a2f5f4a3",
+      "created_at": "2026-12-18T21:59:19Z"
     }
   ],
   "comments": [
