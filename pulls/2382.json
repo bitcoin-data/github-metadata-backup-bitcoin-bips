@@ -53,36 +53,13 @@
       }
     ],
     "created_at": "2026-12-03T20:38:50Z",
-    "updated_at": "2026-12-18T04:34:58Z",
+    "updated_at": "2026-12-18T10:24:30Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
     "merge_commit_sha": "266a40db7ded0cce60402d1a2d133656566ff836",
     "assignees": [],
-    "requested_reviewers": [
-      {
-        "login": "cryptoquick",
-        "id": 285690,
-        "node_id": "MDQ6VXNlcjI4NTY5MA==",
-        "avatar_url": "https://avatars.githubusercontent.com/u/285690?v=4",
-        "gravatar_id": "",
-        "url": "https://api.github.com/users/cryptoquick",
-        "html_url": "https://github.com/cryptoquick",
-        "followers_url": "https://api.github.com/users/cryptoquick/followers",
-        "following_url": "https://api.github.com/users/cryptoquick/following%7B/other_user%7D",
-        "gists_url": "https://api.github.com/users/cryptoquick/gists%7B/gist_id%7D",
-        "starred_url": "https://api.github.com/users/cryptoquick/starred%7B/owner%7D%7B/repo%7D",
-        "subscriptions_url": "https://api.github.com/users/cryptoquick/subscriptions",
-        "organizations_url": "https://api.github.com/users/cryptoquick/orgs",
-        "repos_url": "https://api.github.com/users/cryptoquick/repos",
-        "events_url": "https://api.github.com/users/cryptoquick/events%7B/privacy%7D",
-        "received_events_url": "https://api.github.com/users/cryptoquick/received_events",
-        "type": "User",
-        "site_admin": false,
-        "name": null,
-        "patch_url": null
-      }
-    ],
+    "requested_reviewers": [],
     "requested_teams": [],
     "rebaseable": true,
     "head": {
@@ -324,7 +301,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-17T00:07:46Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-18T04:09:38Z",
+        "updated_at": "2026-12-18T10:31:08Z",
         "allow_forking": true
       }
     },
@@ -1791,6 +1768,45 @@
       },
       "html_url": "https://github.com/bitcoin/bips/pull/2382#issuecomment-7830291996",
       "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2382"
+    },
+    {
+      "event": "reviewed",
+      "id": 6408735025,
+      "node_id": "PRR_kwDOAN28mc8AAAABff2JMQ",
+      "url": null,
+      "actor": null,
+      "commit_id": "a5efdcc8c2a4fdd3d46d96e6331da81c3c8e9684",
+      "commit_url": null,
+      "created_at": null,
+      "updated_at": "2026-12-18T10:24:30Z",
+      "author_association": "CONTRIBUTOR",
+      "body": "Thanks for putting this together. The vectors check out and making `c[0] & 1 = 0` an explicit consensus failure is the correct approach. A few things I'd like to tighten up before this is merged:\n\n1. Put the `c[0] & 1` rationale in the BIP itself. Right now the wtxid malleability reason is only in the PR description, while the footnote only mentions catching faulty parsers. Because bit 0 isn't committed by `TapLeaf` or the sighash, leaving it unconstrained lets any relayer or miner malleate the wtxid, and making `0` an unconditional success hook would be a theft vector. Failing validation permanently burns bit 0 for witness v2, which is fine since we have the unused even leaf versions. That rationale belongs in the footnote.\n2. Tighten the prose around `c[0]`. Say \"lowest bit of `c[0]`\" to match BIP 341 instead of \"last bit\", and drop \"unused\" since consensus requires it to be `1`.\n3. Update the JSON schema version. The two new `SIGHASH_SINGLE` invalid cases add `txinIndex` and `utxosSpent` alongside the existing `utxoSpent` format, while `\"version\"` stays `1`. Consumers parsing invalid cases against `utxoSpent` (like `rust-bitcoin`'s P2MR tests) break on refresh. Please either bump `\"version\"` to `2` or normalize all invalid cases to `txinIndex` and `utxosSpent`.\n4. Fix the changelog wording and date. `p2mr_spending.json` landed in #2232, so \"Add spend path test vectors\" is slightly misleading. Something like \"Clarify that `c[0] & 1 = 0` fails validation; link spending test vectors and add cases for explicit `0x00` hash type, depth 0 annex, and `SIGHASH_SINGLE` without a matching output\" is more accurate and frames `0.13.1` clearly as a clarification of the existing rule. Also please update the `2026-12-09` date.\n\nOnce those are updated, let me know.",
+      "user": {
+        "login": "cryptoquick",
+        "id": 285690,
+        "node_id": "MDQ6VXNlcjI4NTY5MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/285690?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cryptoquick",
+        "html_url": "https://github.com/cryptoquick",
+        "followers_url": "https://api.github.com/users/cryptoquick/followers",
+        "following_url": "https://api.github.com/users/cryptoquick/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/cryptoquick/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/cryptoquick/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/cryptoquick/subscriptions",
+        "organizations_url": "https://api.github.com/users/cryptoquick/orgs",
+        "repos_url": "https://api.github.com/users/cryptoquick/repos",
+        "events_url": "https://api.github.com/users/cryptoquick/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/cryptoquick/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2382#pullrequestreview-6408735025",
+      "submitted_at": "2026-12-18T10:24:30Z",
+      "state": "COMMENTED",
+      "pull_request_url": "https://api.github.com/repos/bitcoin/bips/pulls/2382"
     }
   ],
   "comments": [
