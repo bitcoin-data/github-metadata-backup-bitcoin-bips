@@ -52,7 +52,7 @@
       }
     ],
     "created_at": "2026-12-10T18:16:33Z",
-    "updated_at": "2026-12-17T23:40:43Z",
+    "updated_at": "2026-12-18T05:35:42Z",
     "mergeable": true,
     "mergeable_state": "blocked",
     "merged": false,
@@ -306,8 +306,8 @@
         "homepage": "",
         "language": "Wikitext",
         "forks_count": 6098,
-        "stargazers_count": 11171,
-        "watchers_count": 11171,
+        "stargazers_count": 11170,
+        "watchers_count": 11170,
         "size": 21869,
         "default_branch": "master",
         "open_issues_count": 84,
@@ -323,7 +323,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-17T00:07:46Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-17T21:39:56Z",
+        "updated_at": "2026-12-18T04:09:38Z",
         "allow_forking": true
       }
     },
@@ -339,7 +339,7 @@
     "changed_files": 13,
     "commits": 9,
     "review_comments": 24,
-    "comments": 45
+    "comments": 46
   },
   "events": [
     {
@@ -7168,6 +7168,64 @@
         "patch_url": null
       },
       "html_url": "https://github.com/bitcoin/bips/pull/2407#issuecomment-7824445630",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2407"
+    },
+    {
+      "event": "commented",
+      "id": 7831399110,
+      "node_id": "IC_kwDOAN28mc8AAAAB0smqxg",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7831399110",
+      "actor": {
+        "login": "00xJS",
+        "id": 56056764,
+        "node_id": "MDQ6VXNlcjU2MDU2NzY0",
+        "avatar_url": "https://avatars.githubusercontent.com/u/56056764?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/00xJS",
+        "html_url": "https://github.com/00xJS",
+        "followers_url": "https://api.github.com/users/00xJS/followers",
+        "following_url": "https://api.github.com/users/00xJS/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/00xJS/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/00xJS/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/00xJS/subscriptions",
+        "organizations_url": "https://api.github.com/users/00xJS/orgs",
+        "repos_url": "https://api.github.com/users/00xJS/repos",
+        "events_url": "https://api.github.com/users/00xJS/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/00xJS/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-18T05:35:42Z",
+      "updated_at": "2026-12-18T05:35:42Z",
+      "author_association": "NONE",
+      "body": "Reviewed `bip-0363.md` and `bip-0363/docs/state.md` at 0e04c857ad30c1fd26f7875e1981f64cf35f0c91. One concrete issue in the state guide, in the same family as the one-byte counter fix in SHRINCS/shrincs-bip#190.\n\n**`state.md` L187: four stateful signatures do not fit in two bits of state**\n\n> For example, if a wallet imposes an artificial limit of 4 stateful signatures per keypair, it only needs to generate 4 WOTS+C leaves per key, and only needs to store 2 bits of state per key.\n\nA key limited to 4 stateful signatures has five states to tell apart: 0, 1, 2 or 3 signatures issued, and exhausted. Two bits hold four. A wallet that follows the example literally has no value left to record exhaustion after the fourth signature, and a 2-bit counter that is incremented once more wraps to 0, which selects the first leaf again.\n\n\"On Managing State\" already requires that record (\"signers must record exhaustion in persistent storage _before_ signing with that counter\"), and the `why_254` footnote added in shrincs-bip#190 applies the same counting to one byte: 256 values cover 255 signatures plus the exhausted state. The two-bit example was not touched by that change and is still present on `main` (e31cdfe).\n\nEither of these would make it consistent:\n\n- \"a limit of 3 stateful signatures per keypair ... 3 WOTS+C leaves ... 2 bits of state\", or\n- keep 4 signatures and say 3 bits, or 2 bits plus a separate exhaustion record.\n\nL19 at this PR's head still has the one-byte wording without the footnote; I assume that arrives with the next sync from the staging repository.\n\n**Numbers recomputed**\n\nSeparately, I recomputed the quantitative claims in the BIP text from the parameter tables alone, without using `shrincs.py`: the signature sizes, `WOTS_C_CONSTANT_SUM`, the verification ranges (255 to 509 and 467 to 2792) and both C/B figures, the whole key generation table and the 292,351 and 133,631 figures, the comparisons against SLH-DSA-SHA2-128s and ML-DSA-44, the 2^38.81 leaf bound, the budget arithmetic in the rationale (0.66%, 35 years, 2^21 keys per second, 115 million, 266 days), and the `2**61 - 384` message cap. All 35 values match the text. The signing table I checked only for consistency with the key generation table, not from first principles. Script: stdlib Python, happy to share it as a gist if useful.\n",
+      "user": {
+        "login": "00xJS",
+        "id": 56056764,
+        "node_id": "MDQ6VXNlcjU2MDU2NzY0",
+        "avatar_url": "https://avatars.githubusercontent.com/u/56056764?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/00xJS",
+        "html_url": "https://github.com/00xJS",
+        "followers_url": "https://api.github.com/users/00xJS/followers",
+        "following_url": "https://api.github.com/users/00xJS/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/00xJS/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/00xJS/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/00xJS/subscriptions",
+        "organizations_url": "https://api.github.com/users/00xJS/orgs",
+        "repos_url": "https://api.github.com/users/00xJS/repos",
+        "events_url": "https://api.github.com/users/00xJS/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/00xJS/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2407#issuecomment-7831399110",
       "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2407"
     }
   ],
