@@ -43,6 +43,15 @@
     "body": "Follow-ups to #2232, one commit each.\n\n- Fail if the last bit of `c[0]` is 0. Neither the tapleaf hash nor the signature message commits to that bit, and without a failure condition anyone relaying a spend can flip it and change the wtxid. mossein raised it in #2232 and jonatack agreed. The list of changes from BIP 341 now names the bit too.\n- Point to `p2mr_spending.json` in Test Vectors and Reference Code.\n- Note in the vector file that the depth-128 `scriptTree` puts it at a JSON nesting depth of 135, past serde_json's default limit of 128.\n- Add a vector with a 65-byte signature ending in 0x00, whose first 64 bytes are a valid SIGHASH_DEFAULT signature, and one that spends a depth-0 tree with an annex, three witness elements in all. Its only leaf has the unknown version 0xfa, which keeps the spend valid without a signature.\n- Add two invalid cases for SIGHASH_SINGLE without a matching output, 0x03 and 0x83, on input 1 of a two-input, one-output transaction. They're the first invalid cases with more than one input, so they give `txinIndex` and `utxosSpent`, as the valid groups do.\n- Add the 0.13.1 changelog entry and bump the Version header.\n\nThe vectors come from the same generator as before, now on the [p2mr-spend-vectors-followup](https://github.com/jeanpablojp/bitcoin/tree/p2mr-spend-vectors-followup) branch of my Core fork, where `src/test/p2mr_vector_tests.cpp` runs every case through `VerifyScript`. For each new vector I took the rule it covers out of Core, and only the vectors for that rule changed result.\n\n#2396 runs `p2mr_spending.json` from `p2mr.py`.",
     "labels": [
       {
+        "id": 6924377447,
+        "node_id": "LA_kwDOAN28mc8AAAABnLmdZw",
+        "url": "https://api.github.com/repos/bitcoin/bips/labels/PR%20Author%20action%20required",
+        "name": "PR Author action required",
+        "description": "Needs updates, has unaddressed review comments, or is otherwise waiting for PR author",
+        "color": "e99695",
+        "default": false
+      },
+      {
         "id": 10999942923,
         "node_id": "LA_kwDOAN28mc8AAAACj6XPCw",
         "url": "https://api.github.com/repos/bitcoin/bips/labels/Fixups",
@@ -53,11 +62,11 @@
       }
     ],
     "created_at": "2026-12-03T20:38:50Z",
-    "updated_at": "2026-12-18T10:24:30Z",
+    "updated_at": "2026-12-18T15:55:45Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
-    "merge_commit_sha": "266a40db7ded0cce60402d1a2d133656566ff836",
+    "merge_commit_sha": "4e67a87e1bfc309c83511df021150a61118c3e3b",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -284,11 +293,11 @@
         "homepage": "",
         "language": "Wikitext",
         "forks_count": 6098,
-        "stargazers_count": 11170,
-        "watchers_count": 11170,
+        "stargazers_count": 11171,
+        "watchers_count": 11171,
         "size": 21869,
         "default_branch": "master",
-        "open_issues_count": 84,
+        "open_issues_count": 81,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -299,9 +308,9 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-17T00:07:46Z",
+        "pushed_at": "2026-12-18T15:54:20Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-18T10:31:08Z",
+        "updated_at": "2026-12-18T11:56:07Z",
         "allow_forking": true
       }
     },
@@ -1807,6 +1816,41 @@
       "submitted_at": "2026-12-18T10:24:30Z",
       "state": "COMMENTED",
       "pull_request_url": "https://api.github.com/repos/bitcoin/bips/pulls/2382"
+    },
+    {
+      "event": "labeled",
+      "id": 39868147761,
+      "node_id": "LE_lADOAN28mc8AAAABk_8q8c8AAAAJSFOoMQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/39868147761",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-18T15:55:45Z",
+      "label": {
+        "name": "PR Author action required",
+        "color": "e99695"
+      }
     }
   ],
   "comments": [

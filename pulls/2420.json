@@ -43,6 +43,15 @@
     "body": "BIP-360 \"Script Validation\" sets no minimum size for the leaf script *s*: *k0 = hash_TapLeaf(v || compact_size(size of s) || s)* is defined for an empty *s*, as in BIP 341. The Python reference implementation, however, raises `ValueError(\"tapleaf_hash: script is required\")` for an empty script, so `compute_merkle_root` and `compute_control_block` refuse any tree that contains one. Construction and validation therefore disagree on which trees exist.\n\nWe found this while running an independent conformance check of BIP-360 v0.13.0 (`c1adae92`): a validator written from the specification text accepts all spending vectors and agrees with the reference on every leaf it can build, but in a differential run over 300 random script trees the reference refused 171 of them for this reason alone. A spend of an empty-leaf P2MR output with witness `[0x01, <empty script>, <control block>]` validates under the specification ([test](https://github.com/fboiero/MIESC/blob/cce6674/bitcoin-pq/tests/test_p2mr.py), [validator and results](https://github.com/fboiero/MIESC/tree/cce6674/bitcoin-pq)).\n\n**Change.** `tapleaf_hash` now rejects only a missing script (`None`), and a structure test builds a tree with an empty leaf and checks that its control block commits to the root. All existing construction vectors still pass (9/9 and 7/7), and the structure tests pass (4/4).\n\n**Alternative, if the authors prefer.** Keep refusing empty scripts in the reference code and add a note to the BIP that wallets must never create them, since an empty leaf is spendable by anyone who knows the tree. Happy to switch the PR to that.\n\nThis is not a consensus issue (the same holds for P2TR); it is about the reference code matching the rules it illustrates.",
     "labels": [
       {
+        "id": 6924377447,
+        "node_id": "LA_kwDOAN28mc8AAAABnLmdZw",
+        "url": "https://api.github.com/repos/bitcoin/bips/labels/PR%20Author%20action%20required",
+        "name": "PR Author action required",
+        "description": "Needs updates, has unaddressed review comments, or is otherwise waiting for PR author",
+        "color": "e99695",
+        "default": false
+      },
+      {
         "id": 10999942923,
         "node_id": "LA_kwDOAN28mc8AAAACj6XPCw",
         "url": "https://api.github.com/repos/bitcoin/bips/labels/Fixups",
@@ -53,15 +62,14 @@
       }
     ],
     "created_at": "2026-12-15T01:36:54Z",
-    "updated_at": "2026-12-16T23:39:47Z",
-    "mergeable": true,
-    "mergeable_state": "clean",
+    "updated_at": "2026-12-18T15:57:00Z",
+    "mergeable": false,
+    "mergeable_state": "dirty",
     "merged": false,
-    "merge_commit_sha": "aab48621507594f5e7ca8e1b5e8d9c33724621c0",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
-    "rebaseable": true,
+    "rebaseable": false,
     "head": {
       "label": "fboiero:bip360-allow-empty-leaf-script",
       "ref": "bip360-allow-empty-leaf-script",
@@ -283,12 +291,12 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6097,
-        "stargazers_count": 11168,
-        "watchers_count": 11168,
-        "size": 21857,
+        "forks_count": 6098,
+        "stargazers_count": 11171,
+        "watchers_count": 11171,
+        "size": 21869,
         "default_branch": "master",
-        "open_issues_count": 89,
+        "open_issues_count": 81,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -299,9 +307,9 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-16T20:48:12Z",
+        "pushed_at": "2026-12-18T15:54:20Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-16T22:01:41Z",
+        "updated_at": "2026-12-18T11:56:07Z",
         "allow_forking": true
       }
     },
@@ -769,6 +777,41 @@
       "submitted_at": "2026-12-16T23:39:47Z",
       "state": "COMMENTED",
       "pull_request_url": "https://api.github.com/repos/bitcoin/bips/pulls/2420"
+    },
+    {
+      "event": "labeled",
+      "id": 39868274555,
+      "node_id": "LE_lADOAN28mc8AAAABoisXX88AAAAJSFWXew",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/39868274555",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-18T15:57:00Z",
+      "label": {
+        "name": "PR Author action required",
+        "color": "e99695"
+      }
     }
   ],
   "comments": [
