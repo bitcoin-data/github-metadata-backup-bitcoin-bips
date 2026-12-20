@@ -52,7 +52,7 @@
       }
     ],
     "created_at": "2026-12-10T18:16:33Z",
-    "updated_at": "2026-12-18T21:21:48Z",
+    "updated_at": "2026-12-20T00:47:54Z",
     "mergeable": true,
     "mergeable_state": "blocked",
     "merged": false,
@@ -186,7 +186,7 @@
         "forks_count": 0,
         "stargazers_count": 2,
         "watchers_count": 2,
-        "size": 22395,
+        "size": 22346,
         "default_branch": "master",
         "open_issues_count": 1,
         "is_template": false,
@@ -305,9 +305,9 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6098,
-        "stargazers_count": 11172,
-        "watchers_count": 11172,
+        "forks_count": 6101,
+        "stargazers_count": 11175,
+        "watchers_count": 11175,
         "size": 22035,
         "default_branch": "master",
         "open_issues_count": 77,
@@ -323,7 +323,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-18T16:55:46Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-18T16:38:31Z",
+        "updated_at": "2026-12-19T15:45:20Z",
         "allow_forking": true
       }
     },
@@ -339,7 +339,7 @@
     "changed_files": 13,
     "commits": 19,
     "review_comments": 24,
-    "comments": 48
+    "comments": 49
   },
   "events": [
     {
@@ -7742,6 +7742,64 @@
         "patch_url": null
       },
       "html_url": "https://github.com/bitcoin/bips/pull/2407#issuecomment-7853702224",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2407"
+    },
+    {
+      "event": "commented",
+      "id": 7877738757,
+      "node_id": "IC_kwDOAN28mc8AAAAB1YzBBQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7877738757",
+      "actor": {
+        "login": "00xJS",
+        "id": 56056764,
+        "node_id": "MDQ6VXNlcjU2MDU2NzY0",
+        "avatar_url": "https://avatars.githubusercontent.com/u/56056764?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/00xJS",
+        "html_url": "https://github.com/00xJS",
+        "followers_url": "https://api.github.com/users/00xJS/followers",
+        "following_url": "https://api.github.com/users/00xJS/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/00xJS/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/00xJS/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/00xJS/subscriptions",
+        "organizations_url": "https://api.github.com/users/00xJS/orgs",
+        "repos_url": "https://api.github.com/users/00xJS/repos",
+        "events_url": "https://api.github.com/users/00xJS/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/00xJS/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-20T00:47:54Z",
+      "updated_at": "2026-12-20T00:47:54Z",
+      "author_association": "NONE",
+      "body": "Reviewed the ten commits pushed on Dec 18 (0e04c857..19e39029f73ff8a1b096ec67798d8d9675955406). Thanks for picking up the 2-bit example.\n\n**The main text and `state.md` now recommend different UXMSS depths**\n\n- `bip-0363.md` L2275: \"For most use cases, unless compute power is very limited, we recommend setting `depth = FXMSS_HEIGHT` for UXMSS (the maximum)\".\n- `state.md` L19 and the new `why_254` footnote (ae34dd1): UXMSS-254 for a 1-byte counter, because \"a UXMSS-255 tree would offer a 256th signature, but its exhausted state could no longer be represented in 8 bits.\"\n\nA wallet that takes the depth from the main text and the counter width from the state guide ends up with the case the footnote warns about. And since the depth byte goes into `sf_structure`, and from there into the WOTS+C PRF address and `sf_root`, the two recommendations also give different public keys for the same seed, so it seems worth having one default.\n\nA pointer from L2275 would be enough, for example: \"... we recommend setting `depth = FXMSS_HEIGHT` for UXMSS (the maximum), or `FXMSS_HEIGHT - 1` if the signer stores a one-byte state counter (see `state.md`)\". If 254 is the intended general default, then the Performance tables and the hardware wallet paragraph, which use depth 255, would want the same treatment.\n\n**\"Disabling a Signing Component\" (6a5f00f): MAY next to MUST**\n\nL2997 says a key-generation variant MAY replace `sf_root` or `sl_root`. L2991 says a secret key used for signing MUST equal the output of `shrincs_keygen`, and L3006 says the import check \"applies unchanged\". Taken together, a variant key can be created but a conforming signer may neither sign with it nor import it. If that is the intent (such keys are outside this specification entirely), saying so directly would read more clearly than MAY; otherwise L2991 needs an exception for them.\n\n**Checked, no findings**\n\n- All 59 function and class definitions embedded in `bip-0363.md` are identical to those in `impl/shrincs.py` at this head, ignoring docstrings (AST comparison, nothing executed).\n- With `node_index` now `UInt32`: BXMSS is capped at depth 32 and UXMSS indexes are 0 or 1, so no child index computed in `fxmss_node` exceeds the type.\n- None of the figures I recomputed earlier changed in these commits.\n\nNit: L707 has a doubled space in \"A  32-bit integer\".\n",
+      "user": {
+        "login": "00xJS",
+        "id": 56056764,
+        "node_id": "MDQ6VXNlcjU2MDU2NzY0",
+        "avatar_url": "https://avatars.githubusercontent.com/u/56056764?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/00xJS",
+        "html_url": "https://github.com/00xJS",
+        "followers_url": "https://api.github.com/users/00xJS/followers",
+        "following_url": "https://api.github.com/users/00xJS/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/00xJS/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/00xJS/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/00xJS/subscriptions",
+        "organizations_url": "https://api.github.com/users/00xJS/orgs",
+        "repos_url": "https://api.github.com/users/00xJS/repos",
+        "events_url": "https://api.github.com/users/00xJS/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/00xJS/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2407#issuecomment-7877738757",
       "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2407"
     }
   ],
