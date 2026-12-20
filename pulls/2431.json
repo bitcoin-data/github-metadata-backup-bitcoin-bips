@@ -41,11 +41,21 @@
       "patch_url": null
     },
     "body": "Two clarifications to `bip-0360.mediawiki`. Neither changes consensus rules, and no version or changelog changes are included; versioning remains at the authors' discretion.\n\n**Sigops budget.** Backward Compatibility says existing tapscript programs \"can be used in P2MR outputs without modification\". BIP 342 sets the tapscript sigops budget to 50 plus the serialized size of the input's witness. For the same leaf script, stack arguments, Merkle depth and annex, a P2MR witness is 32 bytes smaller than a P2TR script path witness, and 34 bytes smaller at Merkle depth 7, where the P2TR control block (257 bytes) needs a 3-byte CompactSize length and the P2MR control block (225 bytes) does not. The P2MR budget is therefore 32 or 34 units smaller. A tapscript that checks the same non-empty signature several times can be valid in a P2TR script path spend and fail the sigops budget in a P2MR spend.\n\nExample, depth 0, initial stack `[sig]` (64 bytes), leaf `<32-byte pk> OP_2DUP OP_CHECKSIGVERIFY OP_2DUP OP_CHECKSIGVERIFY OP_2DUP OP_CHECKSIGVERIFY OP_CHECKSIG` padded with `OP_NOP` to 50 bytes (4 signature checks, needs a budget of 200):\n- P2TR: witness 1 + 65 + 51 + 34 = 151 bytes, budget 201, valid.\n- P2MR: witness 1 + 65 + 51 + 2 = 119 bytes, budget 169, fails.\n\nExample at Merkle depth 7, same pattern with 8 signature checks (needs 400), 48-byte script:\n- P2TR: witness 375 bytes, budget 425, valid.\n- P2MR: witness 341 bytes, budget 391, fails.\n\nScripts that use at most one signature check per signature are not affected, since each distinct signature adds at least 65 witness bytes.\n\n**Leaf version 0x50.** BIP 341 excludes leaf version `0x50` because a control byte of `0x50` would be ambiguous with the annex. In P2MR the lowest bit of the control byte is always 1, so leaf version `0x50` is encoded as `0x51`. A footnote in Design notes this, and that BIP 341 recommends shared leaf versions across witness versions, so `0x50` remains best avoided. It is placed in Design rather than on the Script Validation leaf version line, which #2382 edits.\n",
-    "labels": [],
+    "labels": [
+      {
+        "id": 10999942923,
+        "node_id": "LA_kwDOAN28mc8AAAACj6XPCw",
+        "url": "https://api.github.com/repos/bitcoin/bips/labels/Fixups",
+        "name": "Fixups",
+        "description": "Minor fixups not worth bothering the BIP author(s) for",
+        "color": "052447",
+        "default": false
+      }
+    ],
     "created_at": "2026-12-20T02:34:34Z",
-    "updated_at": "2026-12-20T02:34:34Z",
+    "updated_at": "2026-12-20T17:57:01Z",
     "mergeable": true,
-    "mergeable_state": "unstable",
+    "mergeable_state": "clean",
     "merged": false,
     "merge_commit_sha": "cd9ba36d9f031daa4ee956fa55f48b93e1f6f52f",
     "assignees": [],
@@ -154,7 +164,7 @@
         "forks_count": 0,
         "stargazers_count": 0,
         "watchers_count": 0,
-        "size": 22035,
+        "size": 21998,
         "default_branch": "master",
         "open_issues_count": 0,
         "is_template": false,
@@ -278,7 +288,7 @@
         "watchers_count": 11175,
         "size": 22035,
         "default_branch": "master",
-        "open_issues_count": 79,
+        "open_issues_count": 81,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -306,7 +316,7 @@
     "deletions": 2,
     "changed_files": 1,
     "commits": 1,
-    "review_comments": 0,
+    "review_comments": 2,
     "comments": 0
   },
   "events": [
@@ -349,7 +359,190 @@
         "date": "2026-12-20T02:29:58Z"
       },
       "sha": "e6af86588661b20073d5c13c7549d64222475403"
+    },
+    {
+      "event": "reviewed",
+      "id": 6431618762,
+      "node_id": "PRR_kwDOAN28mc8AAAABf1q2yg",
+      "url": null,
+      "actor": null,
+      "commit_id": "e6af86588661b20073d5c13c7549d64222475403",
+      "commit_url": null,
+      "created_at": null,
+      "updated_at": "2026-12-20T17:56:07Z",
+      "author_association": "MEMBER",
+      "body": "Concept ACK, modulo suggestions below by an LLM.\n\nThe existing Backward Compatibility claim (\"can be used in P2MR outputs without modification\") is slightly too strong, and the 0x50 / 0x51 interaction is worth noting.",
+      "user": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2431#pullrequestreview-6431618762",
+      "submitted_at": "2026-12-20T17:56:06Z",
+      "state": "COMMENTED",
+      "pull_request_url": "https://api.github.com/repos/bitcoin/bips/pulls/2431"
+    },
+    {
+      "event": "labeled",
+      "id": 40037292889,
+      "node_id": "LE_lADOAN28mc8AAAABqQoOg88AAAAJUmibWQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/40037292889",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-20T17:57:01Z",
+      "label": {
+        "name": "Fixups",
+        "color": "052447"
+      }
     }
   ],
-  "comments": []
+  "comments": [
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4994230905",
+      "pull_request_review_id": 6431618762,
+      "id": 4994230905,
+      "node_id": "PRRC_kwDOAN28mc8AAAABKa3qeQ",
+      "diff_hunk": "@@ -150,7 +150,7 @@ control block = [control byte, 32*m byte Merkle path] # m is the depth of the sc\n The initial stack elements of P2MR follow the same rules as P2TR script path spends.\n That is, they place elements on the stack to be evaluated by the leaf script.\n \n-The control block is a ''1 + 32 * m'' byte array, where the first byte is the control byte and the next ''32 * m'' bytes are the Merkle path to the leaf script. The control byte is the same as the control byte in a P2TR control block, including the 7 bits which are used to specify the leaf version. The parity bit of the control byte is always 1, since P2MR does not have a key path spend. Unlike P2TR, we omit the public key from the control block as it is not needed in P2MR. We maintain support for the optional annex in the witness (see Specification section below for more details).\n+The control block is a ''1 + 32 * m'' byte array, where the first byte is the control byte and the next ''32 * m'' bytes are the Merkle path to the leaf script. The control byte is the same as the control byte in a P2TR control block, including the 7 bits which are used to specify the leaf version. The parity bit of the control byte is always 1, since P2MR does not have a key path spend. Unlike P2TR, we omit the public key from the control block as it is not needed in P2MR.<ref>BIP 341 does not allow the ''leaf version'' ''0x50'', because a control byte of ''0x50'' (leaf version ''0x50'' with even parity) would be ambiguous with the annex. In P2MR the lowest bit of the control byte is always 1, so leaf version ''0x50'' is encoded as ''0x51'' and cannot be confused with the annex. BIP 341 also recommends that leaf versions be shared across witness versions, so ''0x50'' remains best avoided as a leaf version. This BIP does not make it invalid.</ref> We maintain support for the optional annex in the witness (see Specification section below for more details).",
+      "path": "bip-0360.mediawiki",
+      "position": 5,
+      "original_position": 5,
+      "commit_id": "e6af86588661b20073d5c13c7549d64222475403",
+      "original_commit_id": "e6af86588661b20073d5c13c7549d64222475403",
+      "in_reply_to_id": null,
+      "user": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "- BIP 341 consensus accuracy: Saying \"BIP 341 does not allow the leaf version 0x50 ... This BIP does not make it invalid\" implies a consensus divergence that does not exist. BIP 341 has no consensus rule rejecting v = 0x50 (a spend with c[0] = 0x51, or c[0] = 0x50 followed by an annex, is consensus-valid as an unknown leaf version). BIP 341's footnote only rules out 0x50 for future leaf-version assignment because an even-parity control byte 0x50 without an annex is parsed as an annex. It is also worth noting that 0x51 is OP_1, which conflicts with valid P2WSH first opcodes under BIP 341's static-analysis recommendation.\n\n- Placement: The `<ref>` is currently attached to the sentence about omitting the internal public key; moving it back one sentence onto the parity-bit sentence keeps it in Design (avoiding a conflict with #2382) while attaching it to the relevant rule.\n\n- Formatting nit: Drop the adjacent italics in ''leaf version'' ''0x50'' to match leaf version ''0x50'' later in the footnote.\n\n```suggestion\nThe control block is a ''1 + 32 * m'' byte array, where the first byte is the control byte and the next ''32 * m'' bytes are the Merkle path to the leaf script. The control byte is the same as the control byte in a P2TR control block, including the 7 bits which are used to specify the leaf version. The parity bit of the control byte is always 1, since P2MR does not have a key path spend.<ref>BIP 341 excludes leaf version ''0x50'' from future assignment because an even-parity control byte of ''0x50'' would be parsed as an annex when no annex is present (though BIP 341 consensus does not reject ''v = 0x50'' when ''c[0] = 0x51'' or when an annex is present). In P2MR the lowest bit of the control byte is always 1, so leaf version ''0x50'' is encoded as ''0x51'' and cannot be confused with the annex. However, BIP 341 recommends sharing leaf versions across witness versions and avoiding control bytes that conflict with valid P2WSH first opcodes (''0x51'' is <code>OP_1</code>), so ''0x50'' remains best avoided as a leaf version; as in BIP 341, this BIP does not make it consensus-invalid.</ref> Unlike P2TR, we omit the public key from the control block as it is not needed in P2MR. We maintain support for the optional annex in the witness (see Specification section below for more details).\n```",
+      "created_at": "2026-12-20T17:49:38Z",
+      "updated_at": "2026-12-20T17:56:07Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2431#discussion_r4994230905",
+      "author_association": "MEMBER",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4994230905"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2431"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 153,
+      "original_line": 153,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4994246476",
+      "pull_request_review_id": 6431618762,
+      "id": 4994246476,
+      "node_id": "PRRC_kwDOAN28mc8AAAABKa4nTA",
+      "diff_hunk": "@@ -300,7 +300,7 @@ P2MR is slightly more computationally performant than P2TR script path spends, a\n \n ==Backward Compatibility==\n \n-Older wallets and nodes that have not been made compatible with SegWit version 2 and P2MR will not understand these outputs. Per [[bip-0350.mediawiki|BIP 350]] older wallets should be able to spend funds to SegWit version 2 outputs. Users should ensure they are using updated wallets and nodes to receive P2MR outputs and validate transactions using P2MR outputs. P2MR is fully compatible with tapscript and existing tapscript programs can be used in P2MR outputs without modification. P2MR can also support future scripts with new leaf versions.\n+Older wallets and nodes that have not been made compatible with SegWit version 2 and P2MR will not understand these outputs. Per [[bip-0350.mediawiki|BIP 350]] older wallets should be able to spend funds to SegWit version 2 outputs. Users should ensure they are using updated wallets and nodes to receive P2MR outputs and validate transactions using P2MR outputs. P2MR is compatible with tapscript, with one qualification: the [[bip-0342.mediawiki|BIP 342]] tapscript sigops budget equals 50 plus the serialized size of the input's witness, and a P2MR witness is 32 bytes smaller than the P2TR script path witness for the same leaf script, stack arguments, Merkle depth and annex (34 bytes at Merkle depth 7). A tapscript that executes several signature checks on the same non-empty signature, and whose budget is close to the limit, can therefore be valid in a P2TR script path spend and fail the sigops budget in a P2MR spend. Scripts that use at most one signature check per signature are not affected. P2MR can also support future scripts with new leaf versions.",
+      "path": "bip-0360.mediawiki",
+      "position": 14,
+      "original_position": 14,
+      "commit_id": "e6af86588661b20073d5c13c7549d64222475403",
+      "original_commit_id": "e6af86588661b20073d5c13c7549d64222475403",
+      "in_reply_to_id": null,
+      "user": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "\"Scripts that use at most one signature check per signature are not affected\" holds for 32-byte BIP 340 public keys (since each distinct 64- or 65-byte signature adds at least 65 witness bytes), but not unconditionally: under BIP342, unknown public key types (length ≠ 0 and ≠ 32) accept any non-empty signature (as short as 1 byte) and still decrement the sigops budget by 50. A tapscript checking distinct short signatures against unknown public key types can therefore pass in P2TR and fail the sigops budget in P2MR.\n\nSuggest scoping that sentence to 32-byte BIP340 public keys (and annex to match lines 181 and 294).\n\n\n```suggestion\nOlder wallets and nodes that have not been made compatible with SegWit version 2 and P2MR will not understand these outputs. Per [[bip-0350.mediawiki|BIP 350]] older wallets should be able to spend funds to SegWit version 2 outputs. Users should ensure they are using updated wallets and nodes to receive P2MR outputs and validate transactions using P2MR outputs. P2MR is compatible with tapscript, with one qualification: the [[bip-0342.mediawiki|BIP 342]] tapscript sigops budget equals 50 plus the serialized size of the input's witness, and a P2MR witness is 32 bytes smaller than the P2TR script path witness for the same leaf script, stack arguments, Merkle depth, and annex (34 bytes at Merkle depth 7). A tapscript whose budget is close to the limit — such as one that executes several signature checks on the same non-empty signature, or uses unknown public key types with short non-empty signatures — can therefore be valid in a P2TR script path spend and fail the sigops budget in a P2MR spend. Scripts that only check 32-byte BIP 340 public keys and perform at most one check per signature are not affected. P2MR can also support future scripts with new leaf versions.\n```",
+      "created_at": "2026-12-20T17:53:34Z",
+      "updated_at": "2026-12-20T17:56:07Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2431#discussion_r4994246476",
+      "author_association": "MEMBER",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4994246476"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2431"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 303,
+      "original_line": 303,
+      "side": "RIGHT"
+    }
+  ]
 }
