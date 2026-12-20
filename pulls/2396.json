@@ -62,7 +62,7 @@
       }
     ],
     "created_at": "2026-12-05T22:24:10Z",
-    "updated_at": "2026-12-20T10:04:53Z",
+    "updated_at": "2026-12-20T13:10:33Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -292,7 +292,7 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6103,
+        "forks_count": 6102,
         "stargazers_count": 11175,
         "watchers_count": 11175,
         "size": 22035,
@@ -325,7 +325,7 @@
     "deletions": 2,
     "changed_files": 1,
     "commits": 2,
-    "review_comments": 1,
+    "review_comments": 2,
     "comments": 7
   },
   "events": [
@@ -1262,6 +1262,60 @@
       "_links": {
         "self": {
           "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4992419904"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2396"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 547,
+      "original_line": 547,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4993101336",
+      "pull_request_review_id": 6430344168,
+      "id": 4993101336,
+      "node_id": "PRRC_kwDOAN28mc8AAAABKZyuGA",
+      "diff_hunk": "@@ -278,6 +279,277 @@ def encode(hrp, witver, witprog):\n     return ret\n \n \n+#\n+# Spend Validation\n+#\n+# Enough of the BIP 360 Script Validation rules, the BIP 341 signature message\n+# and BIP 340 verification to check p2mr_spending.json. Tapscript execution\n+# only covers \"<32-byte key> OP_CHECKSIG\", the one kind of leaf the vectors\n+# execute.\n+#\n+\n+# BIP 340 verification, from the BIP 340 reference code (bip-0340/reference.py)\n+SECP256K1_P = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F\n+SECP256K1_N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141\n+SECP256K1_G = (\n+    0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798,\n+    0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8,\n+)\n+\n+Point = Optional[Tuple[int, int]]\n+\n+\n+def point_add(p1: Point, p2: Point) -> Point:\n+    if p1 is None:\n+        return p2\n+    if p2 is None:\n+        return p1\n+    if p1[0] == p2[0] and p1[1] != p2[1]:\n+        return None\n+    if p1 == p2:\n+        lam = (\n+            3 * p1[0] * p1[0] * pow(2 * p1[1], SECP256K1_P - 2, SECP256K1_P)\n+        ) % SECP256K1_P\n+    else:\n+        lam = (\n+            (p2[1] - p1[1]) * pow(p2[0] - p1[0], SECP256K1_P - 2, SECP256K1_P)\n+        ) % SECP256K1_P\n+    x3 = (lam * lam - p1[0] - p2[0]) % SECP256K1_P\n+    return (x3, (lam * (p1[0] - x3) - p1[1]) % SECP256K1_P)\n+\n+\n+def point_mul(p: Point, n: int) -> Point:\n+    r = None\n+    for i in range(256):\n+        if (n >> i) & 1:\n+            r = point_add(r, p)\n+        p = point_add(p, p)\n+    return r\n+\n+\n+def lift_x(x: int) -> Point:\n+    if x >= SECP256K1_P:\n+        return None\n+    y_sq = (pow(x, 3, SECP256K1_P) + 7) % SECP256K1_P\n+    y = pow(y_sq, (SECP256K1_P + 1) // 4, SECP256K1_P)\n+    if pow(y, 2, SECP256K1_P) != y_sq:\n+        return None\n+    return (x, y if y & 1 == 0 else SECP256K1_P - y)\n+\n+\n+def schnorr_verify(msg: bytes, pubkey: bytes, sig: bytes) -> bool:\n+    \"\"\"BIP 340 Verify(pk, m, sig)\"\"\"\n+    if len(pubkey) != 32 or len(sig) != 64:\n+        return False\n+    P = lift_x(int.from_bytes(pubkey, \"big\"))\n+    r = int.from_bytes(sig[0:32], \"big\")\n+    s = int.from_bytes(sig[32:64], \"big\")\n+    if P is None or r >= SECP256K1_P or s >= SECP256K1_N:\n+        return False\n+    e = (\n+        int.from_bytes(\n+            tagged_hash(\"BIP0340/challenge\", sig[0:32] + pubkey + msg), \"big\"\n+        )\n+        % SECP256K1_N\n+    )\n+    R = point_add(point_mul(SECP256K1_G, s), point_mul(P, SECP256K1_N - e))\n+    return R is not None and R[1] % 2 == 0 and R[0] == r\n+\n+\n+def schnorr_sign(msg: bytes, seckey: bytes, aux_rand: bytes) -> bytes:\n+    \"\"\"BIP 340 Sign(sk, m, a)\"\"\"\n+    d0 = int.from_bytes(seckey, \"big\")\n+    P = point_mul(SECP256K1_G, d0) if 0 < d0 < SECP256K1_N else None\n+    if P is None:\n+        raise ValueError(\"the secret key must be an integer in the range 1..n-1\")\n+    d = d0 if P[1] % 2 == 0 else SECP256K1_N - d0\n+    aux = tagged_hash(\"BIP0340/aux\", aux_rand)\n+    t = bytes(x ^ y for x, y in zip(d.to_bytes(32, \"big\"), aux))\n+    px = P[0].to_bytes(32, \"big\")\n+    k0 = int.from_bytes(tagged_hash(\"BIP0340/nonce\", t + px + msg), \"big\") % SECP256K1_N\n+    R = point_mul(SECP256K1_G, k0) if k0 else None\n+    if R is None:\n+        raise ValueError(\"the nonce is zero\")\n+    k = k0 if R[1] % 2 == 0 else SECP256K1_N - k0\n+    rx = R[0].to_bytes(32, \"big\")\n+    e = (\n+        int.from_bytes(tagged_hash(\"BIP0340/challenge\", rx + px + msg), \"big\")\n+        % SECP256K1_N\n+    )\n+    return rx + ((k + e * d) % SECP256K1_N).to_bytes(32, \"big\")\n+\n+\n+def parse_tx(raw: bytes) -> Dict[str, Any]:\n+    \"\"\"Parse a serialized transaction, with or without witness data\"\"\"\n+    pos = 0\n+\n+    def take(n: int) -> bytes:\n+        nonlocal pos\n+        out = raw[pos : pos + n]\n+        if len(out) != n:\n+            raise ValueError(\"parse_tx: truncated transaction\")\n+        pos += n\n+        return out\n+\n+    def take_compact_size() -> int:\n+        first = take(1)[0]\n+        if first < 0xFD:\n+            return first\n+        return int.from_bytes(take({0xFD: 2, 0xFE: 4, 0xFF: 8}[first]), \"little\")\n+\n+    tx: Dict[str, Any] = {\"version\": take(4)}\n+    has_witness = raw[pos : pos + 2] == b\"\\x00\\x01\"\n+    if has_witness:\n+        take(2)\n+    tx[\"inputs\"] = []\n+    for _ in range(take_compact_size()):\n+        outpoint = take(36)\n+        script_sig = take(take_compact_size())\n+        tx[\"inputs\"].append(\n+            {\"outpoint\": outpoint, \"script_sig\": script_sig, \"sequence\": take(4)}\n+        )\n+    tx[\"outputs\"] = []\n+    for _ in range(take_compact_size()):\n+        amount = take(8)\n+        tx[\"outputs\"].append(amount + serialize_varbytes(take(take_compact_size())))\n+    tx[\"witnesses\"] = []\n+    for _ in tx[\"inputs\"]:\n+        count = take_compact_size() if has_witness else 0\n+        tx[\"witnesses\"].append([take(take_compact_size()) for _ in range(count)])\n+    tx[\"locktime\"] = take(4)\n+    if pos != len(raw):\n+        raise ValueError(\"parse_tx: trailing bytes\")\n+    return tx\n+\n+\n+def serialize_tx_without_witness(tx: Dict[str, Any]) -> bytes:\n+    out: bytes = tx[\"version\"] + get_compact_size(len(tx[\"inputs\"]))\n+    for txin in tx[\"inputs\"]:\n+        out += (\n+            txin[\"outpoint\"] + serialize_varbytes(txin[\"script_sig\"]) + txin[\"sequence\"]\n+        )\n+    out += get_compact_size(len(tx[\"outputs\"])) + b\"\".join(tx[\"outputs\"])\n+    out += tx[\"locktime\"]\n+    return out\n+\n+\n+# (amount in satoshis, scriptPubKey) of each output a transaction spends\n+SpentOutputs = List[Tuple[int, bytes]]\n+\n+SIGHASH_TYPES = (0x00, 0x01, 0x02, 0x03, 0x81, 0x82, 0x83)\n+\n+\n+def signature_message(\n+    tx: Dict[str, Any],\n+    spent: SpentOutputs,\n+    in_pos: int,\n+    hash_type: int,\n+    leaf_hash: bytes,\n+    annex: Optional[bytes],\n+) -> bytes:\n+    \"\"\"The BIP 341 signature message of a script path spend, with the leading\n+    epoch byte and the BIP 342 extension, as hashed with TapSighash\"\"\"\n+    if hash_type not in SIGHASH_TYPES:\n+        raise ValueError(f\"undefined hash type {hash_type:#04x}\")\n+    output_type = 0x01 if hash_type == 0x00 else hash_type & 3\n+    anyone_can_pay = hash_type & 0x80\n+    msg: bytes = b\"\\x00\" + bytes([hash_type]) + tx[\"version\"] + tx[\"locktime\"]\n+    if not anyone_can_pay:\n+        msg += sha256(b\"\".join(txin[\"outpoint\"] for txin in tx[\"inputs\"]))\n+        msg += sha256(b\"\".join(amount.to_bytes(8, \"little\") for amount, _ in spent))\n+        msg += sha256(b\"\".join(serialize_varbytes(spk) for _, spk in spent))\n+        msg += sha256(b\"\".join(txin[\"sequence\"] for txin in tx[\"inputs\"]))\n+    if output_type == 0x01:\n+        msg += sha256(b\"\".join(tx[\"outputs\"]))\n+    msg += bytes([2 + (annex is not None)])  # spend_type, ext_flag 1\n+    if anyone_can_pay:\n+        txin = tx[\"inputs\"][in_pos]\n+        amount, spk = spent[in_pos]\n+        msg += txin[\"outpoint\"] + amount.to_bytes(8, \"little\")\n+        msg += serialize_varbytes(spk) + txin[\"sequence\"]\n+    else:\n+        msg += in_pos.to_bytes(4, \"little\")\n+    if annex is not None:\n+        msg += sha256(serialize_varbytes(annex))\n+    if output_type == 0x03:\n+        if in_pos >= len(tx[\"outputs\"]):\n+            raise ValueError(\"SIGHASH_SINGLE without a matching output\")\n+        msg += sha256(tx[\"outputs\"][in_pos])\n+    return msg + leaf_hash + b\"\\x00\" + b\"\\xff\\xff\\xff\\xff\"\n+\n+\n+def verify_p2mr_spend(\n+    tx: Dict[str, Any], spent: SpentOutputs, in_pos: int\n+) -> Optional[str]:\n+    \"\"\"Check input in_pos against the P2MR output it spends, following BIP 360\n+    Script Validation. Returns None if the spend is valid, else the reason in\n+    the words of the invalidSpending errors.\"\"\"\n+    stack = list(tx[\"witnesses\"][in_pos])\n+    program = spent[in_pos][1][2:]\n+    if not stack:\n+        return \"empty witness\"\n+    if len(stack) < 2:\n+        return \"fewer than two witness elements\"\n+    if len(stack) == 2 and stack[-1][:1] == b\"\\x50\":\n+        return \"annex with fewer than two remaining witness elements\"\n+    annex = None\n+    if len(stack) >= 3 and stack[-1][:1] == b\"\\x50\":\n+        annex = stack.pop()\n+    control = stack.pop()\n+    script = stack.pop()\n+    depth, remainder = divmod(len(control) - 1, 32)\n+    if len(control) < 1 or remainder or depth > CONTROL_MAX_NODE_COUNT:\n+        return \"invalid control block size\"\n+    if control[0] & 1 == 0:\n+        return \"invalid control byte\"\n+    leaf_version = control[0] & 0xFE\n+    leaf_hash = tagged_hash(\n+        \"TapLeaf\", bytes([leaf_version]) + serialize_varbytes(script)\n+    )\n+    node = leaf_hash\n+    for j in range(depth):\n+        node = tapbranch_hash(node, control[1 + 32 * j : 33 + 32 * j])\n+    if node != program:\n+        return \"witness program mismatch\"\n+    if leaf_version != 0xC0:\n+        return None  # unknown leaf version: unencumbered\n+    return run_checksig_leaf(tx, spent, in_pos, script, stack, leaf_hash, annex)\n+\n+\n+def run_checksig_leaf(\n+    tx: Dict[str, Any],\n+    spent: SpentOutputs,\n+    in_pos: int,\n+    script: bytes,\n+    stack: List[bytes],\n+    leaf_hash: bytes,\n+    annex: Optional[bytes],\n+) -> Optional[str]:\n+    \"\"\"Execute a \"<32-byte key> OP_CHECKSIG\" tapscript leaf (BIP 342)\"\"\"\n+    if len(script) != 34 or script[0] != 0x20 or script[33] != 0xAC:\n+        raise NotImplementedError(f\"tapscript leaf {script.hex()} is not supported\")\n+    if not stack:\n+        return \"missing signature\"\n+    if len(stack) != 1 or not stack[0]:\n+        return \"script failed\"\n+    sig = stack[0]\n+    hash_type = 0x00\n+    if len(sig) == 65:\n+        hash_type = sig[64]\n+        if hash_type == 0x00 or hash_type not in SIGHASH_TYPES:\n+            return \"invalid hash type\"\n+        sig = sig[:64]\n+    if len(sig) != 64:\n+        return \"invalid signature\"\n+    try:\n+        msg = signature_message(tx, spent, in_pos, hash_type, leaf_hash, annex)\n+    except ValueError:\n+        return \"invalid hash type\"",
+      "path": "bip-0360/ref-impl/python/p2mr.py",
+      "position": 284,
+      "original_position": 284,
+      "commit_id": "04c4e2109a0736f50c1b3fa710b9ff89e2c1a241",
+      "original_commit_id": "04c4e2109a0736f50c1b3fa710b9ff89e2c1a241",
+      "in_reply_to_id": 4992419904,
+      "user": {
+        "login": "jeanpablojp",
+        "id": 8968629,
+        "node_id": "MDQ6VXNlcjg5Njg2Mjk=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/8968629?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jeanpablojp",
+        "html_url": "https://github.com/jeanpablojp",
+        "followers_url": "https://api.github.com/users/jeanpablojp/followers",
+        "following_url": "https://api.github.com/users/jeanpablojp/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jeanpablojp/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jeanpablojp/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jeanpablojp/subscriptions",
+        "organizations_url": "https://api.github.com/users/jeanpablojp/orgs",
+        "repos_url": "https://api.github.com/users/jeanpablojp/repos",
+        "events_url": "https://api.github.com/users/jeanpablojp/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jeanpablojp/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "\"invalid hash type\" is intended here because Core fails SIGHASH_SINGLE without a matching output with SCRIPT_ERR_SCHNORR_SIG_HASHTYPE. #2382 adds two vectors for this case, and both expect that error.",
+      "created_at": "2026-12-20T13:10:33Z",
+      "updated_at": "2026-12-20T13:10:33Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2396#discussion_r4993101336",
+      "author_association": "CONTRIBUTOR",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/4993101336"
         },
         "pull_request": {
           "href": "https://api.github.com/repos/bitcoin/bips/pulls/2396"
