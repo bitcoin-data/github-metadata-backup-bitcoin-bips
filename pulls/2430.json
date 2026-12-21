@@ -12,7 +12,7 @@
     "review_comments_url": "https://api.github.com/repos/bitcoin/bips/pulls/2430/comments",
     "review_comment_url": "https://api.github.com/repos/bitcoin/bips/pulls/comments%7B/number%7D",
     "comments_url": "https://api.github.com/repos/bitcoin/bips/issues/2430/comments",
-    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/920080903b15cca0ef30340a0308d4a4ed7a2265",
+    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/0c43c3d9dd21879d30841503d44518d260689629",
     "number": 2430,
     "state": "open",
     "locked": false,
@@ -71,11 +71,11 @@
       }
     ],
     "created_at": "2026-12-20T02:34:30Z",
-    "updated_at": "2026-12-20T16:15:57Z",
+    "updated_at": "2026-12-21T05:11:34Z",
     "mergeable": true,
-    "mergeable_state": "clean",
+    "mergeable_state": "unstable",
     "merged": false,
-    "merge_commit_sha": "33dcaafb0d8e20df403231c3cbc9db2ae8b2785d",
+    "merge_commit_sha": "9bf1a5120dcceff808ef14c1e8aa8b8744f3490f",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -83,7 +83,7 @@
     "head": {
       "label": "BitcoinHODLiday:bip360-p2mr-py-hardening",
       "ref": "bip360-p2mr-py-hardening",
-      "sha": "920080903b15cca0ef30340a0308d4a4ed7a2265",
+      "sha": "0c43c3d9dd21879d30841503d44518d260689629",
       "user": {
         "login": "BitcoinHODLiday",
         "id": 369278727,
@@ -195,7 +195,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-20T02:34:17Z",
+        "pushed_at": "2026-12-21T05:11:15Z",
         "created_at": "2026-12-20T02:34:06Z",
         "updated_at": "2026-12-20T02:34:06Z",
         "allow_forking": true
@@ -301,7 +301,7 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6103,
+        "forks_count": 6102,
         "stargazers_count": 11175,
         "watchers_count": 11175,
         "size": 22035,
@@ -330,12 +330,12 @@
     },
     "author_association": "NONE",
     "draft": false,
-    "additions": 77,
+    "additions": 124,
     "deletions": 7,
     "changed_files": 1,
-    "commits": 1,
+    "commits": 2,
     "review_comments": 5,
-    "comments": 0
+    "comments": 1
   },
   "events": [
     {
@@ -521,6 +521,104 @@
         "name": "PR Author action required",
         "color": "e99695"
       }
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDBjNDNjM2Q5ZGQyMTg3OWQzMDg0MTUwM2Q0NDUxOGQyNjA2ODk2Mjk",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/0c43c3d9dd21879d30841503d44518d260689629",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/0c43c3d9dd21879d30841503d44518d260689629",
+      "tree": {
+        "sha": "2e51554f078e80bb8d8050b3bd03c7b720ee61c6",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/2e51554f078e80bb8d8050b3bd03c7b720ee61c6"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/920080903b15cca0ef30340a0308d4a4ed7a2265",
+          "sha": "920080903b15cca0ef30340a0308d4a4ed7a2265",
+          "html_url": "https://github.com/bitcoin/bips/commit/920080903b15cca0ef30340a0308d4a4ed7a2265"
+        }
+      ],
+      "message": "bip360: check leaf depth up front and test invalid depths on valid trees\n\nFollow-up to review on #2430:\n\n- compute_merkle_root and collect_leaf_hashes: reject depth >\n  CONTROL_MAX_NODE_COUNT before the leaf branch, so a leaf passed directly\n  at depth 129 raises ValueError while a leaf at depth 128 is still allowed.\n- walk_script_tree_paths: validate depth (non-negative int, not bool) and\n  enforce CONTROL_MAX_NODE_COUNT the same way.\n- Tests: exercise invalid depths (-5, True, False, 0.5, 129) against a valid\n  leaf so the type, sign and upper-bound checks are actually tested, and\n  keep (tree, -5) for the bypass check. Check that walk_script_tree_paths\n  refuses the depth-129 tree and shallow tree, accepts the depth-128 tree,\n  and that a leaf passed directly at depth 128 is accepted by all three.\n- empty_expectation_tests: take the already-loaded p2mr_construction.json\n  vector instead of reopening it with a CWD-dependent relative path, check\n  the unmodified vector once outside the loop, and assert that a missing\n  expected key is still skipped.",
+      "committer": {
+        "name": "BitcoinHODLiday",
+        "email": "369278727+BitcoinHODLiday@users.noreply.github.com",
+        "date": "2026-12-21T05:09:20Z"
+      },
+      "author": {
+        "name": "BitcoinHODLiday",
+        "email": "369278727+BitcoinHODLiday@users.noreply.github.com",
+        "date": "2026-12-21T05:09:20Z"
+      },
+      "sha": "0c43c3d9dd21879d30841503d44518d260689629"
+    },
+    {
+      "event": "commented",
+      "id": 7902294642,
+      "node_id": "IC_kwDOAN28mc8AAAAB1wNycg",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/7902294642",
+      "actor": {
+        "login": "BitcoinHODLiday",
+        "id": 369278727,
+        "node_id": "U_kgDOFgK_Bw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/369278727?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/BitcoinHODLiday",
+        "html_url": "https://github.com/BitcoinHODLiday",
+        "followers_url": "https://api.github.com/users/BitcoinHODLiday/followers",
+        "following_url": "https://api.github.com/users/BitcoinHODLiday/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/BitcoinHODLiday/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/BitcoinHODLiday/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/BitcoinHODLiday/subscriptions",
+        "organizations_url": "https://api.github.com/users/BitcoinHODLiday/orgs",
+        "repos_url": "https://api.github.com/users/BitcoinHODLiday/repos",
+        "events_url": "https://api.github.com/users/BitcoinHODLiday/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/BitcoinHODLiday/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-21T05:11:34Z",
+      "updated_at": "2026-12-21T05:11:34Z",
+      "author_association": "NONE",
+      "body": "Thanks, addressed in `0c43c3d9`.\n- `compute_merkle_root()` and `collect_leaf_hashes()` now reject `depth > CONTROL_MAX_NODE_COUNT` before the leaf branch, so a leaf passed directly at depth 129 raises `ValueError`, while depth 128 is still allowed.\n- `walk_script_tree_paths()` now validates `depth` (non-negative int, not bool) and enforces `CONTROL_MAX_NODE_COUNT` the same way, so it rejects the depth-129 tree, `depth=True` and `depth=-5`.\n- The invalid-depth tests now run against a valid leaf (`leaf_a`) with `-5`, `True`, `False`, `0.5` and `129`, and `(tree, -5)` is kept for the bypass check. Reverting the bool, sign or upper-bound check now fails the tests, including under `python -O`. I also check that a leaf passed directly at depth 128 is accepted by all three functions.\n- `empty_expectation_tests()` now takes the `p2mr_construction.json` vector already loaded by `BIP360_tests()`, checks the unmodified vector once outside the loop, and asserts that a missing expected key is still skipped.\n",
+      "user": {
+        "login": "BitcoinHODLiday",
+        "id": 369278727,
+        "node_id": "U_kgDOFgK_Bw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/369278727?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/BitcoinHODLiday",
+        "html_url": "https://github.com/BitcoinHODLiday",
+        "followers_url": "https://api.github.com/users/BitcoinHODLiday/followers",
+        "following_url": "https://api.github.com/users/BitcoinHODLiday/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/BitcoinHODLiday/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/BitcoinHODLiday/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/BitcoinHODLiday/subscriptions",
+        "organizations_url": "https://api.github.com/users/BitcoinHODLiday/orgs",
+        "repos_url": "https://api.github.com/users/BitcoinHODLiday/repos",
+        "events_url": "https://api.github.com/users/BitcoinHODLiday/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/BitcoinHODLiday/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2430#issuecomment-7902294642",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2430"
     }
   ],
   "comments": [
@@ -533,7 +631,7 @@
       "path": "bip-0360/ref-impl/python/p2mr.py",
       "position": 18,
       "original_position": 18,
-      "commit_id": "920080903b15cca0ef30340a0308d4a4ed7a2265",
+      "commit_id": "0c43c3d9dd21879d30841503d44518d260689629",
       "original_commit_id": "920080903b15cca0ef30340a0308d4a4ed7a2265",
       "in_reply_to_id": null,
       "user": {
@@ -585,9 +683,9 @@
       "node_id": "PRRC_kwDOAN28mc8AAAABKafDvA",
       "diff_hunk": "@@ -283,17 +290,29 @@ def encode(hrp, witver, witprog):\n #\n # BIP-360 Test Code\n #\n-def collect_leaf_hashes(tree: ScriptTree) -> List[bytes]:\n-    \"\"\"Recursively collect leaf hashes in order (for verification)\"\"\"\n+def collect_leaf_hashes(tree: ScriptTree, depth: int = 0) -> List[bytes]:\n+    \"\"\"Recursively collect leaf hashes in order (for verification).\n+    Applies the same binary-branch and depth checks as compute_merkle_root.\"\"\"\n+    if not isinstance(depth, int) or isinstance(depth, bool) or depth < 0:\n+        raise ValueError(\n+            f\"collect_leaf_hashes: depth must be a non-negative integer, got {depth!r}\"\n+        )",
       "path": "bip-0360/ref-impl/python/p2mr.py",
-      "position": 34,
+      "position": 39,
       "original_position": 34,
-      "commit_id": "920080903b15cca0ef30340a0308d4a4ed7a2265",
+      "commit_id": "0c43c3d9dd21879d30841503d44518d260689629",
       "original_commit_id": "920080903b15cca0ef30340a0308d4a4ed7a2265",
       "in_reply_to_id": null,
       "user": {
@@ -628,7 +726,7 @@
       "start_line": null,
       "original_start_line": null,
       "start_side": null,
-      "line": 299,
+      "line": 304,
       "original_line": 299,
       "side": "RIGHT"
     },
@@ -639,9 +737,9 @@
       "node_id": "PRRC_kwDOAN28mc8AAAABKafQHg",
       "diff_hunk": "@@ -307,7 +326,9 @@ def walk_script_tree_paths(\n     Used for testing compute_control_block.\"\"\"\n     if isinstance(script_tree, dict):\n         return [path]\n-    assert isinstance(script_tree, list) and len(script_tree) == 2\n+    # Explicit check rather than assert, which python -O removes.\n+    if not (isinstance(script_tree, list) and len(script_tree) == 2):\n+        raise ValueError(\"walk_script_tree_paths: invalid tree node\")",
       "path": "bip-0360/ref-impl/python/p2mr.py",
-      "position": 62,
+      "position": 83,
       "original_position": 62,
-      "commit_id": "920080903b15cca0ef30340a0308d4a4ed7a2265",
+      "commit_id": "0c43c3d9dd21879d30841503d44518d260689629",
       "original_commit_id": "920080903b15cca0ef30340a0308d4a4ed7a2265",
       "in_reply_to_id": null,
       "user": {
@@ -682,7 +780,7 @@
       "start_line": null,
       "original_start_line": null,
       "start_side": null,
-      "line": 331,
+      "line": 350,
       "original_line": 331,
       "side": "RIGHT"
     },
@@ -693,9 +791,9 @@
       "node_id": "PRRC_kwDOAN28mc8AAAABKafkMw",
       "diff_hunk": "@@ -480,7 +501,55 @@ def negative_structure_tests() -> None:\n         except ValueError:\n             pass\n \n-    print(\"4/4 negative structure tests passed.\")\n+    # collect_leaf_hashes applies the same structure checks as compute_merkle_root.\n+    for bad_tree in ([leaf_a, leaf_b, leaf_c], tree, shallow):\n+        try:\n+            collect_leaf_hashes(bad_tree)\n+            raise SystemExit(\"FAILED: collect_leaf_hashes accepted a malformed tree\")\n+        except ValueError:\n+            pass\n+    if len(collect_leaf_hashes(deepest)) != CONTROL_MAX_NODE_COUNT + 1:\n+        raise SystemExit(\"FAILED: collect_leaf_hashes rejected a depth-128 tree\")\n+\n+    # walk_script_tree_paths must refuse a ternary branch, including under python -O.\n+    try:\n+        walk_script_tree_paths([leaf_a, leaf_b, leaf_c])\n+        raise SystemExit(\"FAILED: walk_script_tree_paths accepted a ternary branch\")\n+    except ValueError:\n+        pass\n+\n+    # A negative depth must not bypass the depth limit.\n+    for bad_depth in (-5, True):\n+        for attempt in (\n+            lambda d=bad_depth: compute_merkle_root(tree, d),\n+            lambda d=bad_depth: collect_leaf_hashes(tree, d),\n+        ):\n+            try:\n+                attempt()\n+                raise SystemExit(f\"FAILED: invalid depth {bad_depth!r} accepted\")\n+            except ValueError:\n+                pass",
       "path": "bip-0360/ref-impl/python/p2mr.py",
-      "position": 116,
+      "position": 153,
       "original_position": 116,
-      "commit_id": "920080903b15cca0ef30340a0308d4a4ed7a2265",
+      "commit_id": "0c43c3d9dd21879d30841503d44518d260689629",
       "original_commit_id": "920080903b15cca0ef30340a0308d4a4ed7a2265",
       "in_reply_to_id": null,
       "user": {
@@ -736,7 +834,7 @@
       "start_line": null,
       "original_start_line": null,
       "start_side": null,
-      "line": 531,
+      "line": 566,
       "original_line": 531,
       "side": "RIGHT"
     },
@@ -747,7 +845,7 @@
       "node_id": "PRRC_kwDOAN28mc8AAAABKaf8pg",
       "diff_hunk": "@@ -497,6 +566,7 @@ def BIP360_tests() -> None:\n         failed += len(test_vectors) - passed\n         print(f\"\\n{passed}/{len(test_vectors)} BIP-360 tests passed successfully.\")\n     negative_structure_tests()\n+    empty_expectation_tests()",
       "path": "bip-0360/ref-impl/python/p2mr.py",
-      "position": 145,
+      "position": 1,
       "original_position": 145,
       "commit_id": "920080903b15cca0ef30340a0308d4a4ed7a2265",
       "original_commit_id": "920080903b15cca0ef30340a0308d4a4ed7a2265",
@@ -790,7 +888,7 @@
       "start_line": null,
       "original_start_line": null,
       "start_side": null,
-      "line": 569,
+      "line": null,
       "original_line": 569,
       "side": "RIGHT"
     }
