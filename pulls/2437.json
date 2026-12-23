@@ -53,7 +53,7 @@
       }
     ],
     "created_at": "2026-12-22T17:40:03Z",
-    "updated_at": "2026-12-23T00:28:01Z",
+    "updated_at": "2026-12-23T17:54:55Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -284,9 +284,9 @@
         "homepage": "",
         "language": "Wikitext",
         "forks_count": 6104,
-        "stargazers_count": 11178,
-        "watchers_count": 11178,
-        "size": 22035,
+        "stargazers_count": 11180,
+        "watchers_count": 11180,
+        "size": 22023,
         "default_branch": "master",
         "open_issues_count": 82,
         "is_template": false,
@@ -301,7 +301,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-23T00:48:01Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-22T18:55:36Z",
+        "updated_at": "2026-12-23T16:54:52Z",
         "allow_forking": true
       }
     },
@@ -514,6 +514,45 @@
         "name": "BIP Update by Owner",
         "color": "3f9ccf"
       }
+    },
+    {
+      "event": "reviewed",
+      "id": 6484266997,
+      "node_id": "PRR_kwDOAN28mc8AAAABgn4P9Q",
+      "url": null,
+      "actor": null,
+      "commit_id": "27239e58fc082130dfb6f8fbc55794d3e88524d9",
+      "commit_url": null,
+      "created_at": null,
+      "updated_at": "2026-12-23T17:54:55Z",
+      "author_association": "MEMBER",
+      "body": "There's a lot here. Feel free to ignore: here is a mix of feedback from Neon xHigh and Opus 5.5.\n\n---\n\n1. **Say how a decoder recovers ElligatorSwift's y-coordinate.** BIP 324 only uses the x-coordinate. BIP 77 puts the full point (`enc`) into the DHKEM `kem_context`, so the receiver must rebuild the exact y. The vectors only work with libsecp256k1's convention that y's parity equals t's parity (byte 63, bit 0). Message A's outer `enc` has odd y, so a decoder that assumes even y fails. This gap already exists for classic messages, but it's the most likely interop failure for an independent implementation. It should be stated in the BIP, not just the vectors README.\n\n2. **Say how directories handle a second POST to the same mailbox.** The PR relies on re-POSTs:\n   * the receiver re-POSTs an identical key message after a restart;\n   * the sender re-POSTs Message A with a freshly encrypted outer layer.\n\n   The spec never says what a directory does with them. A directory that answers with a `4xx` makes these retries fatal, because the PR treats `4xx` as ending the session. payjoin-mailroom keeps the first payload and returns `200 OK`. Make that behaviour normative (\"first write wins, later POSTs succeed without effect\"). This also stops anyone holding the URI from overwriting the key message.\n\n3. **Access patterns still reveal PQ use, despite the uniform padding.** The second commit pads classic messages to 7680 bytes so the directory can't spot PQ sessions by length. But the key mailbox has its own traffic shape: one POST with no earlier polls, then GETs that are never followed by another POST. Sessions that offer PQ, and senders that use it, can still be picked out. The Uniform Payloads rationale should say so. The breaking 7168→7680 change for classic messages should then be justified mainly by headroom for extensions, not by hiding PQ.\n\n4. **Say what a PQ receiver does with a BIP 78 request.** The spec says such a receiver \"SHOULD NOT accept\" BIP 78 requests, but not what happens to one. rust-payjoin closes the session (`Bip78Refused` is fatal). So any old BIP 78 wallet that scans the QR code silently kills the receiver's session. Ignoring the request and continuing to poll is better, and mailroom keeps BIP 78 bodies only in memory, so it's possible.\n\n5. **Make the 7168→7680 transition normative.** The PR only adds an informative note about the old size. It should say implementations SHOULD still accept 7168-byte classic messages, as it did for the `+` separator. rust-payjoin 1.4.0 already does.\n\n6. **Ignoring unknown fragment parameters needs a normative rule.** The vectors include an `unknown_fragment_parameter` case that must be accepted, and older senders must ignore `PQ1`. Yet the spec only requires ignoring unknown *sender* parameters, not fragment ones. Also, `PQ1Q` (a single 5-bit character) is rejected by a standard BIP 173 decoder. Say that `PQ` matches `PQ1` plus any characters, with no byte-level decoding required.\n\n7. **Message B framing.** A binary PSBT itself ends in `0x00` bytes, so trailing zero padding can't simply be stripped before parsing. Meanwhile strict parsers such as Bitcoin Core reject trailing bytes. Specify \"parse one PSBT from the start and ignore what follows\", and say how a JSON error reply is told apart from a PSBT.\n\n8. **Retention and key-fetch details.**\n   * The receiver \"SHOULD choose an expiration no later than the directory's retention period\", but has no way to learn that period (mailroom's is configurable). Expose it or drop the SHOULD.\n   * State that key-mailbox requests MUST go through OHTTP.\n   * An empty key mailbox means status `202`; the spec should say so.\n   * Statuses other than `2xx`, `4xx` and `5xx` (for example `1xx` or `3xx`) aren't covered.\n",
+      "user": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2437#pullrequestreview-6484266997",
+      "submitted_at": "2026-12-23T17:54:55Z",
+      "state": "COMMENTED",
+      "pull_request_url": "https://api.github.com/repos/bitcoin/bips/pulls/2437"
     }
   ],
   "comments": []

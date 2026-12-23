@@ -53,11 +53,11 @@
       }
     ],
     "created_at": "2026-12-20T02:34:30Z",
-    "updated_at": "2026-12-22T19:08:35Z",
+    "updated_at": "2026-12-23T17:25:00Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
-    "merge_commit_sha": "4de793c1b27e848196f425e3ba016d49d65eda5c",
+    "merge_commit_sha": "bb8648a4bb41f7a9572732588e3a8dc3ac1a0be6",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -284,11 +284,11 @@
         "homepage": "",
         "language": "Wikitext",
         "forks_count": 6104,
-        "stargazers_count": 11178,
-        "watchers_count": 11178,
-        "size": 22035,
+        "stargazers_count": 11180,
+        "watchers_count": 11180,
+        "size": 22023,
         "default_branch": "master",
-        "open_issues_count": 83,
+        "open_issues_count": 82,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -299,9 +299,9 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-18T16:55:46Z",
+        "pushed_at": "2026-12-23T00:48:01Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-22T18:55:36Z",
+        "updated_at": "2026-12-23T16:54:52Z",
         "allow_forking": true
       }
     },
@@ -316,7 +316,7 @@
     "deletions": 18,
     "changed_files": 1,
     "commits": 3,
-    "review_comments": 5,
+    "review_comments": 6,
     "comments": 4
   },
   "events": [
@@ -1071,6 +1071,45 @@
         "name": "PR Author action required",
         "color": "e99695"
       }
+    },
+    {
+      "event": "reviewed",
+      "id": 6483846839,
+      "node_id": "PRR_kwDOAN28mc8AAAABgnemtw",
+      "url": null,
+      "actor": null,
+      "commit_id": "6fe2263be6b95fe1156aae5b9a82fc16341529fe",
+      "commit_url": null,
+      "created_at": null,
+      "updated_at": "2026-12-23T17:25:00Z",
+      "author_association": "MEMBER",
+      "body": "There seems to be a mypy regression in `negative_structure_tests()`:\n\n`mypy bip-0360/ref-impl/python/p2mr.py` passes on master (0920e606), but fails with 3 errors at 6fe2263b:\n\n- [p2mr.py#L510](https://github.com/bitcoin/bips/blob/6fe2263be6b95fe1156aae5b9a82fc16341529fe/bip-0360/ref-impl/python/p2mr.py#L510) & [p2mr.py#L521](https://github.com/bitcoin/bips/blob/6fe2263be6b95fe1156aae5b9a82fc16341529fe/bip-0360/ref-impl/python/p2mr.py#L521): `Argument 1 to \"collect_leaf_hashes\" / \"walk_script_tree_paths\" has incompatible type \"list[dict[str, object]] | ScriptTree\"; expected \"ScriptTree\" [arg-type]`  because `[leaf_a, leaf_b, leaf_c]` inside the tuple is inferred as `list[dict[str, object]]` (invariant list)\n\n- [p2mr.py#L538](https://github.com/bitcoin/bips/blob/6fe2263be6b95fe1156aae5b9a82fc16341529fe/bip-0360/ref-impl/python/p2mr.py#L538): `Incompatible types in assignment ... [assignment]`  because the loop variable `attempt` was already bound on [L489](https://github.com/bitcoin/bips/blob/6fe2263be6b95fe1156aae5b9a82fc16341529fe/bip-0360/ref-impl/python/p2mr.py#L489) as `Callable[[], bytes]`\n\nBinding `ternary: ScriptTree = [leaf_a, leaf_b, leaf_c]` and using a distinct loop variable on L538 restores a clean mypy run:\n\n```diff\n     # A ternary branch must be refused, never reduced to its first two children.\n+    ternary: ScriptTree = [leaf_a, leaf_b, leaf_c]\n     try:\n-        compute_merkle_root([leaf_a, leaf_b, leaf_c])\n+        compute_merkle_root(ternary)\n         raise SystemExit(\"FAILED: ternary branch accepted\")\n     except ValueError:\n         passed += 1\n@@ -505,7 +506,7 @@ def negative_structure_tests() -> None:\n             passed += 1\n \n     # collect_leaf_hashes applies the same structure checks as compute_merkle_root.\n-    for bad_tree in ([leaf_a, leaf_b, leaf_c], tree, shallow):\n+    for bad_tree in (ternary, tree, shallow):\n         try:\n             collect_leaf_hashes(bad_tree)\n             raise SystemExit(\"FAILED: collect_leaf_hashes accepted a malformed tree\")\n@@ -516,7 +517,7 @@ def negative_structure_tests() -> None:\n     passed += 1\n \n     # walk_script_tree_paths applies the same structure and depth checks, including under python -O.\n-    for bad_tree in ([leaf_a, leaf_b, leaf_c], tree, shallow):\n+    for bad_tree in (ternary, tree, shallow):\n         try:\n             walk_script_tree_paths(bad_tree)\n             raise SystemExit(\"FAILED: walk_script_tree_paths accepted a malformed tree\")\n@@ -535,13 +536,13 @@ def negative_structure_tests() -> None:\n         (leaf_a, 0.5),\n         (leaf_a, CONTROL_MAX_NODE_COUNT + 1),\n     ):\n-        for attempt in (\n+        for check in (\n             lambda t=target, d=bad_depth: compute_merkle_root(t, d),\n             lambda t=target, d=bad_depth: collect_leaf_hashes(t, d),\n             lambda t=target, d=bad_depth: walk_script_tree_paths(t, depth=d),\n         ):\n             try:\n-                attempt()\n+                check()\n                 raise SystemExit(f\"FAILED: invalid depth {bad_depth!r} accepted\")\n             except ValueError:\n                 passed += 1\n```\n\n(please verify this diff on your own)\n\n",
+      "user": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2430#pullrequestreview-6483846839",
+      "submitted_at": "2026-12-23T17:25:00Z",
+      "state": "COMMENTED",
+      "pull_request_url": "https://api.github.com/repos/bitcoin/bips/pulls/2430"
     }
   ],
   "comments": [
@@ -1342,6 +1381,60 @@
       "start_side": null,
       "line": null,
       "original_line": 569,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/5036121404",
+      "pull_request_review_id": 6483846839,
+      "id": 5036121404,
+      "node_id": "PRRC_kwDOAN28mc8AAAABLC0dPA",
+      "diff_hunk": "@@ -325,7 +347,7 @@ def collect_control_blocks(script_tree: ScriptTree) -> List[bytes]:\n \n \n def extract_test_data(v: Dict[str, Any]) -> Dict[str, Any]:\n-    \"\"\"Extract test data from a test vector, returning None for missing keys\"\"\"\n+    \"\"\"Extract test data from a test vector; omitted expected keys become _MISSING.\"\"\"",
+      "path": "bip-0360/ref-impl/python/p2mr.py",
+      "position": 100,
+      "original_position": 100,
+      "commit_id": "6fe2263be6b95fe1156aae5b9a82fc16341529fe",
+      "original_commit_id": "6fe2263be6b95fe1156aae5b9a82fc16341529fe",
+      "in_reply_to_id": null,
+      "user": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "```suggestion\n    \"\"\"Extract test data from a test vector; omitted optional expected keys become _MISSING.\"\"\"\n```",
+      "created_at": "2026-12-23T17:24:26Z",
+      "updated_at": "2026-12-23T17:25:00Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2430#discussion_r5036121404",
+      "author_association": "MEMBER",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/5036121404"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2430"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 350,
+      "original_line": 350,
       "side": "RIGHT"
     }
   ]
