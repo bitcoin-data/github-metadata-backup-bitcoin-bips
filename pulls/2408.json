@@ -12,12 +12,12 @@
     "review_comments_url": "https://api.github.com/repos/bitcoin/bips/pulls/2408/comments",
     "review_comment_url": "https://api.github.com/repos/bitcoin/bips/pulls/comments%7B/number%7D",
     "comments_url": "https://api.github.com/repos/bitcoin/bips/issues/2408/comments",
-    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/95b74838eaa0f399bd6b9c68011f408ba12495be",
+    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/beeff4e754ce5f7843f48058d3206fba00d3794d",
     "number": 2408,
     "state": "open",
     "locked": false,
     "maintainer_can_modify": true,
-    "title": "bip360: Allow empty leaf scripts, bound sibling depth of leaves, and make depth a required parameter",
+    "title": "bip360: make depth a required parameter in `compute_merkle_root`",
     "user": {
       "login": "notmike-5",
       "id": 16808272,
@@ -40,7 +40,7 @@
       "name": null,
       "patch_url": null
     },
-    "body": "Includes commits from and resolves https://github.com/bitcoin/bips/pull/2387\n\nThis PR changes `bip-0360/ref-impl/python/p2mr.py` to allow empty leaf scripts, to properly bound sibling depth for leaves, and to make `depth` a required parameter in `compute_merkle_root`.\n\nPreviously, with a default of 0, omitting `depth` at interior call sites silently reset the depth budget and still passed every test except (now) the depth-129 vector. With `depth` required, such a call produces an immediate `TypeError`.",
+    "body": "This PR changes `bip-0360/ref-impl/python/p2mr.py` to make `depth` a required parameter in `compute_merkle_root`.\r\n\r\nPreviously, with a default of 0, omitting `depth` at interior call sites silently reset the depth budget and still passed every test except (now) the depth-129 vector. With `depth` required, such a call produces an immediate `TypeError`.",
     "labels": [
       {
         "id": 275846070,
@@ -71,11 +71,11 @@
       }
     ],
     "created_at": "2026-12-11T00:19:02Z",
-    "updated_at": "2026-12-23T17:01:38Z",
+    "updated_at": "2026-12-24T03:40:44Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
-    "merge_commit_sha": "03aca2a99156eb91a63669777c7fd07e0f70a233",
+    "merge_commit_sha": "5b60c71b677dede9b44915f44b086a3fc0028d5c",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -83,7 +83,7 @@
     "head": {
       "label": "notmike-5:bip360-ref-impl-fixes",
       "ref": "bip360-ref-impl-fixes",
-      "sha": "95b74838eaa0f399bd6b9c68011f408ba12495be",
+      "sha": "beeff4e754ce5f7843f48058d3206fba00d3794d",
       "user": {
         "login": "notmike-5",
         "id": 16808272,
@@ -196,7 +196,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-23T00:50:12Z",
+        "pushed_at": "2026-12-24T03:34:11Z",
         "created_at": "2025-07-12T05:23:20Z",
         "updated_at": "2026-08-05T21:10:11Z",
         "allow_forking": true
@@ -331,12 +331,12 @@
     },
     "author_association": "CONTRIBUTOR",
     "draft": false,
-    "additions": 26,
-    "deletions": 10,
+    "additions": 10,
+    "deletions": 8,
     "changed_files": 1,
-    "commits": 1,
+    "commits": 3,
     "review_comments": 0,
-    "comments": 4
+    "comments": 5
   },
   "events": [
     {
@@ -1041,6 +1041,311 @@
         "name": "PR Author action required",
         "color": "e99695"
       }
+    },
+    {
+      "event": "renamed",
+      "id": 40522071668,
+      "node_id": "RTE_lADOAN28mc8AAAABnUXacM8AAAAJb02-dA",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/40522071668",
+      "actor": {
+        "login": "notmike-5",
+        "id": 16808272,
+        "node_id": "MDQ6VXNlcjE2ODA4Mjcy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/16808272?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/notmike-5",
+        "html_url": "https://github.com/notmike-5",
+        "followers_url": "https://api.github.com/users/notmike-5/followers",
+        "following_url": "https://api.github.com/users/notmike-5/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/notmike-5/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/notmike-5/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/notmike-5/subscriptions",
+        "organizations_url": "https://api.github.com/users/notmike-5/orgs",
+        "repos_url": "https://api.github.com/users/notmike-5/repos",
+        "events_url": "https://api.github.com/users/notmike-5/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/notmike-5/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-24T03:20:40Z",
+      "rename": {
+        "from": "bip360: Allow empty leaf scripts, bound sibling depth of leaves, and make depth a required parameter",
+        "to": "bip360: make depth a required parameter"
+      }
+    },
+    {
+      "event": "renamed",
+      "id": 40522187871,
+      "node_id": "RTE_lADOAN28mc8AAAABnUXacM8AAAAJb0-EXw",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/40522187871",
+      "actor": {
+        "login": "notmike-5",
+        "id": 16808272,
+        "node_id": "MDQ6VXNlcjE2ODA4Mjcy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/16808272?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/notmike-5",
+        "html_url": "https://github.com/notmike-5",
+        "followers_url": "https://api.github.com/users/notmike-5/followers",
+        "following_url": "https://api.github.com/users/notmike-5/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/notmike-5/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/notmike-5/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/notmike-5/subscriptions",
+        "organizations_url": "https://api.github.com/users/notmike-5/orgs",
+        "repos_url": "https://api.github.com/users/notmike-5/repos",
+        "events_url": "https://api.github.com/users/notmike-5/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/notmike-5/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-24T03:22:02Z",
+      "rename": {
+        "from": "bip360: make depth a required parameter",
+        "to": "bip360/ref-impl/python/p2mr.py: make depth a required parameter compute_merkle_root"
+      }
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDNiOTVmNjNmY2NiNDMyMGNiN2M0MjhiZTAwMTJhNTZmNTM5MzA5Mzg",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/3b95f63fccb4320cb7c428be0012a56f53930938",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/3b95f63fccb4320cb7c428be0012a56f53930938",
+      "tree": {
+        "sha": "a366190d85b41c6feff95f597d99dce11d0fb892",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/a366190d85b41c6feff95f597d99dce11d0fb892"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/95b74838eaa0f399bd6b9c68011f408ba12495be",
+          "sha": "95b74838eaa0f399bd6b9c68011f408ba12495be",
+          "html_url": "https://github.com/bitcoin/bips/commit/95b74838eaa0f399bd6b9c68011f408ba12495be"
+        }
+      ],
+      "message": "bip-0360/ref-impl/python/p2mr: Fix dropped depth parameter, and remove unrelated formatting changes",
+      "committer": {
+        "name": "notmike",
+        "email": "notmike-5@users.noreply.github.com",
+        "date": "2026-12-24T03:29:48Z"
+      },
+      "author": {
+        "name": "notmike",
+        "email": "notmike-5@users.noreply.github.com",
+        "date": "2026-12-24T03:29:48Z"
+      },
+      "sha": "3b95f63fccb4320cb7c428be0012a56f53930938"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKGJlZWZmNGU3NTRjZTVmNzg0M2Y0ODA1OGQzMjA2ZmJhMDBkMzc5NGQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/beeff4e754ce5f7843f48058d3206fba00d3794d",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/beeff4e754ce5f7843f48058d3206fba00d3794d",
+      "tree": {
+        "sha": "bb32073810d3d78c4ad6794a18a4599fba3fb69f",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/bb32073810d3d78c4ad6794a18a4599fba3fb69f"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/3b95f63fccb4320cb7c428be0012a56f53930938",
+          "sha": "3b95f63fccb4320cb7c428be0012a56f53930938",
+          "html_url": "https://github.com/bitcoin/bips/commit/3b95f63fccb4320cb7c428be0012a56f53930938"
+        }
+      ],
+      "message": "bip-0360/ref-impl/python/p2mr: fix some more formatting changes",
+      "committer": {
+        "name": "notmike",
+        "email": "notmike-5@users.noreply.github.com",
+        "date": "2026-12-24T03:33:37Z"
+      },
+      "author": {
+        "name": "notmike",
+        "email": "notmike-5@users.noreply.github.com",
+        "date": "2026-12-24T03:33:37Z"
+      },
+      "sha": "beeff4e754ce5f7843f48058d3206fba00d3794d"
+    },
+    {
+      "event": "renamed",
+      "id": 40523397831,
+      "node_id": "RTE_lADOAN28mc8AAAABnUXacM8AAAAJb2H6xw",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/40523397831",
+      "actor": {
+        "login": "notmike-5",
+        "id": 16808272,
+        "node_id": "MDQ6VXNlcjE2ODA4Mjcy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/16808272?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/notmike-5",
+        "html_url": "https://github.com/notmike-5",
+        "followers_url": "https://api.github.com/users/notmike-5/followers",
+        "following_url": "https://api.github.com/users/notmike-5/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/notmike-5/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/notmike-5/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/notmike-5/subscriptions",
+        "organizations_url": "https://api.github.com/users/notmike-5/orgs",
+        "repos_url": "https://api.github.com/users/notmike-5/repos",
+        "events_url": "https://api.github.com/users/notmike-5/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/notmike-5/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-24T03:36:14Z",
+      "rename": {
+        "from": "bip360/ref-impl/python/p2mr.py: make depth a required parameter compute_merkle_root",
+        "to": "bip360: make depth a required parameter in `compute_merkle_root`"
+      }
+    },
+    {
+      "event": "commented",
+      "id": 8019386924,
+      "node_id": "IC_kwDOAN28mc8AAAAB3f4iLA",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/8019386924",
+      "actor": {
+        "login": "notmike-5",
+        "id": 16808272,
+        "node_id": "MDQ6VXNlcjE2ODA4Mjcy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/16808272?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/notmike-5",
+        "html_url": "https://github.com/notmike-5",
+        "followers_url": "https://api.github.com/users/notmike-5/followers",
+        "following_url": "https://api.github.com/users/notmike-5/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/notmike-5/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/notmike-5/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/notmike-5/subscriptions",
+        "organizations_url": "https://api.github.com/users/notmike-5/orgs",
+        "repos_url": "https://api.github.com/users/notmike-5/repos",
+        "events_url": "https://api.github.com/users/notmike-5/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/notmike-5/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-24T03:40:44Z",
+      "updated_at": "2026-12-24T03:40:44Z",
+      "author_association": "CONTRIBUTOR",
+      "body": "@jonatack Apologies for that. My editor enforces PEP 8 style guide on save, which would be consistent with the original state of this file. In any case, I have made the requested changes. Please let me know if there are any I missed.",
+      "user": {
+        "login": "notmike-5",
+        "id": 16808272,
+        "node_id": "MDQ6VXNlcjE2ODA4Mjcy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/16808272?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/notmike-5",
+        "html_url": "https://github.com/notmike-5",
+        "followers_url": "https://api.github.com/users/notmike-5/followers",
+        "following_url": "https://api.github.com/users/notmike-5/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/notmike-5/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/notmike-5/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/notmike-5/subscriptions",
+        "organizations_url": "https://api.github.com/users/notmike-5/orgs",
+        "repos_url": "https://api.github.com/users/notmike-5/repos",
+        "events_url": "https://api.github.com/users/notmike-5/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/notmike-5/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2408#issuecomment-8019386924",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2408"
+    },
+    {
+      "event": "mentioned",
+      "id": 40523775509,
+      "node_id": "MEE_lADOAN28mc8AAAABnUXacM8AAAAJb2e-FQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/40523775509",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-24T03:40:45Z"
+    },
+    {
+      "event": "subscribed",
+      "id": 40523775637,
+      "node_id": "SE_lADOAN28mc8AAAABnUXacM8AAAAJb2e-lQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/40523775637",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-24T03:40:45Z"
     }
   ],
   "comments": []
