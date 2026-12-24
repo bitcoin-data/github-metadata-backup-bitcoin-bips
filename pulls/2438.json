@@ -41,9 +41,19 @@
       "patch_url": null
     },
     "body": "The BIP 158 test vector for testnet block 15007 describes a non-standard\nOP_RETURN output followed by opcodes. However, the serialized block\ncontains only a coinbase transaction with a single pay-to-pubkey output.\n\nThe output script is:\n\n    2103f268e9ae07e0f8cb2f6e901d87c510d650b97230c0365b021df8f467363cafb1ac\n\nThis is a 33-byte compressed public key push followed by OP_CHECKSIG.\nThe block contains no OP_RETURN outputs, so the existing note incorrectly\ndescribes the test coverage.\n\nUpdate the note in both the generator and the JSON test vectors. Also\nalign the spelling of the note for block 987876 with the generator,\ncorrect the block count in Appendix C, and update the outdated generator\ncomment.\n\nAll serialized blocks, previous output scripts, filters, and filter\nheaders remain unchanged.\n\n### Testing\n\n- Deserialized all 10 testnet blocks and verified their block hashes.\n- Recomputed all basic filters and filter headers using the dependencies\n  pinned in `bip-0158/go.mod` and verified that they match the existing\n  expected values.\n- Verified that only the Notes fields for blocks 15007 and 987876\n  changed in `testnet-19.json`.\n- Verified that all test vector notes match the generator.\n- Ran `go test -mod=readonly ./...` and `go vet -mod=readonly ./...`\n  in `bip-0158`.\n- Ran `typos` and the repository's link and table checks.",
-    "labels": [],
+    "labels": [
+      {
+        "id": 12812532102,
+        "node_id": "LA_kwDOAN28mc8AAAAC-6-5hg",
+        "url": "https://api.github.com/repos/bitcoin/bips/labels/Tests",
+        "name": "Tests",
+        "description": "",
+        "color": "6d3b2d",
+        "default": false
+      }
+    ],
     "created_at": "2026-12-24T11:59:56Z",
-    "updated_at": "2026-12-24T11:59:56Z",
+    "updated_at": "2026-12-24T20:46:31Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -274,9 +284,9 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6105,
-        "stargazers_count": 11179,
-        "watchers_count": 11179,
+        "forks_count": 6106,
+        "stargazers_count": 11180,
+        "watchers_count": 11180,
         "size": 22023,
         "default_branch": "master",
         "open_issues_count": 83,
@@ -292,7 +302,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-23T00:48:01Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-24T10:23:09Z",
+        "updated_at": "2026-12-24T18:37:42Z",
         "allow_forking": true
       }
     },
@@ -350,6 +360,41 @@
         "date": "2026-12-24T11:59:28Z"
       },
       "sha": "cf31d8552d8829d0513b3274b069c1413c0953c3"
+    },
+    {
+      "event": "labeled",
+      "id": 40623389427,
+      "node_id": "LE_lADOAN28mc8AAAABr9pd2s8AAAAJdVe68w",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/40623389427",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-24T20:46:31Z",
+      "label": {
+        "name": "Tests",
+        "color": "6d3b2d"
+      }
     }
   ],
   "comments": []
