@@ -53,7 +53,7 @@
       }
     ],
     "created_at": "2026-12-20T02:34:30Z",
-    "updated_at": "2026-12-23T19:03:46Z",
+    "updated_at": "2026-12-24T08:19:36Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
@@ -352,8 +352,8 @@
         "homepage": "",
         "language": "Wikitext",
         "forks_count": 6104,
-        "stargazers_count": 11180,
-        "watchers_count": 11180,
+        "stargazers_count": 11181,
+        "watchers_count": 11181,
         "size": 22023,
         "default_branch": "master",
         "open_issues_count": 82,
@@ -369,7 +369,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-23T00:48:01Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-23T16:54:52Z",
+        "updated_at": "2026-12-24T08:42:54Z",
         "allow_forking": true
       }
     },
@@ -385,7 +385,7 @@
     "changed_files": 1,
     "commits": 4,
     "review_comments": 8,
-    "comments": 6
+    "comments": 7
   },
   "events": [
     {
@@ -1524,6 +1524,64 @@
         "name": null,
         "patch_url": null
       }
+    },
+    {
+      "event": "commented",
+      "id": 8026339445,
+      "node_id": "IC_kwDOAN28mc8AAAAB3mg4dQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/8026339445",
+      "actor": {
+        "login": "minikwave",
+        "id": 110483037,
+        "node_id": "U_kgDOBpXWXQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/110483037?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/minikwave",
+        "html_url": "https://github.com/minikwave",
+        "followers_url": "https://api.github.com/users/minikwave/followers",
+        "following_url": "https://api.github.com/users/minikwave/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/minikwave/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/minikwave/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/minikwave/subscriptions",
+        "organizations_url": "https://api.github.com/users/minikwave/orgs",
+        "repos_url": "https://api.github.com/users/minikwave/repos",
+        "events_url": "https://api.github.com/users/minikwave/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/minikwave/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-24T08:19:36Z",
+      "updated_at": "2026-12-24T08:19:36Z",
+      "author_association": "NONE",
+      "body": "tACK on `3b3851ae`. I ran the checks and did a few extra probes; the hardening works as described. A couple of coordination notes because two other open PRs touch the same lines.\r\n\r\n## What I ran\r\n\r\nFrom `bip-0360/ref-impl/python` (Python 3.12.16):\r\n\r\n- `python3 p2mr.py` → 10/10 construction, 7/7 PQC construction, 35/35 negative structure, 7/7 empty and null expectation; exit 0.\r\n- `python3 -O p2mr.py` → identical counts; exit 0.\r\n- Direct probes beyond the suite:\r\n  - `compute_merkle_root(leaf, 128)`, `collect_leaf_hashes(leaf, 128)` and `walk_script_tree_paths(leaf, depth=128)` all accept a leaf at the limit;\r\n  - `depth` of `129`, `True`, `False`, `-5`, `0.5` raise `ValueError` from all three functions;\r\n  - `walk_script_tree_paths([leaf_a, leaf_b, leaf_c])` raises `ValueError` (not `AssertionError`) under `-O`;\r\n  - `collect_control_blocks(deepest)` on the depth-128 comb returns 129 control blocks, the longest 4,097 bytes (`1 + 32·128`), so the wrapper used by `run_single_test` also respects the limit.\r\n\r\nI could not re-run `mypy` (not installed here), so I only checked the two annotations by reading them.\r\n\r\n## Coordination with #2408 and #2420\r\n\r\nAll three PRs edit overlapping code in `p2mr.py`, and `git apply --check` fails against this branch for both #2408 and #2420:\r\n\r\n- **#2408** (`depth` required in `compute_merkle_root`) conflicts at the signature site. After it lands, the new tests added here that call `compute_merkle_root(ternary)`, `compute_merkle_root(tree)`, `compute_merkle_root(shallow)` without a depth argument would raise `TypeError` instead of `ValueError` — and the `except ValueError` blocks here would not catch it. #2408 will also need to update the new `negative_structure_tests()` bodies on rebase.\r\n- **#2420** (empty leaf scripts) renames `negative_structure_tests()` to `structure_tests()` and adds cases inside the same function, and its new tests call `compute_merkle_root(tree)` without `depth`. Its `p2mr.py` hunk also sits at the `CONTROL_MAX_NODE_COUNT` block where this PR inserts `_MISSING`.\r\n\r\nIf maintainers want all three, an order of #2408 → #2420 → #2430 (or a single combined patch) would avoid rebasing twice; in any case, note that #2430 still keeps `depth: int = 0` as a default in all three functions. That is the exact hazard #2408 describes: `_validate_depth` checks a value that is passed, but it cannot see a call site that omits `depth` and silently restarts the budget at 0. If #2408's rationale is accepted, I'd make `depth` required here too (both PRs agree on the checks, so it is a small change).\r\n\r\n## Small nits\r\n\r\n- `negative_structure_tests()` now prints `f\"{passed}/{passed} negative structure tests passed.\"`, so the denominator is whatever the code counted; removing a case would just print `34/34` and still exit 0. A literal expected count (e.g. `if passed != 35: raise SystemExit(...)`, or keeping the fixed `35/35` string) would keep the test's teeth. Same for `empty_expectation_tests()`.\r\n- Optional: add `len(collect_control_blocks(deepest)) == 129` and `max(len(cb)) == 4097` as a case, since that is the path `run_single_test` actually calls for the construction vectors.\r\n\r\n*AI use: An AI assistant drafted this comment from the thread; I reviewed the wording and take responsibility for it.*",
+      "user": {
+        "login": "minikwave",
+        "id": 110483037,
+        "node_id": "U_kgDOBpXWXQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/110483037?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/minikwave",
+        "html_url": "https://github.com/minikwave",
+        "followers_url": "https://api.github.com/users/minikwave/followers",
+        "following_url": "https://api.github.com/users/minikwave/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/minikwave/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/minikwave/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/minikwave/subscriptions",
+        "organizations_url": "https://api.github.com/users/minikwave/orgs",
+        "repos_url": "https://api.github.com/users/minikwave/repos",
+        "events_url": "https://api.github.com/users/minikwave/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/minikwave/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2430#issuecomment-8026339445",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2430"
     }
   ],
   "comments": [
