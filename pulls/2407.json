@@ -52,7 +52,7 @@
       }
     ],
     "created_at": "2026-12-10T18:16:33Z",
-    "updated_at": "2026-12-25T05:02:13Z",
+    "updated_at": "2026-12-25T20:57:28Z",
     "mergeable": true,
     "mergeable_state": "blocked",
     "merged": false,
@@ -306,8 +306,8 @@
         "homepage": "",
         "language": "Wikitext",
         "forks_count": 6106,
-        "stargazers_count": 11181,
-        "watchers_count": 11181,
+        "stargazers_count": 11184,
+        "watchers_count": 11184,
         "size": 22023,
         "default_branch": "master",
         "open_issues_count": 83,
@@ -323,7 +323,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-23T00:48:01Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-25T03:47:26Z",
+        "updated_at": "2026-12-25T19:17:05Z",
         "allow_forking": true
       }
     },
@@ -338,7 +338,7 @@
     "deletions": 0,
     "changed_files": 13,
     "commits": 19,
-    "review_comments": 29,
+    "review_comments": 31,
     "comments": 54
   },
   "events": [
@@ -10100,6 +10100,114 @@
       "start_side": null,
       "line": 67,
       "original_line": 67,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/5057097531",
+      "pull_request_review_id": 6510310200,
+      "id": 5057097531,
+      "node_id": "PRRC_kwDOAN28mc8AAAABLW0vOw",
+      "diff_hunk": "@@ -0,0 +1,3513 @@\n+```\n+  BIP: 363\n+  Layer: Applications\n+  Title: SHRINCS: A Compact Hash-Based Signature Scheme\n+  Authors: conduition <conduition@proton.me>\n+           Ethan Heilman <ethan.r.heilman@gmail.com>\n+           Mikhail Kudinov <mishel.kudinov@gmail.com>\n+           Oleksandr Kurbatov <olkurbatov@gmail.com>\n+           Jonas Nick <jonas@n-ck.net>\n+           remix7531 <remix7531@mailbox.org>\n+  Status: Draft\n+  Type: Specification\n+  Assigned: 2026-12-15\n+  License: CC0-1.0 OR MIT\n+  Discussion: 2026-08-26: https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8\n+  Version: 0.2.0\n+```\n+\n+## Abstract\n+\n+This document specifies SHRINCS (_Shrunken SPHINCS_), a hash-based post-quantum signature scheme, for use in Bitcoin transaction authorization.\n+\n+SHRINCS combines stateless hash-based signatures with compact stateful signatures[^hbsb].\n+It is instantiated with SHA-256, targeting NIST security category 1: 128 bits of classical and 64 bits of quantum security.\n+A [work-in-progress security proof](https://github.com/SHRINCS/Security-Analysis) is available.\n+\n+This specification describes the key generation, signing, and verification algorithms of SHRINCS.\n+\n+## Motivation\n+\n+SHRINCS offers compact post-quantum signatures under conservative cryptographic assumptions.\n+It relies solely on the security of its underlying hash function.\n+In this specification, that function is SHA-256, which is already fundamental to Bitcoin's security.\n+Signature schemes from other post-quantum families also rely on hash-function security but additionally require separate hardness assumptions, such as the hardness of lattice problems.\n+Bitcoin outputs may remain unspent for long periods, making conservative cryptographic assumptions particularly valuable.\n+This conservatism gives hash-based signature schemes like SHRINCS a distinct place in the cryptographic design space, even when schemes from other families offer better size or performance.\n+\n+Signature size is particularly important in Bitcoin because signatures consume scarce block space.\n+SHRINCS therefore offers signers a compact stateful signing path at the cost of additional implementation complexity.\n+This path allows SHRINCS to leverage the fact that a key pair in Bitcoin is typically used only a few times.\n+As a result, stateful SHRINCS signatures can be many times smaller than those of standardized hash-based signature schemes.\n+The minimum combined size of a SHRINCS public key and stateful signature is roughly <!-- CONST START SLH_DSA_128S_SIZE_RATIO -->13.23<!-- CONST END SLH_DSA_128S_SIZE_RATIO -->x smaller than that of SLH-DSA-SHA2-128s[^slhdsa] and <!-- CONST START ML_DSA_SIZE_RATIO -->6.26<!-- CONST END ML_DSA_SIZE_RATIO -->x smaller than that of the lattice-based ML-DSA-44 scheme (which targets NIST security category 2, whereas SHRINCS targets category 1).\n+\n+\n+## Overview\n+\n+At a high level, a SHRINCS instance combines two hash-based signature schemes:\n+\n+1. A **stateful** component — a flexible XMSS (FXMSS) tree of one-time signatures.\n+2. A **stateless** component — SLH-DSA[^slhdsa], the NIST-standardized variant of SPHINCS+[^sphincs+], with a non-standard parameter set.\n+\n+A signature from either component is sufficient to pass verification.\n+The signer can use the stateful component as a compact optimization, and use the stateless component when signing state is unavailable (lost, uncertain, or intentionally reset, e.g. after seed recovery).\n+\n+The **stateful** component, FXMSS, generates small signatures.\n+It is a variant of XMSS[^xmss].\n+In XMSS, the public key is the root of a Merkle tree whose leaves are one-time-signature public keys, and each signature is a single one-time signature together with the Merkle authentication path from its leaf to the root.\n+The signer must maintain state so that no leaf is used to sign more than once.\n+See [On Managing State](#on-managing-state) for the exact requirements a secure stateful signer implementation must satisfy.\n+\n+FXMSS is _flexible_ in that the signer chooses the shape of the tree.\n+An _unbalanced_ tree (UXMSS) minimizes the size of the first few signatures but makes each subsequent signature larger, suiting signers that produce few signatures.\n+A _balanced_ tree (BXMSS) instead produces larger constant-size signatures, but can accommodate a greater total budget.\n+\n+The **stateless** component generates larger signatures, but does not require the signer to manage state.\n+An SLH-DSA parameter set determines the _signature budget_ of the stateless component: the maximum number of signatures that may be produced under one public key while retaining the targeted security level.\n+Standardized SLH-DSA supports a budget of 2<sup>64</sup> signatures; the non-standard parameter set used here reduces this to 2<sup>40</sup>, which in turn yields signatures smaller than SLH-DSA-SHA2-128s.",
+      "path": "bip-0363.md",
+      "position": 67,
+      "original_position": 67,
+      "commit_id": "19e39029f73ff8a1b096ec67798d8d9675955406",
+      "original_commit_id": "19e39029f73ff8a1b096ec67798d8d9675955406",
+      "in_reply_to_id": 5046112735,
+      "user": {
+        "login": "moonsettler",
+        "id": 90689674,
+        "node_id": "MDQ6VXNlcjkwNjg5Njc0",
+        "avatar_url": "https://avatars.githubusercontent.com/u/90689674?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/moonsettler",
+        "html_url": "https://github.com/moonsettler",
+        "followers_url": "https://api.github.com/users/moonsettler/followers",
+        "following_url": "https://api.github.com/users/moonsettler/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/moonsettler/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/moonsettler/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/moonsettler/subscriptions",
+        "organizations_url": "https://api.github.com/users/moonsettler/orgs",
+        "repos_url": "https://api.github.com/users/moonsettler/repos",
+        "events_url": "https://api.github.com/users/moonsettler/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/moonsettler/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "Up 41% smaller more like.",
+      "created_at": "2026-12-25T20:55:33Z",
+      "updated_at": "2026-12-25T20:55:33Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2407#discussion_r5057097531",
+      "author_association": "CONTRIBUTOR",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/5057097531"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2407"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 67,
+      "original_line": 67,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/5057104903",
+      "pull_request_review_id": 6510318214,
+      "id": 5057104903,
+      "node_id": "PRRC_kwDOAN28mc8AAAABLW1MBw",
+      "diff_hunk": "@@ -0,0 +1,3513 @@\n+```\n+  BIP: 363\n+  Layer: Applications\n+  Title: SHRINCS: A Compact Hash-Based Signature Scheme\n+  Authors: conduition <conduition@proton.me>\n+           Ethan Heilman <ethan.r.heilman@gmail.com>\n+           Mikhail Kudinov <mishel.kudinov@gmail.com>\n+           Oleksandr Kurbatov <olkurbatov@gmail.com>\n+           Jonas Nick <jonas@n-ck.net>\n+           remix7531 <remix7531@mailbox.org>\n+  Status: Draft\n+  Type: Specification\n+  Assigned: 2026-12-15\n+  License: CC0-1.0 OR MIT\n+  Discussion: 2026-08-26: https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8\n+  Version: 0.2.0\n+```\n+\n+## Abstract\n+\n+This document specifies SHRINCS (_Shrunken SPHINCS_), a hash-based post-quantum signature scheme, for use in Bitcoin transaction authorization.\n+\n+SHRINCS combines stateless hash-based signatures with compact stateful signatures[^hbsb].\n+It is instantiated with SHA-256, targeting NIST security category 1: 128 bits of classical and 64 bits of quantum security.\n+A [work-in-progress security proof](https://github.com/SHRINCS/Security-Analysis) is available.\n+\n+This specification describes the key generation, signing, and verification algorithms of SHRINCS.\n+\n+## Motivation\n+\n+SHRINCS offers compact post-quantum signatures under conservative cryptographic assumptions.\n+It relies solely on the security of its underlying hash function.\n+In this specification, that function is SHA-256, which is already fundamental to Bitcoin's security.\n+Signature schemes from other post-quantum families also rely on hash-function security but additionally require separate hardness assumptions, such as the hardness of lattice problems.\n+Bitcoin outputs may remain unspent for long periods, making conservative cryptographic assumptions particularly valuable.\n+This conservatism gives hash-based signature schemes like SHRINCS a distinct place in the cryptographic design space, even when schemes from other families offer better size or performance.\n+\n+Signature size is particularly important in Bitcoin because signatures consume scarce block space.\n+SHRINCS therefore offers signers a compact stateful signing path at the cost of additional implementation complexity.\n+This path allows SHRINCS to leverage the fact that a key pair in Bitcoin is typically used only a few times.\n+As a result, stateful SHRINCS signatures can be many times smaller than those of standardized hash-based signature schemes.\n+The minimum combined size of a SHRINCS public key and stateful signature is roughly <!-- CONST START SLH_DSA_128S_SIZE_RATIO -->13.23<!-- CONST END SLH_DSA_128S_SIZE_RATIO -->x smaller than that of SLH-DSA-SHA2-128s[^slhdsa] and <!-- CONST START ML_DSA_SIZE_RATIO -->6.26<!-- CONST END ML_DSA_SIZE_RATIO -->x smaller than that of the lattice-based ML-DSA-44 scheme (which targets NIST security category 2, whereas SHRINCS targets category 1).\n+\n+\n+## Overview\n+\n+At a high level, a SHRINCS instance combines two hash-based signature schemes:\n+\n+1. A **stateful** component — a flexible XMSS (FXMSS) tree of one-time signatures.\n+2. A **stateless** component — SLH-DSA[^slhdsa], the NIST-standardized variant of SPHINCS+[^sphincs+], with a non-standard parameter set.\n+\n+A signature from either component is sufficient to pass verification.\n+The signer can use the stateful component as a compact optimization, and use the stateless component when signing state is unavailable (lost, uncertain, or intentionally reset, e.g. after seed recovery).\n+\n+The **stateful** component, FXMSS, generates small signatures.\n+It is a variant of XMSS[^xmss].\n+In XMSS, the public key is the root of a Merkle tree whose leaves are one-time-signature public keys, and each signature is a single one-time signature together with the Merkle authentication path from its leaf to the root.\n+The signer must maintain state so that no leaf is used to sign more than once.\n+See [On Managing State](#on-managing-state) for the exact requirements a secure stateful signer implementation must satisfy.\n+\n+FXMSS is _flexible_ in that the signer chooses the shape of the tree.\n+An _unbalanced_ tree (UXMSS) minimizes the size of the first few signatures but makes each subsequent signature larger, suiting signers that produce few signatures.\n+A _balanced_ tree (BXMSS) instead produces larger constant-size signatures, but can accommodate a greater total budget.\n+\n+The **stateless** component generates larger signatures, but does not require the signer to manage state.\n+An SLH-DSA parameter set determines the _signature budget_ of the stateless component: the maximum number of signatures that may be produced under one public key while retaining the targeted security level.\n+Standardized SLH-DSA supports a budget of 2<sup>64</sup> signatures; the non-standard parameter set used here reduces this to 2<sup>40</sup>, which in turn yields signatures smaller than SLH-DSA-SHA2-128s.\n+See [this rationale section](#why-not-use-a-standardized-slh-dsa-parameter-set) for an explanation of why this is safe.\n+\n+The stateful and stateless components can be viewed as distinct sub-schemes, with their own security properties, signature budgets, and performance profiles.\n+SHRINCS binds the two components together into a single composite signature scheme, such that a signature from either component suffices to satisfy a verifier.\n+\n+Each component produces a 16-byte root hash as part of its public key.\n+The stateless root, `sl_root`, and the stateful root, `sf_root`, together with a common 16-byte seed value, `pk_seed`, form the 48-byte SHRINCS public key:",
+      "path": "bip-0363.md",
+      "position": 74,
+      "original_position": 74,
+      "commit_id": "19e39029f73ff8a1b096ec67798d8d9675955406",
+      "original_commit_id": "19e39029f73ff8a1b096ec67798d8d9675955406",
+      "in_reply_to_id": 5046154913,
+      "user": {
+        "login": "moonsettler",
+        "id": 90689674,
+        "node_id": "MDQ6VXNlcjkwNjg5Njc0",
+        "avatar_url": "https://avatars.githubusercontent.com/u/90689674?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/moonsettler",
+        "html_url": "https://github.com/moonsettler",
+        "followers_url": "https://api.github.com/users/moonsettler/followers",
+        "following_url": "https://api.github.com/users/moonsettler/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/moonsettler/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/moonsettler/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/moonsettler/subscriptions",
+        "organizations_url": "https://api.github.com/users/moonsettler/orgs",
+        "repos_url": "https://api.github.com/users/moonsettler/repos",
+        "events_url": "https://api.github.com/users/moonsettler/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/moonsettler/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "Would be very distinct signature and pubkey sizes. I don't necessarily see the need for an \"extra byte\" if you could open a pubkey generated by a full sized tree with a signature for a compact tree we would have serious security issues with this scheme.",
+      "created_at": "2026-12-25T20:57:27Z",
+      "updated_at": "2026-12-25T20:59:15Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2407#discussion_r5057104903",
+      "author_association": "CONTRIBUTOR",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/5057104903"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2407"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 74,
+      "original_line": 74,
       "side": "RIGHT"
     }
   ]
