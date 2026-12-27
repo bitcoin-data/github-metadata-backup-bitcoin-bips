@@ -53,7 +53,7 @@
       }
     ],
     "created_at": "2026-12-20T02:34:30Z",
-    "updated_at": "2026-12-24T23:45:55Z",
+    "updated_at": "2026-12-27T03:41:31Z",
     "mergeable": true,
     "mergeable_state": "unstable",
     "merged": false,
@@ -232,7 +232,7 @@
         "forks_count": 0,
         "stargazers_count": 0,
         "watchers_count": 0,
-        "size": 22019,
+        "size": 22042,
         "default_branch": "master",
         "open_issues_count": 0,
         "is_template": false,
@@ -245,7 +245,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-24T19:37:08Z",
+        "pushed_at": "2026-12-26T20:51:22Z",
         "created_at": "2026-12-20T02:34:06Z",
         "updated_at": "2026-12-20T02:34:06Z",
         "allow_forking": true
@@ -351,9 +351,9 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6106,
-        "stargazers_count": 11180,
-        "watchers_count": 11180,
+        "forks_count": 6105,
+        "stargazers_count": 11188,
+        "watchers_count": 11188,
         "size": 22023,
         "default_branch": "master",
         "open_issues_count": 83,
@@ -369,7 +369,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-23T00:48:01Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-24T18:37:42Z",
+        "updated_at": "2026-12-27T01:54:55Z",
         "allow_forking": true
       }
     },
@@ -385,7 +385,7 @@
     "changed_files": 1,
     "commits": 6,
     "review_comments": 9,
-    "comments": 9
+    "comments": 10
   },
   "events": [
     {
@@ -1777,6 +1777,64 @@
         "patch_url": null
       },
       "html_url": "https://github.com/bitcoin/bips/pull/2430#issuecomment-8049885467",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2430"
+    },
+    {
+      "event": "commented",
+      "id": 8111062177,
+      "node_id": "IC_kwDOAN28mc8AAAAB43T8oQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/8111062177",
+      "actor": {
+        "login": "minikwave",
+        "id": 110483037,
+        "node_id": "U_kgDOBpXWXQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/110483037?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/minikwave",
+        "html_url": "https://github.com/minikwave",
+        "followers_url": "https://api.github.com/users/minikwave/followers",
+        "following_url": "https://api.github.com/users/minikwave/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/minikwave/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/minikwave/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/minikwave/subscriptions",
+        "organizations_url": "https://api.github.com/users/minikwave/orgs",
+        "repos_url": "https://api.github.com/users/minikwave/repos",
+        "events_url": "https://api.github.com/users/minikwave/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/minikwave/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-27T03:41:31Z",
+      "updated_at": "2026-12-27T03:41:31Z",
+      "author_association": "NONE",
+      "body": "Re-tACK on `09ad1277`. I re-ran the suite on this head and the two nits from my last tACK (`3b3851ae`) are closed:\r\n\r\n- `negative_structure_tests()` and `empty_expectation_tests()` now compare the cases that ran against a fixed count (36 and 7) and exit non-zero on a mismatch. I checked the guard has teeth: setting `NEGATIVE_STRUCTURE_TEST_COUNT = 37` makes the suite exit with `FAILED: 36 negative structure tests ran, expected 37`.\r\n- `collect_control_blocks(deepest)` is now checked at depth 128: 129 control blocks, longest 4,097 bytes (`1 + 32·128`), the path `run_single_test` uses for the construction vectors.\r\n\r\nWhat I ran at `09ad1277e0b249920182925cfd5d3cf91d4c381c` (Python 3.12.16; local blob `08a9c031fe204f77bb02094cdfdd9e27e3797f05`, matching the file on GitHub at this head):\r\n\r\n- `python3 p2mr.py` → 10/10 construction, 7/7 PQC construction, 36/36 negative structure, 7/7 empty and null expectation; exit 0.\r\n- `python3 -O p2mr.py` → identical counts; exit 0.\r\n- `python3 -m mypy p2mr.py` (mypy 2.5.0) → `Success: no issues found in 1 source file`.\r\n- Probes beyond the suite: a leaf at depth 128 is accepted by `compute_merkle_root`, `collect_leaf_hashes` and `walk_script_tree_paths`; depth 129, `True`, `False`, `-5` and `0.5` raise `ValueError` from all three; `collect_control_blocks(deepest)` returns 129 blocks, max length 4,097.\r\n\r\nThe coordination notes from my previous tACK still hold at this head: `git apply --check` fails for both #2408 and #2420 against this branch, so an order of #2408 → #2420 → #2430 (or one combined patch) avoids rebasing twice, and `depth: int = 0` is still a default in all three functions here.\r\n\r\nACK `09ad1277e0b249920182925cfd5d3cf91d4c381c`.\r\n\r\n*AI use: drafted with an AI assistant from the thread and the rerun; I reviewed the wording and take responsibility for it.*\r\n",
+      "user": {
+        "login": "minikwave",
+        "id": 110483037,
+        "node_id": "U_kgDOBpXWXQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/110483037?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/minikwave",
+        "html_url": "https://github.com/minikwave",
+        "followers_url": "https://api.github.com/users/minikwave/followers",
+        "following_url": "https://api.github.com/users/minikwave/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/minikwave/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/minikwave/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/minikwave/subscriptions",
+        "organizations_url": "https://api.github.com/users/minikwave/orgs",
+        "repos_url": "https://api.github.com/users/minikwave/repos",
+        "events_url": "https://api.github.com/users/minikwave/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/minikwave/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2430#issuecomment-8111062177",
       "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2430"
     }
   ],
