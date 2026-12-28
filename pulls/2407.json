@@ -52,7 +52,7 @@
       }
     ],
     "created_at": "2026-12-10T18:16:33Z",
-    "updated_at": "2026-12-27T12:19:22Z",
+    "updated_at": "2026-12-28T21:58:38Z",
     "mergeable": true,
     "mergeable_state": "blocked",
     "merged": false,
@@ -305,12 +305,12 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6105,
-        "stargazers_count": 11188,
-        "watchers_count": 11188,
+        "forks_count": 6110,
+        "stargazers_count": 11190,
+        "watchers_count": 11190,
         "size": 22023,
         "default_branch": "master",
-        "open_issues_count": 83,
+        "open_issues_count": 84,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -323,7 +323,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-23T00:48:01Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-27T01:54:55Z",
+        "updated_at": "2026-12-28T14:23:56Z",
         "allow_forking": true
       }
     },
@@ -338,7 +338,7 @@
     "deletions": 0,
     "changed_files": 13,
     "commits": 19,
-    "review_comments": 35,
+    "review_comments": 36,
     "comments": 54
   },
   "events": [
@@ -10562,6 +10562,60 @@
       "start_side": null,
       "line": 3022,
       "original_line": 3022,
+      "side": "RIGHT"
+    },
+    {
+      "url": "https://api.github.com/repos/bitcoin/bips/pulls/comments/5079313834",
+      "pull_request_review_id": 6537043191,
+      "id": 5079313834,
+      "node_id": "PRRC_kwDOAN28mc8AAAABLsAtqg",
+      "diff_hunk": "@@ -0,0 +1,3513 @@\n+```\n+  BIP: 363\n+  Layer: Applications\n+  Title: SHRINCS: A Compact Hash-Based Signature Scheme\n+  Authors: conduition <conduition@proton.me>\n+           Ethan Heilman <ethan.r.heilman@gmail.com>\n+           Mikhail Kudinov <mishel.kudinov@gmail.com>\n+           Oleksandr Kurbatov <olkurbatov@gmail.com>\n+           Jonas Nick <jonas@n-ck.net>\n+           remix7531 <remix7531@mailbox.org>\n+  Status: Draft\n+  Type: Specification\n+  Assigned: 2026-12-15\n+  License: CC0-1.0 OR MIT\n+  Discussion: 2026-08-26: https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8\n+  Version: 0.2.0\n+```\n+\n+## Abstract\n+\n+This document specifies SHRINCS (_Shrunken SPHINCS_), a hash-based post-quantum signature scheme, for use in Bitcoin transaction authorization.\n+\n+SHRINCS combines stateless hash-based signatures with compact stateful signatures[^hbsb].\n+It is instantiated with SHA-256, targeting NIST security category 1: 128 bits of classical and 64 bits of quantum security.\n+A [work-in-progress security proof](https://github.com/SHRINCS/Security-Analysis) is available.\n+\n+This specification describes the key generation, signing, and verification algorithms of SHRINCS.\n+\n+## Motivation\n+\n+SHRINCS offers compact post-quantum signatures under conservative cryptographic assumptions.\n+It relies solely on the security of its underlying hash function.\n+In this specification, that function is SHA-256, which is already fundamental to Bitcoin's security.\n+Signature schemes from other post-quantum families also rely on hash-function security but additionally require separate hardness assumptions, such as the hardness of lattice problems.\n+Bitcoin outputs may remain unspent for long periods, making conservative cryptographic assumptions particularly valuable.\n+This conservatism gives hash-based signature schemes like SHRINCS a distinct place in the cryptographic design space, even when schemes from other families offer better size or performance.\n+\n+Signature size is particularly important in Bitcoin because signatures consume scarce block space.\n+SHRINCS therefore offers signers a compact stateful signing path at the cost of additional implementation complexity.\n+This path allows SHRINCS to leverage the fact that a key pair in Bitcoin is typically used only a few times.\n+As a result, stateful SHRINCS signatures can be many times smaller than those of standardized hash-based signature schemes.\n+The minimum combined size of a SHRINCS public key and stateful signature is roughly <!-- CONST START SLH_DSA_128S_SIZE_RATIO -->13.23<!-- CONST END SLH_DSA_128S_SIZE_RATIO -->x smaller than that of SLH-DSA-SHA2-128s[^slhdsa] and <!-- CONST START ML_DSA_SIZE_RATIO -->6.26<!-- CONST END ML_DSA_SIZE_RATIO -->x smaller than that of the lattice-based ML-DSA-44 scheme (which targets NIST security category 2, whereas SHRINCS targets category 1).\n+\n+\n+## Overview\n+\n+At a high level, a SHRINCS instance combines two hash-based signature schemes:\n+\n+1. A **stateful** component — a flexible XMSS (FXMSS) tree of one-time signatures.\n+2. A **stateless** component — SLH-DSA[^slhdsa], the NIST-standardized variant of SPHINCS+[^sphincs+], with a non-standard parameter set.\n+\n+A signature from either component is sufficient to pass verification.\n+The signer can use the stateful component as a compact optimization, and use the stateless component when signing state is unavailable (lost, uncertain, or intentionally reset, e.g. after seed recovery).\n+\n+The **stateful** component, FXMSS, generates small signatures.\n+It is a variant of XMSS[^xmss].\n+In XMSS, the public key is the root of a Merkle tree whose leaves are one-time-signature public keys, and each signature is a single one-time signature together with the Merkle authentication path from its leaf to the root.\n+The signer must maintain state so that no leaf is used to sign more than once.\n+See [On Managing State](#on-managing-state) for the exact requirements a secure stateful signer implementation must satisfy.\n+\n+FXMSS is _flexible_ in that the signer chooses the shape of the tree.\n+An _unbalanced_ tree (UXMSS) minimizes the size of the first few signatures but makes each subsequent signature larger, suiting signers that produce few signatures.\n+A _balanced_ tree (BXMSS) instead produces larger constant-size signatures, but can accommodate a greater total budget.\n+\n+The **stateless** component generates larger signatures, but does not require the signer to manage state.\n+An SLH-DSA parameter set determines the _signature budget_ of the stateless component: the maximum number of signatures that may be produced under one public key while retaining the targeted security level.\n+Standardized SLH-DSA supports a budget of 2<sup>64</sup> signatures; the non-standard parameter set used here reduces this to 2<sup>40</sup>, which in turn yields signatures smaller than SLH-DSA-SHA2-128s.",
+      "path": "bip-0363.md",
+      "position": 67,
+      "original_position": 67,
+      "commit_id": "19e39029f73ff8a1b096ec67798d8d9675955406",
+      "original_commit_id": "19e39029f73ff8a1b096ec67798d8d9675955406",
+      "in_reply_to_id": 5046112735,
+      "user": {
+        "login": "conduition",
+        "id": 130806907,
+        "node_id": "U_kgDOB8v0ew",
+        "avatar_url": "https://avatars.githubusercontent.com/u/130806907?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/conduition",
+        "html_url": "https://github.com/conduition",
+        "followers_url": "https://api.github.com/users/conduition/followers",
+        "following_url": "https://api.github.com/users/conduition/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/conduition/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/conduition/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/conduition/subscriptions",
+        "organizations_url": "https://api.github.com/users/conduition/orgs",
+        "repos_url": "https://api.github.com/users/conduition/repos",
+        "events_url": "https://api.github.com/users/conduition/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/conduition/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "body": "> For the vast majority of users 2<sup>20</sup> budget is more than enough\r\n\r\n@moonsettler A budget of 2<sup>20</sup> is certainly enough for some fraction `p < 1` of the bitcoin userbase. However, this does not cover _all_ use-cases, as many signers (e.g. lightning nodes) may be automated and will sign millions or billions of times per key. So clearly we need a larger parameter set (e.g. our proposed 2<sup>40</sup>-budget SHRINCS params) which covers 100% of the userbase with unconditional security.\r\n\r\nYour suggestion is to add a second parameter set with a budget of 2<sup>20</sup>. Let's imagine we do that. Where do we draw the line now? \r\n\r\nSome signers will say *\"2<sup>20</sup> is way too much, most wallets only sign a few thousand times, so we should add another parameter set with a budget of 2<sup>15</sup>\".* Then others will ask for another parameter set with a budget of 2<sup>10</sup>. Some will say 2<sup>15</sup> is too little but 2<sup>20</sup> is too much. Some will say 2<sup>20</sup> is too little but 2<sup>40</sup> is too much. \r\n\r\nAnd then we will have others who don't care about the budgets, but do care significantly about performance. E.g. *\"The existing parameters are way too expensive for signers (or verifiers). We should add a parameter set with cheaper signing (verification).\"*\r\n\r\nSee all the bikeshedding this leads to? Once we acknowledge that a single parameter set is insufficient, there is no rigid quantifiable argument against adding more, no matter how many we already have. \r\n\r\nIn the limit, we would have to support any arbitrary parameter set by allowing signers to commit to their own parameters for each distinct keypair, as in Conor Deegan's THINCS scheme: https://www.projecteleven.com/blog/introducing-thincs\r\n\r\nI don't think this is a road we should go down. It'd fragment the wallet ecosystem, worsen privacy and performance globally, make verifiers way more complex, and encourage numerous security footguns.\r\n\r\nWe should thus pick one single parameter set that covers _every_ use case, across security, features, and performance needs. We believe the parameter set that we have chosen in the BIP does this. We chose it because we have yet to find a compelling alternative that remains compatible with FIPS-205 and still fits our performance criteria. \r\n\r\n \r\n> It's not just playing with parameters afaik. Also the \"leading design\" by [yukonresearch](https://www.yukon.org/shrincspl-us) is now 52% smaller than current SHRINCS spec 2753 bytes instead of 5777. That is in no way insignificant considering Bitcoin's unique resource constraints.\r\n\r\n\r\nThe shrincspl.us autoresearch competition is intended to produce artifacts for future hash-based cryptography research, not to produce a deployment-ready scheme for Bitcoin. These submissions could be generated adversarially, they lack rigorous QROM security proofs, and are unreadable to humans (the submissions themselves are giant piles of Lean and RISC-V code). Surveying and formalizing the autoresearch submissions into a production-ready candidate scheme may take many months (maybe years) of work. We don't feel like Bitcoin has enough time to spare before a new scheme is needed. \r\n\r\nThat's not to say we can't do both. SHRINCS is far from state-of-the-art in hash-based signatures. But our current choices are\r\n\r\n1. Deploy something mediocre but secure (SHRINCS) today, vs \r\n2. Deploy something better but insecure (shrincspl.us candidates) today, vs\r\n3. Deploy something better and secure (Future SHRINCS+ scheme) in a year or two\r\n\r\nI would not pick 2 at all. As a researcher I would love to pick 3, but as a bitcoin holder I would pick 1 rather than risk Bitcoin being hacked before 3 is ready.",
+      "created_at": "2026-12-28T21:58:38Z",
+      "updated_at": "2026-12-28T21:58:38Z",
+      "html_url": "https://github.com/bitcoin/bips/pull/2407#discussion_r5079313834",
+      "author_association": "CONTRIBUTOR",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/comments/5079313834"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/bitcoin/bips/pulls/2407"
+        }
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 67,
+      "original_line": 67,
       "side": "RIGHT"
     }
   ]
