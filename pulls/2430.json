@@ -40,7 +40,7 @@
       "name": null,
       "patch_url": null
     },
-    "body": "Four small fixes to `bip-0360/ref-impl/python/p2mr.py`:\n\n- `walk_script_tree_paths()` used `assert` to require a binary branch. Python removes `assert` under `-O`, so `walk_script_tree_paths([a, b, c])` returned `[0, 1]` and silently dropped the third child. It now raises `ValueError`, in the same spirit as #2390.\n- `collect_leaf_hashes()` did not check that branches are binary or that leaves are at most 128 deep. It returned 3 hashes for a ternary branch. It now applies the same checks as `compute_merkle_root()`.\n- `compute_merkle_root(tree, depth=-5)` accepted a tree with a leaf at depth 129, because a negative `depth` bypasses the `depth >= 128` check. `depth` must now be a non-negative integer (bools are rejected too) in both `compute_merkle_root()` and `collect_leaf_hashes()`. This does not overlap #2394, which validates `leafVersion` and `path`.\n- `run_single_test()` guarded the address and control block comparisons with `if v[\"bip350_address\"]:` and `if v[\"script_path_control_blocks\"]:`. An expected value of `\"\"` or `[]` was skipped instead of compared. Both now use `is not None`. Missing keys still map to `None` and are skipped as before.\n\nTests: `negative_structure_tests()` gains checks for the first three fixes (now 7/7), and a new `empty_expectation_tests()` covers the fourth (2/2). Each new test fails when its fix is reverted.\n\n## Testing\n\nPython 3.13.5, run from `bip-0360/ref-impl/python`:\n- `python3 p2mr.py`: construction 10/10, PQC construction 7/7, negative structure 7/7, empty expectation 2/2, exit 0.\n- `python3 -O p2mr.py`: same results, exit 0.\n",
+    "body": "A few small fixes to `bip-0360/ref-impl/python/p2mr.py`:\r\n\r\n- `walk_script_tree_paths()` used `assert` to require a binary branch. Python removes `assert` under `-O`, so `walk_script_tree_paths([a, b, c])` returned `[0, 1]` and silently dropped the third child. It now raises `ValueError`, in the same spirit as #2390.\r\n- `collect_leaf_hashes()` did not check that branches are binary or that leaves are at most 128 deep. It returned 3 hashes for a ternary branch. It now applies the same checks as `compute_merkle_root()`.\r\n- `compute_merkle_root(tree, depth=-5)` accepted a tree with a leaf at depth 129, because a negative `depth` bypasses the `depth >= 128` check. `depth` must now be a non-negative integer (bools are rejected too) in both `compute_merkle_root()` and `collect_leaf_hashes()`. This does not overlap #2394, which validates `leafVersion` and `path`.\r\n- `run_single_test()` guarded the address and control block comparisons with `if v[\"bip350_address\"]:` and `if v[\"script_path_control_blocks\"]:`. An expected value of `\"\"` or `[]` was skipped instead of compared. Both now use `is not None`. Missing keys still map to `None` and are skipped as before.\r\n\r\nTests: `negative_structure_tests()` gains checks for the first three fixes (now 7/7), and a new `empty_expectation_tests()` covers the fourth (2/2). Each new test fails when its fix is reverted.\r\n\r\n## Testing\r\n\r\nPython 3.13.5, run from `bip-0360/ref-impl/python`:\r\n- `python3 p2mr.py`: construction 10/10, PQC construction 7/7, negative structure 7/7, empty expectation 2/2, exit 0.\r\n- `python3 -O p2mr.py`: same results, exit 0.\r\n",
     "labels": [
       {
         "id": 275846070,
@@ -53,9 +53,9 @@
       }
     ],
     "created_at": "2026-12-20T02:34:30Z",
-    "updated_at": "2026-12-27T03:41:31Z",
+    "updated_at": "2026-12-29T17:59:09Z",
     "mergeable": true,
-    "mergeable_state": "unstable",
+    "mergeable_state": "clean",
     "merged": false,
     "merge_commit_sha": "7a2ea0ed14d937fa0a36ccf433047da275110af3",
     "assignee": {
@@ -351,12 +351,12 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6105,
-        "stargazers_count": 11188,
-        "watchers_count": 11188,
+        "forks_count": 6113,
+        "stargazers_count": 11194,
+        "watchers_count": 11194,
         "size": 22023,
         "default_branch": "master",
-        "open_issues_count": 83,
+        "open_issues_count": 84,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -369,7 +369,7 @@
         "visibility": "public",
         "pushed_at": "2026-12-23T00:48:01Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-27T01:54:55Z",
+        "updated_at": "2026-12-29T14:06:59Z",
         "allow_forking": true
       }
     },
@@ -385,7 +385,7 @@
     "changed_files": 1,
     "commits": 6,
     "review_comments": 9,
-    "comments": 10
+    "comments": 11
   },
   "events": [
     {
@@ -1835,6 +1835,64 @@
         "patch_url": null
       },
       "html_url": "https://github.com/bitcoin/bips/pull/2430#issuecomment-8111062177",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2430"
+    },
+    {
+      "event": "commented",
+      "id": 8194754393,
+      "node_id": "IC_kwDOAN28mc8AAAAB6HIHWQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/8194754393",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-29T17:56:10Z",
+      "updated_at": "2026-12-29T17:56:10Z",
+      "author_association": "MEMBER",
+      "body": "ACK 09ad1277e0b249920182925cfd5d3cf91d4c381c\r\n\r\n#2408 and #2420 also touch p2mr.py and will likely need a rebase after merge here.",
+      "user": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2430#issuecomment-8194754393",
       "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2430"
     }
   ],
