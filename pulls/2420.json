@@ -12,12 +12,12 @@
     "review_comments_url": "https://api.github.com/repos/bitcoin/bips/pulls/2420/comments",
     "review_comment_url": "https://api.github.com/repos/bitcoin/bips/pulls/comments%7B/number%7D",
     "comments_url": "https://api.github.com/repos/bitcoin/bips/issues/2420/comments",
-    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/b5662384fa1b84cf7638458a3e75f97e3e3178bf",
+    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/7d1ab1d55038026419a59dcc4f886dc9323dfa35",
     "number": 2420,
     "state": "open",
     "locked": false,
     "maintainer_can_modify": true,
-    "title": "BIP360: allow empty leaf scripts in the reference implementation",
+    "title": "BIP360: specify handling of empty leaf scripts and add spend vectors",
     "user": {
       "login": "fboiero",
       "id": 6774971,
@@ -40,7 +40,7 @@
       "name": null,
       "patch_url": null
     },
-    "body": "BIP-360 \"Script Validation\" sets no minimum size for the leaf script *s*: *k0 = hash_TapLeaf(v || compact_size(size of s) || s)* is defined for an empty *s*, as in BIP 341. The Python reference implementation, however, raises `ValueError(\"tapleaf_hash: script is required\")` for an empty script, so `compute_merkle_root` and `compute_control_block` refuse any tree that contains one. Construction and validation therefore disagree on which trees exist.\n\nWe found this while running an independent conformance check of BIP-360 v0.13.0 (`c1adae92`): a validator written from the specification text accepts all spending vectors and agrees with the reference on every leaf it can build, but in a differential run over 300 random script trees the reference refused 171 of them for this reason alone. A spend of an empty-leaf P2MR output with witness `[0x01, <empty script>, <control block>]` validates under the specification ([test](https://github.com/fboiero/MIESC/blob/cce6674/bitcoin-pq/tests/test_p2mr.py), [validator and results](https://github.com/fboiero/MIESC/tree/cce6674/bitcoin-pq)).\n\n**Change.** `tapleaf_hash` now rejects only a missing script (`None`), and a structure test builds a tree with an empty leaf and checks that its control block commits to the root. All existing construction vectors still pass (9/9 and 7/7), and the structure tests pass (4/4).\n\n**Alternative, if the authors prefer.** Keep refusing empty scripts in the reference code and add a note to the BIP that wallets must never create them, since an empty leaf is spendable by anyone who knows the tree. Happy to switch the PR to that.\n\nThis is not a consensus issue (the same holds for P2TR); it is about the reference code matching the rules it illustrates.",
+    "body": "An empty leaf script is valid under BIP-360 and can be spent without a key. #2387 made the reference code accept it; this PR covers what an implementer needs to avoid creating one by mistake.\r\n\r\n- Spec: Script Validation states the only accepted initial stack, and Security gets an \"Empty leaf scripts\" section with the constant tapleaf hash and advice for wallets.\r\n- Vectors: one valid spend through an empty leaf and four invalid ones (empty stack, false element, two elements, 521-byte element).\r\n- Reference code: `EMPTY_LEAF_HASH`, `has_empty_leaf_script()` and `empty_leaf_tests()`.\r\n\r\nWritten with AI assistance; I ran the tests myself.",
     "labels": [
       {
         "id": 6924377447,
@@ -62,18 +62,19 @@
       }
     ],
     "created_at": "2026-12-15T01:36:54Z",
-    "updated_at": "2026-12-29T19:52:00Z",
-    "mergeable": false,
-    "mergeable_state": "dirty",
+    "updated_at": "2026-12-30T22:36:19Z",
+    "mergeable": true,
+    "mergeable_state": "clean",
     "merged": false,
+    "merge_commit_sha": "2ca1536bafc0e722ee3f4041e95cc4d32ff25a89",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
-    "rebaseable": false,
+    "rebaseable": true,
     "head": {
       "label": "fboiero:bip360-allow-empty-leaf-script",
       "ref": "bip360-allow-empty-leaf-script",
-      "sha": "b5662384fa1b84cf7638458a3e75f97e3e3178bf",
+      "sha": "7d1ab1d55038026419a59dcc4f886dc9323dfa35",
       "user": {
         "login": "fboiero",
         "id": 6774971,
@@ -185,7 +186,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-21T00:36:06Z",
+        "pushed_at": "2026-12-30T22:33:31Z",
         "created_at": "2026-12-15T01:35:30Z",
         "updated_at": "2026-12-15T01:35:30Z",
         "allow_forking": true
@@ -194,7 +195,7 @@
     "base": {
       "label": "bitcoin:master",
       "ref": "master",
-      "sha": "0920e60638546bbb982dd5f2b7ad21a9f4617ea6",
+      "sha": "c050b5afcd11571f65e0d3b7cf6a6e5b735c6d79",
       "user": {
         "login": "bitcoin",
         "id": 528860,
@@ -291,12 +292,12 @@
         "svn_url": "https://github.com/bitcoin/bips",
         "homepage": "",
         "language": "Wikitext",
-        "forks_count": 6113,
-        "stargazers_count": 11194,
-        "watchers_count": 11194,
-        "size": 22031,
+        "forks_count": 6115,
+        "stargazers_count": 11197,
+        "watchers_count": 11197,
+        "size": 22039,
         "default_branch": "master",
-        "open_issues_count": 83,
+        "open_issues_count": 82,
         "is_template": false,
         "topics": [],
         "has_issues": false,
@@ -307,9 +308,9 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-29T18:06:59Z",
+        "pushed_at": "2026-12-29T22:17:40Z",
         "created_at": "2013-11-19T17:18:41Z",
-        "updated_at": "2026-12-29T14:06:59Z",
+        "updated_at": "2026-12-30T14:33:15Z",
         "allow_forking": true
       }
     },
@@ -320,12 +321,12 @@
     },
     "author_association": "NONE",
     "draft": false,
-    "additions": 170,
-    "deletions": 6,
+    "additions": 198,
+    "deletions": 1,
     "changed_files": 3,
-    "commits": 1,
+    "commits": 3,
     "review_comments": 5,
-    "comments": 4
+    "comments": 5
   },
   "events": [
     {
@@ -692,46 +693,6 @@
         "name": "PR Author action required",
         "color": "e99695"
       }
-    },
-    {
-      "event": "committed",
-      "id": null,
-      "node_id": "C_kwDOAN28mdoAKGI1NjYyMzg0ZmExYjg0Y2Y3NjM4NDU4YTNlNzVmOTdlM2UzMTc4YmY",
-      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/b5662384fa1b84cf7638458a3e75f97e3e3178bf",
-      "actor": null,
-      "commit_id": null,
-      "commit_url": null,
-      "created_at": null,
-      "html_url": "https://github.com/bitcoin/bips/commit/b5662384fa1b84cf7638458a3e75f97e3e3178bf",
-      "tree": {
-        "sha": "53573f42f4ad4548cec91e961bd68c48cb3ea9ae",
-        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/53573f42f4ad4548cec91e961bd68c48cb3ea9ae"
-      },
-      "verification": {
-        "verified": false,
-        "reason": "unknown_key",
-        "payload": "tree 53573f42f4ad4548cec91e961bd68c48cb3ea9ae\nparent 0920e60638546bbb982dd5f2b7ad21a9f4617ea6\nauthor Fernando Boiero <fboiero@frvm.utn.edu.ar> 1797813156 -0300\ncommitter Fernando Boiero <fboiero@frvm.utn.edu.ar> 1797813156 -0300\n\nBIP360: specify handling of empty leaf scripts and add spend vectors\n\nScript Validation already accepts an empty leaf script, and the\nconstruction vector p2mr_empty_leaf_script covers its hashing. This adds\nwhat an implementer needs to avoid creating one by mistake:\n\n- Script Validation states the only accepted initial stack.\n- Security gets an \"Empty leaf scripts\" section: the constant tapleaf\n  hash, what software that builds, imports, verifies or signs should do,\n  and the anyone-can-spend single-leaf output.\n- p2mr_spending.json: a valid spend of p2mr_empty_leaf_script through its\n  empty leaf, without any key, and three invalid spends (empty stack,\n  false element, two elements).\n- p2mr.py: EMPTY_LEAF_HASH, has_empty_leaf_script(), and structure tests\n  for both control blocks and for detection.\n",
-        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQN8laG0X\nGB6SkzvledjpoPCbRbTVWT8GTshx7Ls+jwBfP9yZ0Vc1FdPdLvw2Y/S52NsuefjMKC/qDTpnQrYY\nygY=\n-----END SSH SIGNATURE-----"
-      },
-      "parents": [
-        {
-          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/0920e60638546bbb982dd5f2b7ad21a9f4617ea6",
-          "sha": "0920e60638546bbb982dd5f2b7ad21a9f4617ea6",
-          "html_url": "https://github.com/bitcoin/bips/commit/0920e60638546bbb982dd5f2b7ad21a9f4617ea6"
-        }
-      ],
-      "message": "BIP360: specify handling of empty leaf scripts and add spend vectors\n\nScript Validation already accepts an empty leaf script, and the\nconstruction vector p2mr_empty_leaf_script covers its hashing. This adds\nwhat an implementer needs to avoid creating one by mistake:\n\n- Script Validation states the only accepted initial stack.\n- Security gets an \"Empty leaf scripts\" section: the constant tapleaf\n  hash, what software that builds, imports, verifies or signs should do,\n  and the anyone-can-spend single-leaf output.\n- p2mr_spending.json: a valid spend of p2mr_empty_leaf_script through its\n  empty leaf, without any key, and three invalid spends (empty stack,\n  false element, two elements).\n- p2mr.py: EMPTY_LEAF_HASH, has_empty_leaf_script(), and structure tests\n  for both control blocks and for detection.",
-      "committer": {
-        "name": "Fernando Boiero",
-        "email": "fboiero@frvm.utn.edu.ar",
-        "date": "2026-12-21T00:32:36Z"
-      },
-      "author": {
-        "name": "Fernando Boiero",
-        "email": "fboiero@frvm.utn.edu.ar",
-        "date": "2026-12-21T00:32:36Z"
-      },
-      "sha": "b5662384fa1b84cf7638458a3e75f97e3e3178bf"
     },
     {
       "event": "head_ref_force_pushed",
@@ -1127,6 +1088,312 @@
       "commit_id": null,
       "commit_url": null,
       "created_at": "2026-12-29T19:52:02Z"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKGNlMzRkYjMwYWQ4MTE5YTk5YzRhNWRjYzQyMjUxNTAwZjc5YzlkN2U",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/ce34db30ad8119a99c4a5dcc42251500f79c9d7e",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/ce34db30ad8119a99c4a5dcc42251500f79c9d7e",
+      "tree": {
+        "sha": "d00a7793d294dad89167826815598ec47f9c6e1a",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/d00a7793d294dad89167826815598ec47f9c6e1a"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c050b5afcd11571f65e0d3b7cf6a6e5b735c6d79",
+          "sha": "c050b5afcd11571f65e0d3b7cf6a6e5b735c6d79",
+          "html_url": "https://github.com/bitcoin/bips/commit/c050b5afcd11571f65e0d3b7cf6a6e5b735c6d79"
+        }
+      ],
+      "message": "BIP360: specify handling of empty leaf scripts and add spend vectors\n\nScript Validation already accepts an empty leaf script, and the\nconstruction vector p2mr_empty_leaf_script covers its hashing. This adds\nwhat an implementer needs to avoid creating one by mistake:\n\n- Script Validation states the only accepted initial stack.\n- Security gets an \"Empty leaf scripts\" section: the constant tapleaf\n  hash, what software that builds, imports, verifies or signs should do,\n  and the anyone-can-spend single-leaf output.\n- p2mr_spending.json: a valid spend of p2mr_empty_leaf_script through its\n  empty leaf, without any key, and three invalid spends (empty stack,\n  false element, two elements).\n- p2mr.py: EMPTY_LEAF_HASH, has_empty_leaf_script(), and structure tests\n  for both control blocks and for detection.",
+      "committer": {
+        "name": "Fernando Boiero",
+        "email": "fboiero@frvm.utn.edu.ar",
+        "date": "2026-12-30T22:07:03Z"
+      },
+      "author": {
+        "name": "Fernando Boiero",
+        "email": "fboiero@frvm.utn.edu.ar",
+        "date": "2026-12-21T00:32:36Z"
+      },
+      "sha": "ce34db30ad8119a99c4a5dcc42251500f79c9d7e"
+    },
+    {
+      "event": "head_ref_force_pushed",
+      "id": 41300521620,
+      "node_id": "HRFPE_lADOAN28mc8AAAABoisXX88AAAAJnbPylA",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/41300521620",
+      "actor": {
+        "login": "fboiero",
+        "id": 6774971,
+        "node_id": "MDQ6VXNlcjY3NzQ5NzE=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6774971?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/fboiero",
+        "html_url": "https://github.com/fboiero",
+        "followers_url": "https://api.github.com/users/fboiero/followers",
+        "following_url": "https://api.github.com/users/fboiero/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/fboiero/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/fboiero/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/fboiero/subscriptions",
+        "organizations_url": "https://api.github.com/users/fboiero/orgs",
+        "repos_url": "https://api.github.com/users/fboiero/repos",
+        "events_url": "https://api.github.com/users/fboiero/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/fboiero/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": "ce34db30ad8119a99c4a5dcc42251500f79c9d7e",
+      "commit_url": "https://api.github.com/repos/fboiero/bips/commits/ce34db30ad8119a99c4a5dcc42251500f79c9d7e",
+      "created_at": "2026-12-30T22:08:47Z"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKGM3NjYyNGY5MjJmNGIwNjEwNzJhOTM5MmM3ODk2NTVjNDlhYjg3ZjE",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c76624f922f4b061072a9392c789655c49ab87f1",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/c76624f922f4b061072a9392c789655c49ab87f1",
+      "tree": {
+        "sha": "c9ded086a0423a7baebf835845c13c5b706a860a",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/c9ded086a0423a7baebf835845c13c5b706a860a"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/ce34db30ad8119a99c4a5dcc42251500f79c9d7e",
+          "sha": "ce34db30ad8119a99c4a5dcc42251500f79c9d7e",
+          "html_url": "https://github.com/bitcoin/bips/commit/ce34db30ad8119a99c4a5dcc42251500f79c9d7e"
+        }
+      ],
+      "message": "BIP360: add an oversized-element spend vector for the empty leaf\n\nAn empty leaf script accepts any single true element of at most 520 bytes. The\nnew invalid spend has a true element of 521 bytes, so only the BIP 342 limit on\ninitial stack elements rejects it. No other vector covers that limit.\n\nAssisted-by: Claude",
+      "committer": {
+        "name": "Fernando Boiero",
+        "email": "fboiero@frvm.utn.edu.ar",
+        "date": "2026-12-30T22:26:22Z"
+      },
+      "author": {
+        "name": "Fernando Boiero",
+        "email": "fboiero@frvm.utn.edu.ar",
+        "date": "2026-12-30T22:25:14Z"
+      },
+      "sha": "c76624f922f4b061072a9392c789655c49ab87f1"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDdkMWFiMWQ1NTAzODAyNjQxOWE1OWRjYzRmODg2ZGM5MzIzZGZhMzU",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/7d1ab1d55038026419a59dcc4f886dc9323dfa35",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/7d1ab1d55038026419a59dcc4f886dc9323dfa35",
+      "tree": {
+        "sha": "0deba58124b6a966b3a0e82d70582c62808a10ce",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/0deba58124b6a966b3a0e82d70582c62808a10ce"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/c76624f922f4b061072a9392c789655c49ab87f1",
+          "sha": "c76624f922f4b061072a9392c789655c49ab87f1",
+          "html_url": "https://github.com/bitcoin/bips/commit/c76624f922f4b061072a9392c789655c49ab87f1"
+        }
+      ],
+      "message": "BIP360: use advisory wording for empty leaf scripts\n\nSeparate the advice for wallets from the consensus rules, cover other outputs\nwith the same scriptPubKey and not only later ones, say why to warn before\nsigning, and list the invalid spends exactly.\n\nAssisted-by: Claude",
+      "committer": {
+        "name": "Fernando Boiero",
+        "email": "fboiero@frvm.utn.edu.ar",
+        "date": "2026-12-30T22:33:18Z"
+      },
+      "author": {
+        "name": "Fernando Boiero",
+        "email": "fboiero@frvm.utn.edu.ar",
+        "date": "2026-12-30T22:30:20Z"
+      },
+      "sha": "7d1ab1d55038026419a59dcc4f886dc9323dfa35"
+    },
+    {
+      "event": "renamed",
+      "id": 41302832916,
+      "node_id": "RTE_lADOAN28mc8AAAABoisXX88AAAAJndc3FA",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/41302832916",
+      "actor": {
+        "login": "fboiero",
+        "id": 6774971,
+        "node_id": "MDQ6VXNlcjY3NzQ5NzE=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6774971?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/fboiero",
+        "html_url": "https://github.com/fboiero",
+        "followers_url": "https://api.github.com/users/fboiero/followers",
+        "following_url": "https://api.github.com/users/fboiero/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/fboiero/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/fboiero/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/fboiero/subscriptions",
+        "organizations_url": "https://api.github.com/users/fboiero/orgs",
+        "repos_url": "https://api.github.com/users/fboiero/repos",
+        "events_url": "https://api.github.com/users/fboiero/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/fboiero/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-30T22:35:48Z",
+      "rename": {
+        "from": "BIP360: allow empty leaf scripts in the reference implementation",
+        "to": "BIP360: specify handling of empty leaf scripts and add spend vectors"
+      }
+    },
+    {
+      "event": "commented",
+      "id": 8236812612,
+      "node_id": "IC_kwDOAN28mc8AAAAB6vPJRA",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/8236812612",
+      "actor": {
+        "login": "fboiero",
+        "id": 6774971,
+        "node_id": "MDQ6VXNlcjY3NzQ5NzE=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6774971?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/fboiero",
+        "html_url": "https://github.com/fboiero",
+        "followers_url": "https://api.github.com/users/fboiero/followers",
+        "following_url": "https://api.github.com/users/fboiero/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/fboiero/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/fboiero/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/fboiero/subscriptions",
+        "organizations_url": "https://api.github.com/users/fboiero/orgs",
+        "repos_url": "https://api.github.com/users/fboiero/repos",
+        "events_url": "https://api.github.com/users/fboiero/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/fboiero/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-30T22:36:19Z",
+      "updated_at": "2026-12-30T22:36:19Z",
+      "author_association": "NONE",
+      "body": "Thanks @jonatack, and for recomputing the vectors. Rebased after #2430: `_MISSING`, `empty_expectation_tests` and the fixed counts are kept, and the empty-leaf checks are now a separate `empty_leaf_tests()` with its own count. mypy is clean.\r\n\r\nThe \"Empty leaf scripts\" section now uses advisory wording and includes your three wording points. Title and description are updated too.\r\n\r\nOne addition you haven't seen: a fourth invalid spend with a 521-byte true element, since you mentioned the 520-byte limit. My own validator accepted it until today, so it seemed worth covering.",
+      "user": {
+        "login": "fboiero",
+        "id": 6774971,
+        "node_id": "MDQ6VXNlcjY3NzQ5NzE=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6774971?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/fboiero",
+        "html_url": "https://github.com/fboiero",
+        "followers_url": "https://api.github.com/users/fboiero/followers",
+        "following_url": "https://api.github.com/users/fboiero/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/fboiero/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/fboiero/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/fboiero/subscriptions",
+        "organizations_url": "https://api.github.com/users/fboiero/orgs",
+        "repos_url": "https://api.github.com/users/fboiero/repos",
+        "events_url": "https://api.github.com/users/fboiero/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/fboiero/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2420#issuecomment-8236812612",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2420"
+    },
+    {
+      "event": "mentioned",
+      "id": 41302881518,
+      "node_id": "MEE_lADOAN28mc8AAAABoisXX88AAAAJndf07g",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/41302881518",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-30T22:36:21Z"
+    },
+    {
+      "event": "subscribed",
+      "id": 41302881636,
+      "node_id": "SE_lADOAN28mc8AAAABoisXX88AAAAJndf1ZA",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/events/41302881636",
+      "actor": {
+        "login": "jonatack",
+        "id": 2415484,
+        "node_id": "MDQ6VXNlcjI0MTU0ODQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2415484?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/jonatack",
+        "html_url": "https://github.com/jonatack",
+        "followers_url": "https://api.github.com/users/jonatack/followers",
+        "following_url": "https://api.github.com/users/jonatack/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/jonatack/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/jonatack/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/jonatack/subscriptions",
+        "organizations_url": "https://api.github.com/users/jonatack/orgs",
+        "repos_url": "https://api.github.com/users/jonatack/repos",
+        "events_url": "https://api.github.com/users/jonatack/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/jonatack/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-30T22:36:21Z"
     }
   ],
   "comments": [
@@ -1245,7 +1512,7 @@
       "node_id": "PRRC_kwDOAN28mc8AAAABJi5XtQ",
       "diff_hunk": "@@ -434,7 +436,7 @@ def run_single_test(v: Dict[str, Any], test_num: int) -> bool:\n \n def negative_structure_tests() -> None:\n     \"\"\"Malformed trees must raise -- never silently return a wrong root -- including under python -O.\"\"\"\n-    print(\"\\nRunning negative structure tests...\")",
       "path": "bip-0360/ref-impl/python/p2mr.py",
-      "position": 17,
+      "position": 1,
       "original_position": 15,
       "commit_id": "b5662384fa1b84cf7638458a3e75f97e3e3178bf",
       "original_commit_id": "110fe04460cac43bd467c0d2118c0b13849c5910",
@@ -1288,7 +1555,7 @@
       "start_line": null,
       "original_start_line": null,
       "start_side": null,
-      "line": 443,
+      "line": 470,
       "original_line": 437,
       "side": "LEFT"
     },
@@ -1342,7 +1609,7 @@
       "start_line": null,
       "original_start_line": null,
       "start_side": null,
-      "line": null,
+      "line": 647,
       "original_line": 475,
       "side": "RIGHT"
     },

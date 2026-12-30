@@ -12,7 +12,7 @@
     "review_comments_url": "https://api.github.com/repos/bitcoin/bips/pulls/2411/comments",
     "review_comment_url": "https://api.github.com/repos/bitcoin/bips/pulls/comments%7B/number%7D",
     "comments_url": "https://api.github.com/repos/bitcoin/bips/issues/2411/comments",
-    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/d635a3b2de238e7ec1657528874684987063893c",
+    "statuses_url": "https://api.github.com/repos/bitcoin/bips/statuses/3ce3883e9cdeb2b885be0bb087818c00a6a81864",
     "number": 2411,
     "state": "open",
     "locked": false,
@@ -43,11 +43,11 @@
     "body": "This adds a draft BIP for anti-exfil signing. A signing device picks the nonce in every signature, so a compromised one can leak its seed through signatures that verify normally. Here the host contributes randomness to each nonce and checks the result, following Scheme 6 of Pieter Wuille's 2020 overview with a sign-to-contract tweak. It covers BIP340 and ECDSA, and what a host does when a device fails or refuses.\n\nA companion PR adds the PSBT fields (#2412).\n\nIt was posted to the mailing list on 2026-11-05. Sjors Provoost has since reworked his experimental implementations for Bitcoin Core, HWI and several device firmwares to follow this draft, and FractalEncrypt, whose ECDSA anti-exfil over QR for SeedSigner and Kern predates this draft, has checked their host side against its vectors.\n\nPoints reviewers may want to look at first\n\n- The default ECDSA nonce derivation is not the RFC 6979 derivation that secp256k1-zkp uses and Jade and BitBox02 ship. That one is specified as a named alternative with its own vectors. The security argument covers only the default.\n- The security argument is linked from the Security considerations section. No cryptographer has reviewed it.\n\nTest vectors, the reference arithmetic and an independent vector checker are in `bip-anti-exfil/`. The C module for libsecp256k1, a Jade patch series and the rest of the evidence are in https://github.com/AvilaLabs/anti-exfil.\n",
     "labels": [],
     "created_at": "2026-12-11T14:14:12Z",
-    "updated_at": "2026-12-30T21:32:16Z",
+    "updated_at": "2026-12-30T22:44:21Z",
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
-    "merge_commit_sha": "c3484e29de7f74bba5acb1eec0f47224029d285a",
+    "merge_commit_sha": "78ca562d8958ffcf5618b6e5cfca834f1b94737a",
     "assignees": [],
     "requested_reviewers": [],
     "requested_teams": [],
@@ -55,7 +55,7 @@
     "head": {
       "label": "Connoravila1:anti-exfil",
       "ref": "anti-exfil",
-      "sha": "d635a3b2de238e7ec1657528874684987063893c",
+      "sha": "3ce3883e9cdeb2b885be0bb087818c00a6a81864",
       "user": {
         "login": "Connoravila1",
         "id": 71647020,
@@ -167,7 +167,7 @@
         "archived": false,
         "disabled": false,
         "visibility": "public",
-        "pushed_at": "2026-12-11T14:11:29Z",
+        "pushed_at": "2026-12-30T22:44:18Z",
         "created_at": "2026-12-11T14:10:07Z",
         "updated_at": "2026-12-11T14:10:08Z",
         "allow_forking": true
@@ -302,12 +302,12 @@
     },
     "author_association": "NONE",
     "draft": false,
-    "additions": 3361,
+    "additions": 3363,
     "deletions": 0,
     "changed_files": 6,
-    "commits": 1,
+    "commits": 3,
     "review_comments": 0,
-    "comments": 1
+    "comments": 2
   },
   "events": [
     {
@@ -406,6 +406,144 @@
         "patch_url": null
       },
       "html_url": "https://github.com/bitcoin/bips/pull/2411#issuecomment-8235303030",
+      "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2411"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDFjMWExY2Q4OGNmMWM4MDJiZDE5NzNjNDAzMjE3NWQ4N2M4YzdhM2Y",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/1c1a1cd88cf1c802bd1973c4032175d87c8c7a3f",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/1c1a1cd88cf1c802bd1973c4032175d87c8c7a3f",
+      "tree": {
+        "sha": "67777a96a720d73cb611cdc81e6806ca4ae76856",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/67777a96a720d73cb611cdc81e6806ca4ae76856"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/d635a3b2de238e7ec1657528874684987063893c",
+          "sha": "d635a3b2de238e7ec1657528874684987063893c",
+          "html_url": "https://github.com/bitcoin/bips/commit/d635a3b2de238e7ec1657528874684987063893c"
+        }
+      ],
+      "message": "bip-anti-exfil: run every step 5 check in the BIP340 device self-check\n\ndevice_sign only ran BIP340 verification on its own signature, so a fault in the tweak gave a valid signature on the wrong nonce. It now calls host_verify. No vector changes.\n\nReported by 12f3fCXaszaQ in review.",
+      "committer": {
+        "name": "Connor Avila",
+        "email": "Connoravila@gmail.com",
+        "date": "2026-12-30T22:44:00Z"
+      },
+      "author": {
+        "name": "Connor Avila",
+        "email": "Connoravila@gmail.com",
+        "date": "2026-12-30T22:44:00Z"
+      },
+      "sha": "1c1a1cd88cf1c802bd1973c4032175d87c8c7a3f"
+    },
+    {
+      "event": "committed",
+      "id": null,
+      "node_id": "C_kwDOAN28mdoAKDNjZTM4ODNlOWNkZWIyYjg4NWJlMGJiMDg3ODE4YzAwYTZhODE4NjQ",
+      "url": "https://api.github.com/repos/bitcoin/bips/git/commits/3ce3883e9cdeb2b885be0bb087818c00a6a81864",
+      "actor": null,
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": null,
+      "html_url": "https://github.com/bitcoin/bips/commit/3ce3883e9cdeb2b885be0bb087818c00a6a81864",
+      "tree": {
+        "sha": "2280a796383231a7207ade289c427a8f7971e9d6",
+        "url": "https://api.github.com/repos/bitcoin/bips/git/trees/2280a796383231a7207ade289c427a8f7971e9d6"
+      },
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "payload": null,
+        "signature": null
+      },
+      "parents": [
+        {
+          "url": "https://api.github.com/repos/bitcoin/bips/git/commits/1c1a1cd88cf1c802bd1973c4032175d87c8c7a3f",
+          "sha": "1c1a1cd88cf1c802bd1973c4032175d87c8c7a3f",
+          "html_url": "https://github.com/bitcoin/bips/commit/1c1a1cd88cf1c802bd1973c4032175d87c8c7a3f"
+        }
+      ],
+      "message": "bip-anti-exfil: add acknowledgements, update repository links",
+      "committer": {
+        "name": "Connor Avila",
+        "email": "Connoravila@gmail.com",
+        "date": "2026-12-30T22:44:00Z"
+      },
+      "author": {
+        "name": "Connor Avila",
+        "email": "Connoravila@gmail.com",
+        "date": "2026-12-30T22:44:00Z"
+      },
+      "sha": "3ce3883e9cdeb2b885be0bb087818c00a6a81864"
+    },
+    {
+      "event": "commented",
+      "id": 8236994264,
+      "node_id": "IC_kwDOAN28mc8AAAAB6vaO2A",
+      "url": "https://api.github.com/repos/bitcoin/bips/issues/comments/8236994264",
+      "actor": {
+        "login": "Connoravila1",
+        "id": 71647020,
+        "node_id": "MDQ6VXNlcjcxNjQ3MDIw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/71647020?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Connoravila1",
+        "html_url": "https://github.com/Connoravila1",
+        "followers_url": "https://api.github.com/users/Connoravila1/followers",
+        "following_url": "https://api.github.com/users/Connoravila1/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/Connoravila1/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/Connoravila1/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/Connoravila1/subscriptions",
+        "organizations_url": "https://api.github.com/users/Connoravila1/orgs",
+        "repos_url": "https://api.github.com/users/Connoravila1/repos",
+        "events_url": "https://api.github.com/users/Connoravila1/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/Connoravila1/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-30T22:44:20Z",
+      "updated_at": "2026-12-30T22:44:20Z",
+      "author_association": "NONE",
+      "body": "You're right, thanks for catching this. The BIP requires all of step 5 here and the BIP340 `device_sign` was only running the last check. I tried it with a fault in `t`, and the old code returns a signature that `host_verify` rejects. A host holding that signature and a correct one can solve for the key, because it knows the difference between the two nonces. That is a little different from the same-nonce case in the sentence you quoted, which BIP340 verification does catch, but the result is just as bad.\n\n`device_sign` now calls `host_verify` with its own values as you suggested, here and in #2412. The test vectors don't change.\n",
+      "user": {
+        "login": "Connoravila1",
+        "id": 71647020,
+        "node_id": "MDQ6VXNlcjcxNjQ3MDIw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/71647020?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Connoravila1",
+        "html_url": "https://github.com/Connoravila1",
+        "followers_url": "https://api.github.com/users/Connoravila1/followers",
+        "following_url": "https://api.github.com/users/Connoravila1/following%7B/other_user%7D",
+        "gists_url": "https://api.github.com/users/Connoravila1/gists%7B/gist_id%7D",
+        "starred_url": "https://api.github.com/users/Connoravila1/starred%7B/owner%7D%7B/repo%7D",
+        "subscriptions_url": "https://api.github.com/users/Connoravila1/subscriptions",
+        "organizations_url": "https://api.github.com/users/Connoravila1/orgs",
+        "repos_url": "https://api.github.com/users/Connoravila1/repos",
+        "events_url": "https://api.github.com/users/Connoravila1/events%7B/privacy%7D",
+        "received_events_url": "https://api.github.com/users/Connoravila1/received_events",
+        "type": "User",
+        "site_admin": false,
+        "name": null,
+        "patch_url": null
+      },
+      "html_url": "https://github.com/bitcoin/bips/pull/2411#issuecomment-8236994264",
       "issue_url": "https://api.github.com/repos/bitcoin/bips/issues/2411"
     }
   ],
